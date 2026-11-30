@@ -84,12 +84,33 @@
                 </div>
 
                 <!-- Role Pill (#FFBD17 Golden Pill with #000000 Text) -->
+                @php
+                    $adminRevisiNotif = auth()->user()->isAdmin()
+                        ? \App\Models\Menu::whereNotNull('catatan_revisi')->where('catatan_revisi', '!=', '')->orderByDesc('updated_at')->get()
+                        : collect();
+                @endphp
                 <div>
                     @if(auth()->user()->isAdmin())
-                        <span class="role-pill">
-                            <span class="w-2 h-2 rounded-full bg-[#5027EF]"></span>
-                            Akun Admin
-                        </span>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="role-pill">
+                                <span class="w-2 h-2 rounded-full bg-[#5027EF]"></span>
+                                Akun Admin
+                            </span>
+                            <button type="button" onclick="openRevisiNotifModal()"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold transition cursor-pointer border {{ $adminRevisiNotif->count() > 0 ? 'bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5] hover:bg-[#FECACA]' : 'bg-white/15 text-white border-white/25 hover:bg-white/25' }}"
+                                    title="Notifikasi Revisi dari Ahli Gizi">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                                </svg>
+                                <span>Revisi</span>
+                                @if($adminRevisiNotif->count() > 0)
+                                    <span class="px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-extrabold leading-none">
+                                        {{ $adminRevisiNotif->count() }}
+                                    </span>
+                                @endif
+                            </button>
+                        </div>
                     @else
                         <span class="role-pill">
                             <span class="w-2 h-2 rounded-full bg-[#164863]"></span>
@@ -104,9 +125,14 @@
                         <a href="{{ route('admin.dashboard') }}" class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                             Dashboard
                         </a>
-                        <a href="{{ route('admin.menu.index') }}" class="nav-item {{ request()->routeIs('admin.menu.*') ? 'active' : '' }}">
-                            Data Menu
-                        </a>
+                <a href="{{ route('admin.menu.index') }}" class="nav-item {{ request()->routeIs('admin.menu.*') ? 'active' : '' }} flex items-center justify-between">
+                    <span>Data Menu</span>
+                    @if($adminRevisiNotif->count() > 0)
+                        <span class="px-2 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-extrabold leading-none">
+                            {{ $adminRevisiNotif->count() }}
+                        </span>
+                    @endif
+                </a>
                         <a href="{{ route('admin.bahan.index') }}" class="nav-item {{ request()->routeIs('admin.bahan.*') ? 'active' : '' }}">
                             Bahan Baku
                         </a>
@@ -253,7 +279,72 @@
         </div>
     </div>
 
+    <!-- Popup Pusat Notifikasi Revisi (Khusus Admin) -->
+    @if(auth()->check() && auth()->user()->isAdmin())
+        <div id="revisi-notif-modal" class="gizi-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="revisi-notif-title" onclick="if(event.target === this) closeRevisiNotifModal()">
+            <div class="gizi-modal-dialog" onclick="event.stopPropagation()">
+                <div class="gizi-modal-header">
+                    <div>
+                        <h2 class="gizi-modal-title" id="revisi-notif-title">Notifikasi Revisi Ahli Gizi</h2>
+                        <p class="gizi-modal-subtitle">
+                            {{ $adminRevisiNotif->count() > 0 ? $adminRevisiNotif->count() . ' menu memerlukan perbaikan sebelum validasi ulang.' : 'Tidak ada catatan revisi aktif saat ini.' }}
+                        </p>
+                    </div>
+                    <button type="button" class="gizi-modal-close" onclick="closeRevisiNotifModal()" aria-label="Tutup">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="gizi-modal-body">
+                    @forelse($adminRevisiNotif as $rm)
+                        <div class="p-3.5 rounded-lg bg-[#FFF1F2] border border-[#FECDD3] space-y-2">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <div class="text-xs font-bold text-[#9F1239]">{{ $rm->nama_menu }}</div>
+                                    <div class="text-[11px] text-[#64748B]">
+                                        Tanggal sajian: {{ optional($rm->tanggal_penyajian)->format('d M Y') }} &middot; Diperbarui {{ optional($rm->updated_at)->format('d M H.i') }} WITA
+                                    </div>
+                                </div>
+                                <a href="{{ route('admin.menu.index', ['edit' => $rm->id]) }}" class="gizi-btn-primary inline-flex items-center text-xs shrink-0" style="height:30px;padding:0 12px;">
+                                    Perbaiki &rarr;
+                                </a>
+                            </div>
+                            <div class="p-2.5 rounded-md bg-white border border-[#FDA4AF]/60 text-xs text-[#1E293B] leading-relaxed">
+                                <span class="font-semibold text-[#9F1239]">Catatan:</span> {{ $rm->catatan_revisi }}
+                            </div>
+                        </div>
+                    @empty
+                        <div class="p-6 text-center text-xs text-[#64748B] bg-[#F8FAFC] rounded-lg border border-[#E2E8F0]">
+                            Semua menu dalam kondisi bersih. Belum ada permintaan revisi dari Ahli Gizi.
+                        </div>
+                    @endforelse
+                </div>
+
+                <div class="gizi-modal-footer">
+                    <button type="button" onclick="closeRevisiNotifModal()" class="gizi-btn-secondary">Tutup</button>
+                </div>
+            </div>
+        </div>
+    @endif
+
     <script>
+        function openRevisiNotifModal() {
+            const modal = document.getElementById('revisi-notif-modal');
+            if (!modal) return;
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeRevisiNotifModal() {
+            const modal = document.getElementById('revisi-notif-modal');
+            if (!modal) return;
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
         let mbgModalAction = null;
 
         function mbgOpenModal(options) {
@@ -351,6 +442,7 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     mbgCloseModal();
+                    closeRevisiNotifModal();
                     toggleSidebar(false);
                 }
             });

@@ -229,23 +229,5 @@
             Nilai gizi, validasi dan publikasi merupakan kewenangan Ahli Gizi. Admin hanya melihat hasilnya.
         </p>
     </div>
-
-    <!-- Aktivitas Audit Terkini -->
-    <div class="card p-4" style="padding: 16px 20px;">
-        <div class="text-xs font-bold text-white mb-2">Aktivitas sistem terkini (Audit Log)</div>
-        @if($recentAudits->isNotEmpty())
-            <div class="space-y-1 text-xs text-slate-400">
-                @foreach($recentAudits->take(3) as $log)
-                    <div>
-                        <span class="text-slate-300 font-medium">{{ optional($log->created_at)->format('d M H.i') }}</span>
-                        &bull; {{ $log->username }} ({{ $log->role }}) &mdash; <span class="text-white">{{ str_replace('_', ' ', $log->action) }}</span>
-                        @if($log->model_type) pada {{ $log->model_type }} #{{ $log->model_id }} @endif
-                    </div>
-                @endforeach
-            </div>
-        @else
-            <div class="text-xs text-slate-400">Belum ada catatan audit tercatat pada sesi ini.</div>
-        @endif
-    </div>
 </div>
 @endsection

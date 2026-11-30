@@ -131,6 +131,25 @@ class MbgNutriViewTest extends TestCase
         $this->assertGreaterThan(0, $giziBesar['energi_kkal']);
         $this->assertGreaterThan(0, $giziKecil['energi_kkal']);
         $this->assertGreaterThan($giziKecil['energi_kkal'], $giziBesar['energi_kkal']);
+
+        // Verifikasi input nilai gizi langsung per keseluruhan Porsi Kecil & Porsi Besar oleh Ahli Gizi
+        $giziUser = User::where('role', 'ahli_gizi')->firstOrFail();
+        $this->actingAs($giziUser)->post(route('gizi.porsi.simpan', $menu), [
+            'energi_kecil_kkal' => 635.32,
+            'protein_kecil_g' => 22.83,
+            'lemak_kecil_g' => 38.51,
+            'karbohidrat_kecil_g' => 51.81,
+            'serat_kecil_g' => 1.47,
+            'energi_besar_kkal' => 833.86,
+            'protein_besar_g' => 29.24,
+            'lemak_besar_g' => 46.54,
+            'karbohidrat_besar_g' => 77.99,
+            'serat_besar_g' => 2.24,
+        ])->assertStatus(302)->assertSessionHas('success');
+
+        $freshMenu = $menu->fresh();
+        $this->assertEquals(635.32, $freshMenu->hitungGiziPerSajian('kecil')['energi_kkal']);
+        $this->assertEquals(833.86, $freshMenu->hitungGiziPerSajian('besar')['energi_kkal']);
     }
 
     /**

@@ -817,10 +817,23 @@ nav[role="navigation"] span[aria-disabled="true"] > span {
     font-weight: 700;
 }
 
+.main-content [class*="text-sky-100"],
+.main-content [class*="text-sky-200"],
+.main-content [class*="text-blue-100"],
+.main-content [class*="text-blue-200"],
+.main-content [class*="text-blue-300"] {
+    color: #164863 !important;
+}
+
 .main-content .text-emerald-300,
 .main-content .text-emerald-400 {
     color: #0F766E !important;
     font-weight: 700;
+}
+
+.main-content [class*="text-emerald-100"],
+.main-content [class*="text-emerald-200"] {
+    color: #14532D !important;
 }
 
 .main-content .text-amber-300,
@@ -829,10 +842,20 @@ nav[role="navigation"] span[aria-disabled="true"] > span {
     font-weight: 700;
 }
 
+.main-content [class*="text-amber-100"],
+.main-content [class*="text-amber-200"] {
+    color: #78350F !important;
+}
+
 .main-content .text-rose-300,
 .main-content .text-rose-400 {
     color: #BE123C !important;
     font-weight: 700;
+}
+
+.main-content [class*="text-rose-100"],
+.main-content [class*="text-rose-200"] {
+    color: #881337 !important;
 }
 
 .main-content [class*="bg-emerald-950"] {
@@ -1115,4 +1138,277 @@ nav[role="navigation"] span[aria-disabled="true"] > span {
 
 .mbg-modal-btn-danger:hover {
     background: #BE123C;
+}
+
+/* ==========================================================================
+   DATA GIZI MODAL — CLEAN CLINICAL / EDITORIAL FORM UI
+   ========================================================================== */
+.gizi-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s ease, visibility 0.18s ease;
+    overflow-y: auto;
+}
+
+.gizi-modal-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.gizi-modal-dialog {
+    width: 100%;
+    max-width: 620px;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 12px;
+    box-shadow: 0 22px 48px -12px rgba(15, 23, 42, 0.28), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    transform: translateY(10px) scale(0.985);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    margin: auto;
+}
+
+.gizi-modal-dialog-wide {
+    max-width: 960px;
+}
+
+.gizi-modal-backdrop.open .gizi-modal-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.gizi-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.gizi-modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0F172A !important;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+}
+
+.gizi-modal-subtitle {
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 3px;
+    font-weight: 500;
+}
+
+.gizi-modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.gizi-modal-close:hover {
+    background: #F1F5F9;
+    color: #0F172A;
+    border-color: #CBD5E1;
+}
+
+.gizi-modal-body {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+}
+
+.gizi-section-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gizi-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #475569;
+}
+
+.gizi-field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1E293B;
+    margin-bottom: 5px;
+}
+
+.gizi-field-label .req {
+    color: #DC2626;
+    margin-left: 2px;
+}
+
+.gizi-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: var(--font-sans);
+    color: #0F172A;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gizi-input::placeholder {
+    color: #94A3B8;
+}
+
+.gizi-input:hover {
+    border-color: #94A3B8;
+}
+
+.gizi-input:focus {
+    border-color: #164863;
+    box-shadow: 0 0 0 3px rgba(22, 72, 99, 0.14);
+}
+
+.gizi-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.gizi-input-group .gizi-input {
+    padding-right: 46px;
+    font-variant-numeric: tabular-nums;
+}
+
+.gizi-input-unit {
+    position: absolute;
+    right: 11px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #64748B;
+    pointer-events: none;
+    user-select: none;
+}
+
+.gizi-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 24px;
+    background: #F8FAFC;
+    border-top: 1px solid #E2E8F0;
+}
+
+.gizi-btn-secondary {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.gizi-btn-secondary:hover {
+    background: #F1F5F9;
+    border-color: #94A3B8;
+    color: #0F172A;
+}
+
+.gizi-btn-primary {
+    height: 38px;
+    padding: 0 18px;
+    border-radius: 8px;
+    border: 1px solid #164863;
+    background: #164863;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.gizi-btn-primary:hover {
+    background: #0F354A;
+    border-color: #0F354A;
+}
+
+.gizi-tbl-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #164863;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.gizi-tbl-btn:hover {
+    background: #164863;
+    border-color: #164863;
+    color: #FFFFFF;
+}
+
+.gizi-tbl-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #FECDD3;
+    background: #FFF1F2;
+    color: #BE123C;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.gizi-tbl-btn-danger:hover {
+    background: #E11D48;
+    border-color: #E11D48;
+    color: #FFFFFF;
 }

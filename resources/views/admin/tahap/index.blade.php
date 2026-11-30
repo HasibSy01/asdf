@@ -86,7 +86,11 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
                 <h2 class="text-sm font-bold text-white">Pencatatan Cepat Waktu Tahapan ({{ $batchNo }})</h2>
-                <p class="text-xs text-slate-400 mt-0.5">Tekan tombol aksi pada setiap tahapan agar sistem langsung merekam jam &amp; menghitung durasi otomatis</p>
+                <p class="text-xs text-slate-400 mt-0.5">Tekan tombol aksi pada setiap tahapan agar sistem langsung merekam jam real-time &amp; menghitung durasi otomatis</p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0f182c] border border-[#2a3d69] text-xs font-mono font-bold text-white whitespace-nowrap">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span id="realtime-clock-wita">{{ now()->format('H.i.s') }} WITA</span>
             </div>
         </div>
 
@@ -129,6 +133,11 @@
                                     @endif
                                 @elseif($rowStatus === 'berlangsung')
                                     <span class="text-sky-300 font-semibold">Sedang berjalan...</span>
+                                    @if($mulaiCarbon)
+                                        <div class="text-[11px] font-mono text-slate-400 mt-0.5 live-elapsed" data-mulai-iso="{{ $mulaiCarbon->toIso8601String() }}">
+                                            Menghitung durasi...
+                                        </div>
+                                    @endif
                                 @else
                                     <span>Belum selesai</span>
                                 @endif
@@ -445,4 +454,44 @@
         </div>
     </div>
 </div>
+
+<script>
+    (function () {
+        const clockEl = document.getElementById('realtime-clock-wita');
+        const elapsedEls = document.querySelectorAll('.live-elapsed');
+        const fmtWita = new Intl.DateTimeFormat('id-ID', {
+            timeZone: 'Asia/Makassar',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+        });
+
+        function tickRealtime() {
+            const now = new Date();
+            if (clockEl) {
+                const parts = fmtWita.formatToParts(now);
+                const h = parts.find(p => p.type === 'hour')?.value ?? '00';
+                const m = parts.find(p => p.type === 'minute')?.value ?? '00';
+                const s = parts.find(p => p.type === 'second')?.value ?? '00';
+                clockEl.textContent = h + '.' + m + '.' + s + ' WITA';
+            }
+            elapsedEls.forEach(function (el) {
+                const startMs = Date.parse(el.getAttribute('data-mulai-iso'));
+                if (!isNaN(startMs)) {
+                    const diffSec = Math.max(0, Math.floor((now.getTime() - startMs) / 1000));
+                    const hrs = Math.floor(diffSec / 3600);
+                    const mins = Math.floor((diffSec % 3600) / 60);
+                    const secs = diffSec % 60;
+                    el.textContent = hrs > 0
+                        ? 'Berjalan: ' + hrs + 'j ' + mins + 'm ' + secs + 'd'
+                        : 'Berjalan: ' + mins + 'm ' + secs + 'd';
+                }
+            });
+        }
+
+        tickRealtime();
+        setInterval(tickRealtime, 1000);
+    })();
+</script>
 @endsection

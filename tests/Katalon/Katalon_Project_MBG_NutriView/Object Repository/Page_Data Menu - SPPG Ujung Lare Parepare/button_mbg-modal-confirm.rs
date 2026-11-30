@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description></description>
+   <name>button_mbg-modal-confirm</name>
+   <tag></tag>
+   <elementGuidId>409738f8-afa5-4a5a-be69-79730a3d38a7</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id = 'mbg-modal-confirm']</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#mbg-modal-confirm</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>true</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>button</value>
+      <webElementGuid>8c89bd4f-8792-49c1-bebf-1ae69b7bd1c3</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>type</name>
+      <type>Main</type>
+      <value>button</value>
+      <webElementGuid>d0b643f4-d81f-4e28-b2bf-c0dc544ee7b9</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>id</name>
+      <type>Main</type>
+      <value>mbg-modal-confirm</value>
+      <webElementGuid>2bb29832-4039-45d4-bfc1-cda920fcfaa6</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>class</name>
+      <type>Main</type>
+      <value>mbg-modal-btn mbg-modal-btn-danger</value>
+      <webElementGuid>7e2cd7c6-f224-4ad8-b20b-6f6ebfc72294</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>text</name>
+      <type>Main</type>
+      <value>Ya, Hapus</value>
+      <webElementGuid>9e51efb8-537d-485c-a195-d941d75d9317</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>parent</name>
+      <type>Main</type>
+      <value>md5.v1-73185582d1d3dcd9d829f28374a695b3</value>
+      <webElementGuid>0af75367-78f5-4ec1-a0f7-80c3a1104b2f</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id = 'mbg-modal-confirm']</value>
+      <webElementGuid>305b6d13-e8ab-40e2-824a-3d736447c6cd</webElementGuid>
+   </webElementProperties>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:attributes</name>
+      <type>Main</type>
+      <value>//*[@id = 'mbg-modal-confirm']</value>
+      <webElementGuid>92fc20ff-ab5b-4bd1-a0a0-53f1c442e8b1</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:customAttributes</name>
+      <type>Main</type>
+      <value>//button[@type = 'button' and @id = 'mbg-modal-confirm' and (text() = 'Ya, Hapus' or . = 'Ya, Hapus')]</value>
+      <webElementGuid>947a779a-766c-4e2e-ab45-084a07944d1b</webElementGuid>
+   </webElementXpaths>
+</WebElementEntity>

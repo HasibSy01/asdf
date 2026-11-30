@@ -61,8 +61,8 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1f3056] pb-3">
                 <h2 class="text-sm font-bold text-white">{{ $selectedMenu->nama_menu }}</h2>
                 <div class="text-xs text-slate-400">
-                    Porsi Besar: {{ $selectedMenu->porsi_besar_rencana }} (&plusmn;{{ $selectedMenu->ukuran_porsi_besar_gram ?: $selectedMenu->ukuran_porsi_gram }}g) &middot;
-                    Porsi Kecil: {{ $selectedMenu->porsi_kecil_rencana }} (&plusmn;{{ $selectedMenu->ukuran_porsi_kecil_gram ?: 300 }}g)
+                    Porsi Besar: {{ $selectedMenu->porsi_besar_rencana }} porsi &middot;
+                    Porsi Kecil: {{ $selectedMenu->porsi_kecil_rencana }} porsi
                 </div>
             </div>
 
@@ -97,17 +97,30 @@
                     </table>
                 </div>
 
-                <!-- Right: Gizi per sajian Card -->
+                <!-- Right: Informasi Nilai Gizi per Keseluruhan Porsi -->
                 <div class="lg:col-span-4 bg-[#192748] border border-[#2a3d69] p-5 rounded-2xl space-y-3">
-                    <h3 class="text-xs font-bold text-white">Gizi per sajian</h3>
+                    <h3 class="text-xs font-bold text-white">Informasi Nilai Gizi per Porsi</h3>
+                    @if(!empty($hasilHitungKecil))
+                        <div class="space-y-0.5">
+                            <span class="badge badge-amber mb-1">Porsi Kecil</span>
+                            <div class="text-xs font-semibold text-slate-200">
+                                Energi {{ number_format($hasilHitungKecil['energi_kkal'], 2) }} kkal &bull; Protein {{ number_format($hasilHitungKecil['protein_g'], 2) }} gr
+                            </div>
+                            <div class="text-xs text-slate-300">
+                                Lemak {{ number_format($hasilHitungKecil['lemak_g'], 2) }} gr &bull; Karbohidrat {{ number_format($hasilHitungKecil['karbohidrat_g'], 2) }} gr &bull; Serat {{ number_format($hasilHitungKecil['serat_g'], 2) }} gr
+                            </div>
+                        </div>
+                    @endif
                     @if($hasilHitung)
-                        <div class="text-xs font-semibold text-slate-200">
-                            {{ number_format($hasilHitung['energi_kkal'], 1) }} kkal &bull; Protein {{ number_format($hasilHitung['protein_g'], 1) }} g
+                        <div class="space-y-0.5 pt-2 border-t border-[#2a3d69]">
+                            <span class="badge badge-info mb-1">Porsi Besar</span>
+                            <div class="text-xs font-semibold text-slate-200">
+                                Energi {{ number_format($hasilHitung['energi_kkal'], 2) }} kkal &bull; Protein {{ number_format($hasilHitung['protein_g'], 2) }} gr
+                            </div>
+                            <div class="text-xs text-slate-300">
+                                Lemak {{ number_format($hasilHitung['lemak_g'], 2) }} gr &bull; Karbohidrat {{ number_format($hasilHitung['karbohidrat_g'], 2) }} gr &bull; Serat {{ number_format($hasilHitung['serat_g'], 2) }} gr
+                            </div>
                         </div>
-                        <div class="text-xs text-slate-300">
-                            Lemak {{ number_format($hasilHitung['lemak_g'], 1) }} g &bull; Karbohidrat {{ number_format($hasilHitung['karbohidrat_g'], 1) }} g
-                        </div>
-                        <div class="text-xs text-slate-300">Serat {{ number_format($hasilHitung['serat_g'], 1) }} g</div>
                     @endif
 
                     <div class="pt-2 border-t border-[#2a3d69] space-y-2 text-[11px] text-slate-400">

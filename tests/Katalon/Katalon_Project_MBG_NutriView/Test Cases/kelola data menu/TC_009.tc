@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description></description>
+   <name>TC_009</name>
+   <tag></tag>
+   <integratedEntity>
+      <productName>TESTOPS</productName>
+      <properties>
+         <entry>
+            <key>createdByName</key>
+            <value>Zulkifli</value>
+         </entry>
+         <entry>
+            <key>lastModifiedByName</key>
+            <value>Zulkifli</value>
+         </entry>
+         <entry>
+            <key>createdByUuid</key>
+            <value>39fc5d1c-4bd2-4f1a-b09e-7afd04727fcb</value>
+         </entry>
+         <entry>
+            <key>lastModifiedByUuid</key>
+            <value>39fc5d1c-4bd2-4f1a-b09e-7afd04727fcb</value>
+         </entry>
+      </properties>
+      <type>TESTCASE</type>
+   </integratedEntity>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>32211aa9-1af8-4509-961c-0cd425526ebd</testCaseGuid>
+</TestCaseEntity>

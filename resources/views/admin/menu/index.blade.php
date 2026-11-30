@@ -16,10 +16,62 @@
         </p>
     </div>
 
-    @if($activeFormMenu && $activeFormMenu->catatan_revisi)
-        <div class="alert-box alert-danger">
-            <strong class="text-rose-300 block mb-1">Catatan Revisi dari Ahli Gizi ({{ $activeFormMenu->nama_menu }}):</strong>
-            <span class="text-xs text-rose-200">{{ $activeFormMenu->catatan_revisi }}</span>
+    <!-- Tempat Notifikasi Revisi dari Ahli Gizi -->
+    @if(isset($revisiMenus) && $revisiMenus->isNotEmpty())
+        <div class="bg-[#FFF1F2] border border-[#FDA4AF] rounded-xl p-4 sm:p-5 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-[#FECDD3] pb-2.5">
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#DC2626] text-white text-xs font-extrabold">
+                        {{ $revisiMenus->count() }}
+                    </span>
+                    <h2 class="text-sm font-bold text-[#881337]">Notifikasi Revisi dari Ahli Gizi</h2>
+                </div>
+                <span class="text-[11px] font-semibold text-[#9F1239]">Perbaiki menu lalu ajukan validasi ulang agar notifikasi selesai</span>
+            </div>
+
+            <div class="space-y-2.5">
+                @foreach($revisiMenus as $rm)
+                    @php
+                        $rmPayload = [
+                            'id' => $rm->id,
+                            'nama_menu' => $rm->nama_menu,
+                            'tanggal_penyajian' => optional($rm->tanggal_penyajian)->format('Y-m-d') ?? date('Y-m-d'),
+                            'jenis_makanan' => $rm->jenis_makanan ?? 'Makanan lengkap',
+                            'porsi_besar_rencana' => $rm->porsi_besar_rencana ?? 190,
+                            'porsi_kecil_rencana' => $rm->porsi_kecil_rencana ?? 110,
+                            'kelompok_penerima_id' => $rm->kelompok_penerima_id ? (string)$rm->kelompok_penerima_id : '',
+                            'status' => $rm->status ?? 'draft',
+                            'catatan_revisi' => $rm->catatan_revisi ?? '',
+                            'foto_url' => ($rm->foto_menu && file_exists(public_path($rm->foto_menu))) ? asset($rm->foto_menu) : '',
+                            'update_url' => route('admin.menu.update', $rm->id),
+                            'bahans' => $rm->menuBahans->map(function ($mb) {
+                                return [
+                                    'bahan_baku_id' => (string)$mb->bahan_baku_id,
+                                    'jumlah_batch' => $mb->jumlah_batch,
+                                    'satuan' => $mb->satuan,
+                                    'komponen' => $mb->komponen,
+                                    'berat_porsi_besar' => $mb->berat_porsi_besar_gram > 0 ? $mb->berat_porsi_besar_gram : $mb->berat_per_sajian_gram,
+                                    'berat_porsi_kecil' => $mb->berat_porsi_kecil_gram > 0 ? $mb->berat_porsi_kecil_gram : round($mb->berat_per_sajian_gram * 0.68, 1),
+                                ];
+                            })->values()->all(),
+                        ];
+                    @endphp
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-lg bg-white border border-[#FECDD3]">
+                        <div class="space-y-1 min-w-0">
+                            <div class="text-xs font-bold text-[#0F172A]">
+                                {{ $rm->nama_menu }}
+                                <span class="font-normal text-[#64748B]">&middot; {{ optional($rm->tanggal_penyajian)->format('d M Y') }}</span>
+                            </div>
+                            <div class="text-xs text-[#1E293B] leading-relaxed">
+                                <span class="font-semibold text-[#9F1239]">Catatan Ahli Gizi:</span> {{ $rm->catatan_revisi }}
+                            </div>
+                        </div>
+                        <button type="button" onclick='openMenuModalEdit(@json($rmPayload))' class="gizi-btn-primary shrink-0 text-xs" style="height:34px;padding:0 14px;">
+                            Perbaiki Sekarang
+                        </button>
+                    </div>
+                @endforeach
+            </div>
         </div>
     @endif
 
@@ -41,13 +93,13 @@
                 </select>
             </div>
             <div class="flex flex-wrap items-center gap-2.5">
-                <button type="submit" class="btn btn-secondary">Cari</button>
+                <button type="submit" class="gizi-btn-secondary">Cari</button>
                 @if(request('search') || request('status'))
-                    <a href="{{ route('admin.menu.index') }}" class="btn btn-secondary">Reset</a>
+                    <a href="{{ route('admin.menu.index') }}" class="gizi-btn-secondary inline-flex items-center">Reset</a>
                 @endif
-                <a href="{{ route('admin.menu.index', ['create' => 1]) }}#form-menu" class="btn btn-primary">
+                <button type="button" onclick="openMenuModalCreate()" class="gizi-btn-primary">
                     + Tambah Menu
-                </a>
+                </button>
             </div>
         </form>
 
@@ -71,40 +123,68 @@
                                 'terpublikasi' => 'Terpublikasi',
                                 default => ucfirst($m->status),
                             };
+                            $menuPayload = [
+                                'id' => $m->id,
+                                'nama_menu' => $m->nama_menu,
+                                'tanggal_penyajian' => optional($m->tanggal_penyajian)->format('Y-m-d') ?? date('Y-m-d'),
+                                'jenis_makanan' => $m->jenis_makanan ?? 'Makanan lengkap',
+                                'ukuran_porsi_besar_gram' => $m->ukuran_porsi_besar_gram ?: ($m->ukuran_porsi_gram ?: 450),
+                                'ukuran_porsi_kecil_gram' => $m->ukuran_porsi_kecil_gram ?: 300,
+                                'porsi_besar_rencana' => $m->porsi_besar_rencana ?? 190,
+                                'porsi_kecil_rencana' => $m->porsi_kecil_rencana ?? 110,
+                                'kelompok_penerima_id' => $m->kelompok_penerima_id ? (string)$m->kelompok_penerima_id : '',
+                                'status' => $m->status ?? 'draft',
+                                'catatan_revisi' => $m->catatan_revisi ?? '',
+                                'foto_url' => ($m->foto_menu && file_exists(public_path($m->foto_menu))) ? asset($m->foto_menu) : '',
+                                'update_url' => route('admin.menu.update', $m->id),
+                                'bahans' => $m->menuBahans->map(function ($mb) {
+                                    return [
+                                        'bahan_baku_id' => (string)$mb->bahan_baku_id,
+                                        'jumlah_batch' => $mb->jumlah_batch,
+                                        'satuan' => $mb->satuan,
+                                        'komponen' => $mb->komponen,
+                                        'berat_porsi_besar' => $mb->berat_porsi_besar_gram > 0 ? $mb->berat_porsi_besar_gram : $mb->berat_per_sajian_gram,
+                                        'berat_porsi_kecil' => $mb->berat_porsi_kecil_gram > 0 ? $mb->berat_porsi_kecil_gram : round($mb->berat_per_sajian_gram * 0.68, 1),
+                                    ];
+                                })->values()->all(),
+                            ];
                         @endphp
                         <tr>
                             <td class="font-medium text-white">
                                 {{ $m->nama_menu }} &middot; {{ optional($m->tanggal_penyajian)->format('d M Y') }}
                                 <div class="text-[11px] text-slate-400 font-normal">
-                                    {{ $m->jenis_makanan }} &bull; Porsi Besar: {{ $m->porsi_besar_rencana }} ({{ $m->ukuran_porsi_besar_gram ?: $m->ukuran_porsi_gram }}g) &bull; Porsi Kecil: {{ $m->porsi_kecil_rencana }} ({{ $m->ukuran_porsi_kecil_gram ?: 300 }}g)
+                                    {{ $m->jenis_makanan }} &bull; Porsi Besar: {{ $m->porsi_besar_rencana }} &bull; Porsi Kecil: {{ $m->porsi_kecil_rencana }} (Total {{ $m->jumlah_porsi_rencana }} porsi)
                                 </div>
                             </td>
                             <td class="text-slate-300">{{ $m->kelompokPenerima?->nama_kelompok ?? 'Semua kelompok' }}</td>
                             <td class="text-slate-300">
-                                <span class="badge {{ $m->status === 'terpublikasi' ? 'badge-success' : ($m->status === 'tervalidasi' ? 'badge-info' : 'badge-warning') }}">
-                                    {{ $statusLabel }}
-                                </span>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="badge {{ $m->status === 'terpublikasi' ? 'badge-success' : ($m->status === 'tervalidasi' ? 'badge-info' : 'badge-warning') }}">
+                                        {{ $statusLabel }}
+                                    </span>
+                                    @if($m->catatan_revisi)
+                                        <span class="badge badge-danger">Perlu Revisi</span>
+                                    @endif
+                                </div>
                             </td>
                             <td>
-                                <div class="flex flex-wrap items-center gap-2 text-xs">
-                                    <a href="{{ route('admin.menu.index', ['edit' => $m->id]) }}#form-menu" class="text-slate-300 hover:text-white underline">
+                                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                                    <button type="button" onclick='openMenuModalEdit(@json($menuPayload))' class="gizi-tbl-btn">
                                         Lihat / Ubah
-                                    </a>
+                                    </button>
                                     @if($m->status === 'draft')
-                                        <span class="text-slate-600">/</span>
                                         <form method="POST" action="{{ route('admin.menu.kirim_validasi', $m->id) }}" style="display:inline;">
                                             @csrf
-                                            <button type="submit" class="text-sky-300 hover:text-sky-200 underline bg-transparent border-0 cursor-pointer p-0 text-xs">
+                                            <button type="submit" class="gizi-tbl-btn">
                                                 Ajukan Validasi
                                             </button>
                                         </form>
                                     @endif
                                     @if($m->status !== 'terpublikasi')
-                                        <span class="text-slate-600">/</span>
                                         <form method="POST" action="{{ route('admin.menu.destroy', $m->id) }}" style="display:inline;" onsubmit="return mbgConfirmForm(event, 'Hapus menu {{ addslashes($m->nama_menu) }}? Data riwayat yang terkait akan ikut diperiksa.', 'Hapus Data Menu?')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="text-rose-400 hover:text-rose-300 bg-transparent border-0 cursor-pointer p-0 text-xs">
+                                            <button type="submit" class="gizi-tbl-btn-danger">
                                                 Hapus
                                             </button>
                                         </form>
@@ -128,215 +208,7 @@
         @endif
     </div>
 
-    <!-- Section 2: Tambah atau Ubah Menu -->
-    <div class="card" id="form-menu">
-        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
-            <h2 class="card-title mb-0">
-                @if($activeFormMenu)
-                    Ubah menu &middot; {{ $activeFormMenu->nama_menu }}
-                @else
-                    Tambah menu baru
-                @endif
-            </h2>
-            @if($activeFormMenu)
-                <a href="{{ route('admin.menu.index', ['create' => 1]) }}#form-menu" class="text-xs text-sky-300 hover:underline">
-                    + Buat menu baru saja
-                </a>
-            @endif
-        </div>
-
-        <form method="POST" action="{{ $activeFormMenu ? route('admin.menu.update', $activeFormMenu->id) : route('admin.menu.store') }}" enctype="multipart/form-data">
-            @csrf
-
-            <div class="grid-2">
-                <!-- Left Form -->
-                <div>
-                    <div class="form-group">
-                        <label class="form-label">Nama menu *</label>
-                        <input type="text" name="nama_menu" value="{{ old('nama_menu', $activeFormMenu?->nama_menu ?? '') }}" required class="form-input" placeholder="Contoh: Paket Nasi Ayam Semur & Tempe">
-                    </div>
-
-                    <div class="grid-2 gap-4">
-                        <div class="form-group">
-                            <label class="form-label">Tanggal penyajian *</label>
-                            <input type="date" name="tanggal_penyajian" value="{{ old('tanggal_penyajian', optional($activeFormMenu?->tanggal_penyajian)->format('Y-m-d') ?? date('Y-m-d')) }}" required class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Jenis makanan *</label>
-                            @php $jenisVal = old('jenis_makanan', $activeFormMenu?->jenis_makanan ?? 'Makanan lengkap'); @endphp
-                            <select name="jenis_makanan" class="form-select">
-                                <option value="Makanan lengkap" {{ $jenisVal === 'Makanan lengkap' ? 'selected' : '' }}>Makanan lengkap</option>
-                                <option value="Kudapan bergizi" {{ $jenisVal === 'Kudapan bergizi' ? 'selected' : '' }}>Kudapan bergizi</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="grid-2 gap-4">
-                        <div class="form-group">
-                            <label class="form-label">Ukuran Porsi Besar (gram) *</label>
-                            <input type="number" name="ukuran_porsi_besar_gram" min="50" value="{{ old('ukuran_porsi_besar_gram', $activeFormMenu?->ukuran_porsi_besar_gram ?? $activeFormMenu?->ukuran_porsi_gram ?? 450) }}" required class="form-input" placeholder="450">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Ukuran Porsi Kecil (gram) *</label>
-                            <input type="number" name="ukuran_porsi_kecil_gram" min="50" value="{{ old('ukuran_porsi_kecil_gram', $activeFormMenu?->ukuran_porsi_kecil_gram ?? 300) }}" required class="form-input" placeholder="300">
-                        </div>
-                    </div>
-
-                    <div class="grid-2 gap-4">
-                        <div class="form-group">
-                            <label class="form-label">Target Porsi Besar *</label>
-                            <input type="number" name="porsi_besar_rencana" min="0" value="{{ old('porsi_besar_rencana', $activeFormMenu?->porsi_besar_rencana ?? 190) }}" required class="form-input" placeholder="190">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Target Porsi Kecil *</label>
-                            <input type="number" name="porsi_kecil_rencana" min="0" value="{{ old('porsi_kecil_rencana', $activeFormMenu?->porsi_kecil_rencana ?? 110) }}" required class="form-input" placeholder="110">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Kelompok penerima *</label>
-                        @php $kelVal = old('kelompok_penerima_id', $activeFormMenu?->kelompok_penerima_id); @endphp
-                        <select name="kelompok_penerima_id" class="form-select">
-                            <option value="">Semua kelompok / Tahap 1</option>
-                            @foreach($kelompoks as $kel)
-                                <option value="{{ $kel->id }}" {{ (string)$kelVal === (string)$kel->id ? 'selected' : '' }}>
-                                    {{ $kel->kategori }} &middot; {{ $kel->nama_kelompok }} ({{ $kel->jumlah_penerima }} penerima)
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Right Box: Foto & Status -->
-                <div class="flex flex-col justify-between">
-                    <div>
-                        <div id="foto-preview-box" class="w-full h-44 rounded-xl border border-dashed border-[#2b4170] bg-[#1a284a] flex flex-col items-center justify-center text-slate-400 text-xs mb-3 overflow-hidden">
-                            @if($activeFormMenu && $activeFormMenu->foto_menu && file_exists(public_path($activeFormMenu->foto_menu)))
-                                <img id="foto-preview-img" src="{{ asset($activeFormMenu->foto_menu) }}" alt="{{ $activeFormMenu->nama_menu }}" class="w-full h-full object-cover">
-                            @else
-                                <img id="foto-preview-img" src="" alt="" class="w-full h-full object-cover" style="display:none;">
-                                <div id="foto-placeholder" class="flex flex-col items-center">
-                                    <span class="text-2xl mb-1 text-slate-500">+</span>
-                                    <span>Unggah foto menu (JPG/PNG, maks 2 MB)</span>
-                                </div>
-                            @endif
-                        </div>
-                        <input type="file" id="foto_menu_input" name="foto_menu" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="previewMenuPhoto(this)">
-                        <button type="button" onclick="document.getElementById('foto_menu_input').click()" class="btn btn-secondary text-xs mb-4">
-                            Unggah / Ganti Foto
-                        </button>
-                    </div>
-
-                    <div class="space-y-1">
-                        @php $currStatus = $activeFormMenu?->status ?? 'draft'; @endphp
-                        <span class="badge badge-amber mb-1">
-                            Status: {{ ucfirst(str_replace('_', ' ', $currStatus)) }}
-                        </span>
-                        <div class="text-[11px] text-slate-400">
-                            @if($currStatus === 'terpublikasi' || $currStatus === 'tervalidasi')
-                                Peringatan FR-007: Mengubah komposisi bahan akan otomatis mengembalikan status ke <strong>Menunggu Validasi</strong> agar ditinjau ulang Ahli Gizi.
-                            @else
-                                Status diteruskan ke Ahli Gizi untuk validasi AKG, bukan dipublikasikan langsung oleh Admin.
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Table: Bahan dan jumlah untuk sajian rencana -->
-            <div class="pt-4 border-t border-[#213359] mt-6">
-                <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
-                    <div class="text-xs font-bold text-white">
-                        Bahan dan takaran untuk Porsi Besar ({{ $activeFormMenu?->porsi_besar_rencana ?? 190 }}) &amp; Porsi Kecil ({{ $activeFormMenu?->porsi_kecil_rencana ?? 110 }})
-                    </div>
-                    <button type="button" onclick="tambahBarisBahan()" class="btn btn-secondary text-xs">
-                        + Tambah Bahan
-                    </button>
-                </div>
-
-                <div class="table-responsive">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Bahan terkait stok gudang</th>
-                                <th style="width: 100px;">Jumlah batch</th>
-                                <th style="width: 80px;">Satuan</th>
-                                <th style="width: 125px;">Komponen</th>
-                                <th style="width: 115px;">Gram Porsi Besar</th>
-                                <th style="width: 115px;">Gram Porsi Kecil</th>
-                                <th style="width: 70px;">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="menu-bahan-rows">
-                            @php
-                                $existingBahans = $activeFormMenu?->menuBahans ?? collect();
-                            @endphp
-                            @if($existingBahans->isNotEmpty())
-                                @foreach($existingBahans as $mb)
-                                    <tr class="bahan-row">
-                                        <td>
-                                            <select name="bahan_ids[]" class="form-select text-xs">
-                                                <option value="">-- Pilih bahan baku --</option>
-                                                @foreach($bahanBakus as $b)
-                                                    <option value="{{ $b->id }}" {{ (string)$mb->bahan_baku_id === (string)$b->id ? 'selected' : '' }}>
-                                                        {{ $b->nama_bahan }} (lot {{ $b->kode_lot }}{{ $b->tanggal_kedaluwarsa && $b->tanggal_kedaluwarsa->lt(\Carbon\Carbon::today()) ? ' · KEDALUWARSA!' : '' }})
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        </td>
-                                        <td><input type="number" step="0.1" name="jumlah_batch[]" value="{{ $mb->jumlah_batch }}" class="form-input text-xs"></td>
-                                        <td><input type="text" name="satuan[]" value="{{ $mb->satuan }}" class="form-input text-xs"></td>
-                                        <td><input type="text" name="komponen[]" value="{{ $mb->komponen }}" class="form-input text-xs" placeholder="Nasi / Lauk / Sayur"></td>
-                                        <td><input type="number" step="0.1" name="berat_porsi_besar[]" value="{{ $mb->berat_porsi_besar_gram > 0 ? $mb->berat_porsi_besar_gram : $mb->berat_per_sajian_gram }}" class="form-input text-xs"></td>
-                                        <td><input type="number" step="0.1" name="berat_porsi_kecil[]" value="{{ $mb->berat_porsi_kecil_gram > 0 ? $mb->berat_porsi_kecil_gram : round($mb->berat_per_sajian_gram * 0.68, 1) }}" class="form-input text-xs"></td>
-                                        <td>
-                                            <button type="button" onclick="hapusBarisBahan(this)" class="text-rose-400 hover:text-rose-300 bg-transparent border-0 cursor-pointer text-xs">Hapus</button>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            @else
-                                <tr class="bahan-row">
-                                    <td>
-                                        <select name="bahan_ids[]" class="form-select text-xs">
-                                            <option value="">-- Pilih bahan baku --</option>
-                                            @foreach($bahanBakus as $b)
-                                                <option value="{{ $b->id }}">
-                                                    {{ $b->nama_bahan }} (lot {{ $b->kode_lot }}{{ $b->tanggal_kedaluwarsa && $b->tanggal_kedaluwarsa->lt(\Carbon\Carbon::today()) ? ' · KEDALUWARSA!' : '' }})
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    </td>
-                                    <td><input type="number" step="0.1" name="jumlah_batch[]" value="20" class="form-input text-xs"></td>
-                                    <td><input type="text" name="satuan[]" value="kg" class="form-input text-xs"></td>
-                                    <td><input type="text" name="komponen[]" value="Nasi" class="form-input text-xs"></td>
-                                    <td><input type="number" step="0.1" name="berat_porsi_besar[]" value="80" class="form-input text-xs"></td>
-                                    <td><input type="number" step="0.1" name="berat_porsi_kecil[]" value="55" class="form-input text-xs"></td>
-                                    <td>
-                                        <button type="button" onclick="hapusBarisBahan(this)" class="text-rose-400 hover:text-rose-300 bg-transparent border-0 cursor-pointer text-xs">Hapus</button>
-                                    </td>
-                                </tr>
-                            @endif
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- Action Buttons Row -->
-                <div class="flex flex-wrap items-center gap-3 mt-6">
-                    <button type="submit" name="action_type" value="simpan" class="btn btn-secondary">
-                        {{ $activeFormMenu ? 'Simpan Perubahan Menu' : 'Simpan sebagai Draft' }}
-                    </button>
-                    <button type="submit" name="action_type" value="kirim_validasi" class="btn btn-primary">
-                        Simpan &amp; Ajukan Validasi Ahli Gizi
-                    </button>
-                    <a href="{{ route('admin.menu.index') }}" class="btn btn-secondary">
-                        Batal
-                    </a>
-                </div>
-            </div>
-        </form>
-    </div>
-
-    <!-- Section 3: 2 Bottom Cards -->
+    <!-- Section 2: 2 Bottom Cards -->
     <div class="grid-2">
         <!-- Nilai Gizi · Hanya Baca -->
         <div class="card flex flex-col justify-between">
@@ -402,38 +274,437 @@
     </div>
 </div>
 
+<!-- Popup Modal: Tambah / Ubah Data Menu -->
+<div id="menu-modal" class="gizi-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="menu-modal-title">
+    <div class="gizi-modal-dialog gizi-modal-dialog-wide" onclick="event.stopPropagation()">
+        <div class="gizi-modal-header">
+            <div>
+                <h2 class="gizi-modal-title" id="menu-modal-title">
+                    {{ $activeFormMenu ? 'Ubah Menu · ' . $activeFormMenu->nama_menu : 'Tambah Menu Baru' }}
+                </h2>
+                <p class="gizi-modal-subtitle" id="menu-modal-subtitle">
+                    Atur detail menu, target Porsi Besar &amp; Porsi Kecil, foto, dan komposisi bahan baku.
+                </p>
+            </div>
+            <button type="button" class="gizi-modal-close" onclick="closeMenuModal()" aria-label="Tutup">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <form id="menu-form" method="POST" action="{{ $activeFormMenu ? route('admin.menu.update', $activeFormMenu->id) : route('admin.menu.store') }}" enctype="multipart/form-data">
+            @csrf
+
+            <div class="gizi-modal-body">
+                <!-- Catatan Revisi (jika ada) -->
+                <div id="menu-modal-revisi-box" class="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800 {{ ($activeFormMenu && $activeFormMenu->catatan_revisi) ? '' : 'hidden' }}">
+                    <strong class="block mb-0.5">Catatan Revisi dari Ahli Gizi:</strong>
+                    <span id="menu-modal-revisi-text">{{ $activeFormMenu?->catatan_revisi ?? '' }}</span>
+                </div>
+
+                <!-- Grid Info Utama & Foto -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <!-- Kiri: Identitas & Porsi -->
+                    <div class="lg:col-span-8 space-y-3.5">
+                        <div>
+                            <label class="gizi-field-label" for="input-menu-nama">Nama menu<span class="req">*</span></label>
+                            <input type="text" id="input-menu-nama" name="nama_menu"
+                                   value="{{ old('nama_menu', $activeFormMenu?->nama_menu ?? '') }}" required
+                                   class="gizi-input" placeholder="Contoh: Paket Nasi Ayam Semur & Tempe">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="gizi-field-label" for="input-menu-tanggal">Tanggal penyajian<span class="req">*</span></label>
+                                <input type="date" id="input-menu-tanggal" name="tanggal_penyajian"
+                                       value="{{ old('tanggal_penyajian', optional($activeFormMenu?->tanggal_penyajian)->format('Y-m-d') ?? date('Y-m-d')) }}" required
+                                       class="gizi-input">
+                            </div>
+                            <div>
+                                <label class="gizi-field-label" for="input-menu-jenis">Jenis makanan<span class="req">*</span></label>
+                                @php $jenisVal = old('jenis_makanan', $activeFormMenu?->jenis_makanan ?? 'Makanan lengkap'); @endphp
+                                <select id="input-menu-jenis" name="jenis_makanan" class="gizi-input">
+                                    <option value="Makanan lengkap" {{ $jenisVal === 'Makanan lengkap' ? 'selected' : '' }}>Makanan lengkap</option>
+                                    <option value="Kudapan bergizi" {{ $jenisVal === 'Kudapan bergizi' ? 'selected' : '' }}>Kudapan bergizi</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        @php
+                            $allBesar = (int) $kelompoks->sum('penerima_porsi_besar');
+                            $allKecil = (int) $kelompoks->sum('penerima_porsi_kecil');
+                            $defBesar = old('porsi_besar_rencana', $activeFormMenu?->porsi_besar_rencana ?? ($allBesar > 0 ? $allBesar : 190));
+                            $defKecil = old('porsi_kecil_rencana', $activeFormMenu?->porsi_kecil_rencana ?? ($allKecil > 0 ? $allKecil : 110));
+                        @endphp
+                        <div>
+                            <label class="gizi-field-label" for="input-menu-kelompok">Kelompok penerima (otomatis sinkron porsi)</label>
+                            @php $kelVal = old('kelompok_penerima_id', $activeFormMenu?->kelompok_penerima_id); @endphp
+                            <select id="input-menu-kelompok" name="kelompok_penerima_id" onchange="syncPorsiDariKelompok()" class="gizi-input">
+                                <option value="" data-besar="{{ $allBesar > 0 ? $allBesar : 190 }}" data-kecil="{{ $allKecil > 0 ? $allKecil : 110 }}">
+                                    Semua kelompok ({{ $allBesar }} Besar · {{ $allKecil }} Kecil)
+                                </option>
+                                @foreach($kelompoks as $kel)
+                                    <option value="{{ $kel->id }}"
+                                            data-besar="{{ (int) $kel->penerima_porsi_besar }}"
+                                            data-kecil="{{ (int) $kel->penerima_porsi_kecil }}"
+                                            {{ (string)$kelVal === (string)$kel->id ? 'selected' : '' }}>
+                                        {{ $kel->kategori }} &middot; {{ $kel->nama_kelompok }} ({{ (int) $kel->penerima_porsi_besar }} Besar · {{ (int) $kel->penerima_porsi_kecil }} Kecil)
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="gizi-section-box">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="gizi-section-label">Target Porsi</div>
+                                <span id="menu-total-porsi-badge" class="text-[11px] font-bold text-[#164863]">
+                                    Total: {{ (int)$defBesar + (int)$defKecil }} porsi
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="gizi-field-label" for="input-menu-target-besar">Porsi Besar<span class="req">*</span></label>
+                                    <div class="gizi-input-group">
+                                        <input type="number" id="input-menu-target-besar" name="porsi_besar_rencana" min="0"
+                                               value="{{ $defBesar }}" required oninput="updateTotalPorsiLabel()"
+                                               class="gizi-input" placeholder="190">
+                                        <span class="gizi-input-unit">porsi</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="gizi-field-label" for="input-menu-target-kecil">Porsi Kecil<span class="req">*</span></label>
+                                    <div class="gizi-input-group">
+                                        <input type="number" id="input-menu-target-kecil" name="porsi_kecil_rencana" min="0"
+                                               value="{{ $defKecil }}" required oninput="updateTotalPorsiLabel()"
+                                               class="gizi-input" placeholder="110">
+                                        <span class="gizi-input-unit">porsi</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kanan: Foto & Status -->
+                    <div class="lg:col-span-4 flex flex-col justify-between gap-3">
+                        <div>
+                            <label class="gizi-field-label">Foto menu</label>
+                            <div id="foto-preview-box" class="w-full h-40 rounded-lg border border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center text-slate-500 text-xs mb-2.5 overflow-hidden">
+                                @if($activeFormMenu && $activeFormMenu->foto_menu && file_exists(public_path($activeFormMenu->foto_menu)))
+                                    <img id="foto-preview-img" src="{{ asset($activeFormMenu->foto_menu) }}" alt="{{ $activeFormMenu->nama_menu }}" class="w-full h-full object-cover">
+                                    <div id="foto-placeholder" class="flex flex-col items-center text-center px-3" style="display:none;">
+                                        <span class="text-xl mb-1 text-slate-400">+</span>
+                                        <span>Unggah foto (JPG/PNG, maks 2 MB)</span>
+                                    </div>
+                                @else
+                                    <img id="foto-preview-img" src="" alt="" class="w-full h-full object-cover" style="display:none;">
+                                    <div id="foto-placeholder" class="flex flex-col items-center text-center px-3">
+                                        <span class="text-xl mb-1 text-slate-400">+</span>
+                                        <span>Unggah foto (JPG/PNG, maks 2 MB)</span>
+                                    </div>
+                                @endif
+                            </div>
+                            <input type="file" id="foto_menu_input" name="foto_menu" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="previewMenuPhoto(this)">
+                            <button type="button" onclick="document.getElementById('foto_menu_input').click()" class="gizi-btn-secondary w-full text-xs">
+                                Unggah / Ganti Foto
+                            </button>
+                        </div>
+
+                        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
+                            @php $currStatus = $activeFormMenu?->status ?? 'draft'; @endphp
+                            <span id="menu-modal-status-badge" class="badge badge-amber">
+                                Status: {{ ucfirst(str_replace('_', ' ', $currStatus)) }}
+                            </span>
+                            <div id="menu-modal-status-note" class="text-[11px] text-slate-600 leading-relaxed">
+                                @if($currStatus === 'terpublikasi' || $currStatus === 'tervalidasi')
+                                    Mengubah komposisi bahan akan otomatis mengembalikan status ke <strong>Menunggu Validasi</strong> agar ditinjau ulang Ahli Gizi.
+                                @else
+                                    Status diteruskan ke Ahli Gizi untuk validasi AKG sebelum tayang di portal publik.
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Komposisi Bahan -->
+                <div class="gizi-section-box">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="gizi-section-label">Komposisi Bahan &amp; Takaran per Porsi</div>
+                        <button type="button" onclick="tambahBarisBahan()" class="gizi-tbl-btn">
+                            + Tambah Bahan
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Bahan terkait stok gudang</th>
+                                    <th style="width: 88px;">Batch</th>
+                                    <th style="width: 72px;">Satuan</th>
+                                    <th style="width: 110px;">Komponen</th>
+                                    <th style="width: 96px;">Gram Besar</th>
+                                    <th style="width: 96px;">Gram Kecil</th>
+                                    <th style="width: 68px;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="menu-bahan-rows">
+                                @php
+                                    $existingBahans = $activeFormMenu?->menuBahans ?? collect();
+                                @endphp
+                                @if($existingBahans->isNotEmpty())
+                                    @foreach($existingBahans as $mb)
+                                        <tr class="bahan-row">
+                                            <td>
+                                                <select name="bahan_ids[]" class="gizi-input text-xs">
+                                                    <option value="">-- Pilih bahan baku --</option>
+                                                    @foreach($bahanBakus as $b)
+                                                        <option value="{{ $b->id }}" {{ (string)$mb->bahan_baku_id === (string)$b->id ? 'selected' : '' }}>
+                                                            {{ $b->nama_bahan }}{{ $b->tanggal_kedaluwarsa && $b->tanggal_kedaluwarsa->lt(\Carbon\Carbon::today()) ? ' · KEDALUWARSA!' : '' }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </td>
+                                            <td><input type="number" step="0.1" name="jumlah_batch[]" value="{{ $mb->jumlah_batch }}" class="gizi-input text-xs"></td>
+                                            <td><input type="text" name="satuan[]" value="{{ $mb->satuan }}" class="gizi-input text-xs"></td>
+                                            <td><input type="text" name="komponen[]" value="{{ $mb->komponen }}" class="gizi-input text-xs" placeholder="Nasi / Lauk"></td>
+                                            <td><input type="number" step="0.1" name="berat_porsi_besar[]" value="{{ $mb->berat_porsi_besar_gram > 0 ? $mb->berat_porsi_besar_gram : $mb->berat_per_sajian_gram }}" class="gizi-input text-xs"></td>
+                                            <td><input type="number" step="0.1" name="berat_porsi_kecil[]" value="{{ $mb->berat_porsi_kecil_gram > 0 ? $mb->berat_porsi_kecil_gram : round($mb->berat_per_sajian_gram * 0.68, 1) }}" class="gizi-input text-xs"></td>
+                                            <td>
+                                                <button type="button" onclick="hapusBarisBahan(this)" class="gizi-tbl-btn-danger">Hapus</button>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                @else
+                                    <tr class="bahan-row">
+                                        <td>
+                                            <select name="bahan_ids[]" class="gizi-input text-xs">
+                                                <option value="">-- Pilih bahan baku --</option>
+                                                @foreach($bahanBakus as $b)
+                                                    <option value="{{ $b->id }}">
+                                                        {{ $b->nama_bahan }}{{ $b->tanggal_kedaluwarsa && $b->tanggal_kedaluwarsa->lt(\Carbon\Carbon::today()) ? ' · KEDALUWARSA!' : '' }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </td>
+                                        <td><input type="number" step="0.1" name="jumlah_batch[]" value="20" class="gizi-input text-xs"></td>
+                                        <td><input type="text" name="satuan[]" value="kg" class="gizi-input text-xs"></td>
+                                        <td><input type="text" name="komponen[]" value="Nasi" class="gizi-input text-xs"></td>
+                                        <td><input type="number" step="0.1" name="berat_porsi_besar[]" value="80" class="gizi-input text-xs"></td>
+                                        <td><input type="number" step="0.1" name="berat_porsi_kecil[]" value="55" class="gizi-input text-xs"></td>
+                                        <td>
+                                            <button type="button" onclick="hapusBarisBahan(this)" class="gizi-tbl-btn-danger">Hapus</button>
+                                        </td>
+                                    </tr>
+                                @endif
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gizi-modal-footer flex-wrap">
+                <button type="button" onclick="closeMenuModal()" class="gizi-btn-secondary">
+                    Batal
+                </button>
+                <button type="submit" id="btn-menu-simpan" name="action_type" value="simpan" class="gizi-btn-secondary">
+                    {{ $activeFormMenu ? 'Simpan Perubahan Menu' : 'Simpan sebagai Draft' }}
+                </button>
+                <button type="submit" name="action_type" value="kirim_validasi" class="gizi-btn-primary">
+                    Simpan &amp; Ajukan Validasi Ahli Gizi
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <template id="bahan-row-template">
     <tr class="bahan-row">
         <td>
-            <select name="bahan_ids[]" class="form-select text-xs">
+            <select name="bahan_ids[]" class="gizi-input text-xs">
                 <option value="">-- Pilih bahan baku --</option>
                 @foreach($bahanBakus as $b)
                     <option value="{{ $b->id }}">
-                        {{ $b->nama_bahan }} (lot {{ $b->kode_lot }}{{ $b->tanggal_kedaluwarsa && $b->tanggal_kedaluwarsa->lt(\Carbon\Carbon::today()) ? ' · KEDALUWARSA!' : '' }})
+                        {{ $b->nama_bahan }}{{ $b->tanggal_kedaluwarsa && $b->tanggal_kedaluwarsa->lt(\Carbon\Carbon::today()) ? ' · KEDALUWARSA!' : '' }}
                     </option>
                 @endforeach
             </select>
         </td>
-        <td><input type="number" step="0.1" name="jumlah_batch[]" value="10" class="form-input text-xs"></td>
-        <td><input type="text" name="satuan[]" value="kg" class="form-input text-xs"></td>
-        <td><input type="text" name="komponen[]" value="Lauk" class="form-input text-xs"></td>
-        <td><input type="number" step="0.1" name="berat_porsi_besar[]" value="50" class="form-input text-xs"></td>
-        <td><input type="number" step="0.1" name="berat_porsi_kecil[]" value="35" class="form-input text-xs"></td>
+        <td><input type="number" step="0.1" name="jumlah_batch[]" value="10" class="gizi-input text-xs"></td>
+        <td><input type="text" name="satuan[]" value="kg" class="gizi-input text-xs"></td>
+        <td><input type="text" name="komponen[]" value="Lauk" class="gizi-input text-xs"></td>
+        <td><input type="number" step="0.1" name="berat_porsi_besar[]" value="50" class="gizi-input text-xs"></td>
+        <td><input type="number" step="0.1" name="berat_porsi_kecil[]" value="35" class="gizi-input text-xs"></td>
         <td>
-            <button type="button" onclick="hapusBarisBahan(this)" class="text-rose-400 hover:text-rose-300 bg-transparent border-0 cursor-pointer text-xs">Hapus</button>
+            <button type="button" onclick="hapusBarisBahan(this)" class="gizi-tbl-btn-danger">Hapus</button>
         </td>
     </tr>
 </template>
 
 @push('scripts')
 <script>
-function tambahBarisBahan() {
+const menuModal = document.getElementById('menu-modal');
+const menuStoreUrl = "{{ route('admin.menu.store') }}";
+const todayIso = "{{ date('Y-m-d') }}";
+
+function openMenuModal() {
+    menuModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () {
+        var namaEl = document.getElementById('input-menu-nama');
+        if (namaEl) namaEl.focus();
+    }, 80);
+}
+
+function closeMenuModal() {
+    menuModal.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function createBahanRow(data) {
     var tpl = document.getElementById('bahan-row-template');
-    var tbody = document.getElementById('menu-bahan-rows');
-    if (tpl && tbody) {
-        tbody.appendChild(tpl.content.cloneNode(true));
+    var frag = tpl.content.cloneNode(true);
+    var tr = frag.querySelector('tr');
+    if (data) {
+        tr.querySelector('select[name="bahan_ids[]"]').value = data.bahan_baku_id || '';
+        tr.querySelector('input[name="jumlah_batch[]"]').value = data.jumlah_batch ?? 10;
+        tr.querySelector('input[name="satuan[]"]').value = data.satuan || 'kg';
+        tr.querySelector('input[name="komponen[]"]').value = data.komponen || 'Lauk';
+        tr.querySelector('input[name="berat_porsi_besar[]"]').value = data.berat_porsi_besar ?? 50;
+        tr.querySelector('input[name="berat_porsi_kecil[]"]').value = data.berat_porsi_kecil ?? 35;
+    }
+    return frag;
+}
+
+function setMenuPhotoPreview(url) {
+    var img = document.getElementById('foto-preview-img');
+    var ph = document.getElementById('foto-placeholder');
+    var fileInput = document.getElementById('foto_menu_input');
+    if (fileInput) fileInput.value = '';
+    if (url) {
+        img.src = url;
+        img.style.display = 'block';
+        if (ph) ph.style.display = 'none';
+    } else {
+        img.src = '';
+        img.style.display = 'none';
+        if (ph) ph.style.display = 'flex';
     }
 }
+
+function updateTotalPorsiLabel() {
+    var b = parseInt(document.getElementById('input-menu-target-besar').value || '0', 10);
+    var k = parseInt(document.getElementById('input-menu-target-kecil').value || '0', 10);
+    var badge = document.getElementById('menu-total-porsi-badge');
+    if (badge) {
+        badge.innerText = 'Total: ' + ((isNaN(b) ? 0 : b) + (isNaN(k) ? 0 : k)) + ' porsi';
+    }
+}
+
+function syncPorsiDariKelompok() {
+    var sel = document.getElementById('input-menu-kelompok');
+    if (!sel) return;
+    var opt = sel.options[sel.selectedIndex];
+    if (!opt) return;
+    var besar = opt.getAttribute('data-besar');
+    var kecil = opt.getAttribute('data-kecil');
+    if (besar !== null) document.getElementById('input-menu-target-besar').value = besar;
+    if (kecil !== null) document.getElementById('input-menu-target-kecil').value = kecil;
+    updateTotalPorsiLabel();
+}
+
+function openMenuModalCreate() {
+    document.getElementById('menu-modal-title').innerText = 'Tambah Menu Baru';
+    document.getElementById('menu-modal-subtitle').innerText = 'Lengkapi detail menu, target Porsi Besar & Kecil, foto, dan komposisi bahan baku.';
+    document.getElementById('menu-form').action = menuStoreUrl;
+    document.getElementById('btn-menu-simpan').innerText = 'Simpan sebagai Draft';
+
+    document.getElementById('input-menu-nama').value = '';
+    document.getElementById('input-menu-tanggal').value = todayIso;
+    document.getElementById('input-menu-jenis').value = 'Makanan lengkap';
+    document.getElementById('input-menu-kelompok').value = '';
+    syncPorsiDariKelompok();
+    setMenuPhotoPreview('');
+
+    document.getElementById('menu-modal-revisi-box').classList.add('hidden');
+    document.getElementById('menu-modal-status-badge').innerText = 'Status: Draft';
+    document.getElementById('menu-modal-status-note').innerText = 'Status diteruskan ke Ahli Gizi untuk validasi AKG sebelum tayang di portal publik.';
+
+    var tbody = document.getElementById('menu-bahan-rows');
+    tbody.innerHTML = '';
+    tbody.appendChild(createBahanRow({
+        bahan_baku_id: '',
+        jumlah_batch: 20,
+        satuan: 'kg',
+        komponen: 'Nasi',
+        berat_porsi_besar: 80,
+        berat_porsi_kecil: 55
+    }));
+
+    openMenuModal();
+}
+
+function openMenuModalEdit(item) {
+    document.getElementById('menu-modal-title').innerText = 'Ubah Menu · ' + (item.nama_menu || '');
+    document.getElementById('menu-modal-subtitle').innerText = 'Perbarui informasi menu, porsi, dan komposisi bahan baku.';
+    document.getElementById('menu-form').action = item.update_url;
+    document.getElementById('btn-menu-simpan').innerText = 'Simpan Perubahan Menu';
+
+    document.getElementById('input-menu-nama').value = item.nama_menu || '';
+    document.getElementById('input-menu-tanggal').value = item.tanggal_penyajian || todayIso;
+    document.getElementById('input-menu-jenis').value = item.jenis_makanan || 'Makanan lengkap';
+    document.getElementById('input-menu-kelompok').value = item.kelompok_penerima_id || '';
+    document.getElementById('input-menu-target-besar').value = item.porsi_besar_rencana ?? 190;
+    document.getElementById('input-menu-target-kecil').value = item.porsi_kecil_rencana ?? 110;
+    updateTotalPorsiLabel();
+    setMenuPhotoPreview(item.foto_url || '');
+
+    var revisiBox = document.getElementById('menu-modal-revisi-box');
+    var revisiText = document.getElementById('menu-modal-revisi-text');
+    if (item.catatan_revisi) {
+        revisiText.innerText = item.catatan_revisi;
+        revisiBox.classList.remove('hidden');
+    } else {
+        revisiBox.classList.add('hidden');
+    }
+
+    var stLabel = (item.status || 'draft').replace(/_/g, ' ');
+    stLabel = stLabel.charAt(0).toUpperCase() + stLabel.slice(1);
+    document.getElementById('menu-modal-status-badge').innerText = 'Status: ' + stLabel;
+    if (item.status === 'terpublikasi' || item.status === 'tervalidasi') {
+        document.getElementById('menu-modal-status-note').innerHTML = 'Mengubah komposisi bahan akan otomatis mengembalikan status ke <strong>Menunggu Validasi</strong> agar ditinjau ulang Ahli Gizi.';
+    } else {
+        document.getElementById('menu-modal-status-note').innerText = 'Status diteruskan ke Ahli Gizi untuk validasi AKG sebelum tayang di portal publik.';
+    }
+
+    var tbody = document.getElementById('menu-bahan-rows');
+    tbody.innerHTML = '';
+    if (item.bahans && item.bahans.length > 0) {
+        item.bahans.forEach(function (b) {
+            tbody.appendChild(createBahanRow(b));
+        });
+    } else {
+        tbody.appendChild(createBahanRow({
+            bahan_baku_id: '',
+            jumlah_batch: 20,
+            satuan: 'kg',
+            komponen: 'Nasi',
+            berat_porsi_besar: 80,
+            berat_porsi_kecil: 55
+        }));
+    }
+
+    openMenuModal();
+}
+
+function tambahBarisBahan() {
+    var tbody = document.getElementById('menu-bahan-rows');
+    if (tbody) {
+        tbody.appendChild(createBahanRow(null));
+    }
+}
+
 function hapusBarisBahan(btn) {
     var tbody = document.getElementById('menu-bahan-rows');
     if (tbody.querySelectorAll('.bahan-row').length > 1) {
@@ -442,6 +713,7 @@ function hapusBarisBahan(btn) {
         mbgAlert('Minimal sisakan 1 baris atau kosongkan pilihan bahan.', 'Baris Minimal Bahan');
     }
 }
+
 function previewMenuPhoto(input) {
     if (input.files && input.files[0]) {
         var reader = new FileReader();
@@ -455,6 +727,22 @@ function previewMenuPhoto(input) {
         reader.readAsDataURL(input.files[0]);
     }
 }
+
+menuModal.addEventListener('click', function (e) {
+    if (e.target === menuModal) {
+        closeMenuModal();
+    }
+});
+
+document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menuModal.classList.contains('open')) {
+        closeMenuModal();
+    }
+});
+
+@if($errors->any() || ((request()->boolean('create') || request()->filled('edit')) && !session('success')))
+    openMenuModal();
+@endif
 </script>
 @endpush
 @endsection

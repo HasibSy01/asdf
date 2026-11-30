@@ -14,18 +14,23 @@
 
     <!-- Card: Daftar bahan -->
     <div class="bg-[#131f38] border border-[#1f3056] p-6 rounded-2xl space-y-5">
-        <h2 class="text-sm font-bold text-white">Daftar bahan baku gudang</h2>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 class="text-sm font-bold text-white">Daftar bahan baku gudang</h2>
+            <button type="button" onclick="openBahanModalCreate()" class="gizi-btn-primary whitespace-nowrap">
+                + Tambah Bahan
+            </button>
+        </div>
 
         <!-- Filters Row -->
-        <form method="GET" action="{{ route('admin.bahan.index') }}" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+        <form method="GET" action="{{ route('admin.bahan.index') }}" class="grid grid-cols-1 md:grid-cols-4 gap-3.5 items-end">
             <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Cari bahan / lot</label>
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Nama bahan, lot, atau supplier..."
-                       class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-blue-400">
+                <label class="gizi-field-label">Cari bahan / supplier</label>
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Nama bahan atau supplier..."
+                       class="gizi-input">
             </div>
             <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Masa simpan</label>
-                <select name="status" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none">
+                <label class="gizi-field-label">Masa simpan</label>
+                <select name="status" onchange="this.form.submit()" class="gizi-input">
                     <option value="">Semua status</option>
                     <option value="aman" {{ request('status') == 'aman' ? 'selected' : '' }}>Valid / Aman</option>
                     <option value="mendekati" {{ request('status') == 'mendekati' ? 'selected' : '' }}>Segera pakai (&le; 2 hari)</option>
@@ -33,8 +38,8 @@
                 </select>
             </div>
             <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Telusuri menu terkait</label>
-                <select name="menu_id" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none">
+                <label class="gizi-field-label">Telusuri menu terkait</label>
+                <select name="menu_id" onchange="this.form.submit()" class="gizi-input">
                     @foreach($menus as $m)
                         <option value="{{ $m->id }}" {{ ($selectedTraceMenu && $selectedTraceMenu->id === $m->id) ? 'selected' : '' }}>
                             {{ $m->nama_menu }} &middot; {{ optional($m->tanggal_penyajian)->format('d M') }}
@@ -43,11 +48,11 @@
                 </select>
             </div>
             <div class="flex items-center gap-2">
-                <button type="submit" class="px-4 py-2.5 bg-[#192748] hover:bg-[#20335e] border border-[#2a3d69] text-xs font-semibold rounded-xl text-white transition cursor-pointer">
+                <button type="submit" class="gizi-btn-secondary">
                     Filter
                 </button>
                 @if(request('search') || request('status'))
-                    <a href="{{ route('admin.bahan.index') }}" class="px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] text-xs rounded-xl text-slate-300 hover:text-white">
+                    <a href="{{ route('admin.bahan.index') }}" class="gizi-btn-secondary inline-flex items-center">
                         Reset
                     </a>
                 @endif
@@ -75,39 +80,38 @@
                         @endphp
                         <tr class="hover:bg-[#182747]/40 transition">
                             <td class="py-3.5 px-4 font-semibold text-white">
-                                {{ $b->nama_bahan }} <span class="font-mono text-sky-300">{{ $b->kode_lot }}</span> &middot; {{ number_format($b->stok_kg, 1) }} {{ $b->satuan }}
+                                {{ $b->nama_bahan }} &middot; <span class="font-mono text-[#164863]">{{ number_format($b->stok_kg, 1) }} {{ $b->satuan }}</span>
                             </td>
                             <td class="py-3.5 px-4 text-slate-300">
-                                {{ $b->is_utama ? 'Ya' : 'Tidak' }} &middot; {{ ucfirst($b->kategori) }}
+                                {{ $b->is_utama ? 'Utama' : 'Pendukung' }} &middot; {{ ucfirst($b->kategori) }}
                                 <div class="text-[11px] text-slate-400">{{ $b->supplier }}</div>
                             </td>
-                            <td class="py-3.5 px-4 text-slate-300 leading-tight">
+                            <td class="py-3.5 px-4 text-slate-300 leading-tight font-mono">
                                 <div>{{ optional($b->tanggal_masuk)->format('d M Y') }}</div>
                                 <div class="text-[11px] text-slate-400">{{ optional($b->tanggal_masuk)->format('H.i') }}</div>
                             </td>
-                            <td class="py-3.5 px-4 leading-tight">
+                            <td class="py-3.5 px-4 leading-tight font-mono">
                                 <div class="{{ $isExpired ? 'text-rose-400 font-semibold' : ($hoursLeft <= 48 ? 'text-amber-400 font-semibold' : 'text-slate-300') }}">
                                     {{ optional($b->tanggal_kedaluwarsa)->format('d M Y') }}
                                 </div>
                                 <div class="text-[11px] text-slate-400">{{ optional($b->tanggal_kedaluwarsa)->format('H.i') }}</div>
                             </td>
                             <td class="py-3.5 px-4">
-                                <div>
+                                <div class="mb-1.5">
                                     @if($isExpired)
-                                        <span class="text-rose-400 font-semibold">Kedaluwarsa</span>
+                                        <span class="badge badge-danger">Kedaluwarsa</span>
                                     @elseif($hoursLeft <= 48)
-                                        <span class="text-amber-400 font-semibold">Valid &middot; segera pakai</span>
+                                        <span class="badge badge-warning">Valid &middot; segera pakai</span>
                                     @else
-                                        <span class="text-emerald-400 font-semibold">Valid</span>
+                                        <span class="badge badge-success">Valid</span>
                                     @endif
                                 </div>
-                                <div class="text-[11px] mt-0.5 space-x-1.5">
-                                    <a href="#form-bahan" onclick="fillBahanEdit({{ json_encode($b) }})" class="text-slate-400 hover:text-white transition">Ubah</a>
-                                    <span class="text-slate-600">/</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick='fillBahanEdit(@json($b))' class="gizi-tbl-btn">Ubah</button>
                                     <form method="POST" action="{{ route('admin.bahan.destroy', $b->id) }}" class="inline" onsubmit="return mbgConfirmForm(event, 'Hapus bahan {{ addslashes($b->nama_bahan) }}? Bahan terkait menu tetap akan diperiksa.', 'Hapus Bahan Baku?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="text-slate-400 hover:text-rose-400 transition bg-transparent border-0 p-0 cursor-pointer">Hapus</button>
+                                        <button type="submit" class="gizi-tbl-btn-danger">Hapus</button>
                                     </form>
                                 </div>
                             </td>
@@ -124,33 +128,93 @@
         @if($bahanList->hasPages())
             <div class="text-xs text-slate-300">{{ $bahanList->links() }}</div>
         @endif
-
-        <div>
-            <a href="#form-bahan" onclick="resetBahanForm()" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#192748] hover:bg-[#20335e] border border-[#2a3d69] text-xs font-semibold rounded-xl text-white transition">
-                <span>+ Tambah Bahan</span>
-            </a>
-        </div>
     </div>
 
-    <!-- 2 Columns: Tambah/Ubah Bahan & Right Panel -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" id="form-bahan">
-        <!-- Left: Form Tambah / Ubah Bahan -->
-        <div class="lg:col-span-7 bg-[#131f38] border border-[#1f3056] p-6 rounded-2xl space-y-4">
-            <h2 class="text-sm font-bold text-white" id="form-title">Tambah / Ubah bahan baku</h2>
+    <!-- Bottom 3 Cards Horizontal Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Card 1: Telusuri penggunaan bahan -->
+        <div class="bg-[#131f38] border border-[#1f3056] p-5 rounded-2xl flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+                <h3 class="text-xs font-bold text-white">Telusuri penggunaan bahan</h3>
+                @if($selectedTraceMenu)
+                    <div class="text-xs font-bold text-white">
+                        {{ $selectedTraceMenu->nama_menu }} ({{ optional($selectedTraceMenu->tanggal_penyajian)->format('d M Y') }})
+                    </div>
+                    <p class="text-[11px] text-slate-300 leading-relaxed">
+                        Target: {{ $selectedTraceMenu->jumlah_porsi_rencana }} sajian. Bahan terkait:
+                        @if($selectedTraceMenu->menuBahans->isNotEmpty())
+                            {{ $selectedTraceMenu->menuBahans->map(fn($mb) => ($mb->bahanBaku?->nama_bahan ?? '-') . ' (' . $mb->jumlah_batch . ' ' . $mb->satuan . ')')->implode(', ') }}.
+                        @else
+                            Belum ada bahan baku ditautkan ke menu ini.
+                        @endif
+                    </p>
+                @else
+                    <p class="text-[11px] text-slate-400">Belum ada data menu untuk ditelusuri.</p>
+                @endif
+            </div>
+            @if($selectedTraceMenu)
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <a href="{{ route('admin.menu.index', ['edit' => $selectedTraceMenu->id]) }}" class="gizi-tbl-btn">
+                        Lihat Menu
+                    </a>
+                    <a href="{{ route('admin.tahap.index', ['menu_id' => $selectedTraceMenu->id]) }}" class="gizi-tbl-btn">
+                        Lihat Catatan Tahap
+                    </a>
+                </div>
+            @endif
+        </div>
 
-            <form id="bahan-form" method="POST" action="{{ route('admin.bahan.store') }}" class="space-y-4">
-                @csrf
-                <input type="hidden" name="id" id="edit-id">
+        <!-- Card 2: Kedaluwarsa bukan sekadar label -->
+        <div class="bg-[#131f38] border border-[#1f3056] p-5 rounded-2xl space-y-2">
+            <h3 class="text-xs font-bold text-white">Kedaluwarsa bukan sekadar label</h3>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+                Bahan kedaluwarsa tidak boleh digunakan. Jika terpakai pada menu, KPI otomatis menurunkan skor Sx (&lt; 100) dan menampilkan peringatan terpisah, meskipun skor total tinggi.
+            </p>
+        </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Card 3: Integritas Data -->
+        <div class="bg-[#131f38] border border-[#1f3056] p-5 rounded-2xl space-y-2">
+            <h3 class="text-xs font-bold text-white">Perlindungan riwayat stok</h3>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+                Setiap perubahan stok, penambahan, atau penghapusan bahan baku langsung tercatat otomatis di Audit Log beserta pengguna dan waktunya.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Popup Modal: Tambah / Ubah Bahan Baku -->
+<div id="bahan-modal" class="gizi-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="form-title">
+    <div class="gizi-modal-dialog" onclick="event.stopPropagation()">
+        <div class="gizi-modal-header">
+            <div>
+                <h2 class="gizi-modal-title" id="form-title">Tambah Bahan Baku</h2>
+                <p class="gizi-modal-subtitle" id="form-subtitle">
+                    Catat stok bahan masuk, supplier, dan batas tanggal kedaluwarsa.
+                </p>
+            </div>
+            <button type="button" class="gizi-modal-close" onclick="closeBahanModal()" aria-label="Tutup">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <form id="bahan-form" method="POST" action="{{ route('admin.bahan.store') }}">
+            @csrf
+            <input type="hidden" name="id" id="edit-id">
+
+            <div class="gizi-modal-body">
+                <!-- Identitas Bahan -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nama bahan *</label>
+                        <label class="gizi-field-label" for="input-nama">Nama bahan<span class="req">*</span></label>
                         <input type="text" name="nama_bahan" id="input-nama" value="{{ old('nama_bahan') }}" required placeholder="Contoh: Bayam"
-                               class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none focus:border-blue-400">
+                               class="gizi-input">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Kategori komponen *</label>
-                        <select name="kategori" id="input-kategori" class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none">
+                        <label class="gizi-field-label" for="input-kategori">Kategori komponen<span class="req">*</span></label>
+                        <select name="kategori" id="input-kategori" class="gizi-input">
                             <option value="nasi">Nasi / Karbohidrat</option>
                             <option value="lauk">Lauk hewani / nabati</option>
                             <option value="sayur" selected>Sayur</option>
@@ -160,127 +224,111 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Jumlah stok *</label>
-                        <input type="number" step="0.1" min="0.1" name="stok_kg" id="input-stok" value="{{ old('stok_kg') }}" required placeholder="10"
-                               class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none focus:border-blue-400">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Satuan *</label>
-                        <select name="satuan" id="input-satuan" class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none">
-                            <option value="kg">kg</option>
-                            <option value="gram">gram</option>
-                            <option value="liter">liter</option>
-                            <option value="buah">buah</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Bahan utama *</label>
-                        <select name="is_utama" id="input-utama" class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none">
-                            <option value="0">Tidak</option>
-                            <option value="1">Ya</option>
+                        <label class="gizi-field-label" for="input-utama">Bahan utama<span class="req">*</span></label>
+                        <select name="is_utama" id="input-utama" class="gizi-input">
+                            <option value="0">Tidak (Pendukung)</option>
+                            <option value="1">Ya (Utama)</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Kode lot *</label>
-                        <input type="text" name="kode_lot" id="input-lot" value="{{ old('kode_lot') }}" required placeholder="B-03"
-                               class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none focus:border-blue-400 font-mono">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Supplier *</label>
+                        <label class="gizi-field-label" for="input-supplier">Supplier<span class="req">*</span></label>
                         <input type="text" name="supplier" id="input-supplier" value="{{ old('supplier', 'UD Sumber Pangan') }}" required placeholder="UD Sumber Pangan"
-                               class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none focus:border-blue-400">
+                               class="gizi-input">
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tanggal dan jam masuk *</label>
-                    <input type="datetime-local" name="tanggal_masuk" id="input-masuk" value="{{ old('tanggal_masuk', date('Y-m-d\TH:i')) }}" required
-                           class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none focus:border-blue-400">
-                </div>
+                <!-- Stok & Masa Simpan -->
+                <div class="gizi-section-box">
+                    <div class="gizi-section-label">Stok &amp; Masa Simpan</div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tanggal dan jam kedaluwarsa *</label>
-                    <input type="datetime-local" name="tanggal_kedaluwarsa" id="input-kedaluwarsa" value="{{ old('tanggal_kedaluwarsa', date('Y-m-d\TH:i', strtotime('+3 days'))) }}" required
-                           class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none focus:border-blue-400">
-                </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="gizi-field-label" for="input-stok">Jumlah stok<span class="req">*</span></label>
+                            <input type="number" step="0.1" min="0.1" name="stok_kg" id="input-stok" value="{{ old('stok_kg') }}" required placeholder="10"
+                                   class="gizi-input" style="font-variant-numeric: tabular-nums;">
+                        </div>
+                        <div>
+                            <label class="gizi-field-label" for="input-satuan">Satuan<span class="req">*</span></label>
+                            <select name="satuan" id="input-satuan" class="gizi-input">
+                                <option value="kg">kg</option>
+                                <option value="gram">gram</option>
+                                <option value="liter">liter</option>
+                                <option value="buah">buah</option>
+                            </select>
+                        </div>
+                    </div>
 
-                <div class="flex items-center gap-3 pt-2">
-                    <button type="submit" class="px-5 py-2.5 bg-[#192748] hover:bg-[#20335e] border border-[#2a3d69] text-xs font-semibold rounded-xl text-white transition cursor-pointer">
-                        Simpan Bahan
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="gizi-field-label" for="input-masuk">Tanggal &amp; jam masuk<span class="req">*</span></label>
+                            <input type="datetime-local" name="tanggal_masuk" id="input-masuk" value="{{ old('tanggal_masuk', date('Y-m-d\TH:i')) }}" required
+                                   class="gizi-input">
+                        </div>
+                        <div>
+                            <label class="gizi-field-label" for="input-kedaluwarsa">Tanggal &amp; jam kedaluwarsa<span class="req">*</span></label>
+                            <input type="datetime-local" name="tanggal_kedaluwarsa" id="input-kedaluwarsa" value="{{ old('tanggal_kedaluwarsa', date('Y-m-d\TH:i', strtotime('+3 days'))) }}" required
+                                   class="gizi-input">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gizi-modal-footer justify-between">
+                <div>
+                    <button type="button" id="btn-hapus-bahan-modal" onclick="confirmDeleteBahan()" class="gizi-tbl-btn-danger hidden" style="height:38px;padding:0 14px;">
+                        Hapus Bahan
                     </button>
-                    <button type="button" onclick="resetBahanForm()" class="px-5 py-2.5 bg-white hover:bg-slate-100 text-[#0b1329] text-xs font-bold rounded-xl transition cursor-pointer">
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="closeBahanModal()" class="gizi-btn-secondary">
                         Batal
                     </button>
-                    <button type="button" onclick="confirmDeleteBahan()" class="px-5 py-2.5 bg-white hover:bg-slate-100 text-[#0b1329] text-xs font-bold rounded-xl transition cursor-pointer">
-                        Hapus
+                    <button type="submit" id="btn-submit-bahan" class="gizi-btn-primary">
+                        Simpan Bahan
                     </button>
                 </div>
-            </form>
-        </div>
-
-        <!-- Right: 3 Cards Stack -->
-        <div class="lg:col-span-5 space-y-4">
-            <!-- Card 1: Telusuri penggunaan bahan -->
-            <div class="bg-[#131f38] border border-[#1f3056] p-5 rounded-2xl space-y-3">
-                <h3 class="text-xs font-bold text-white">Telusuri penggunaan bahan</h3>
-                @if($selectedTraceMenu)
-                    <div class="text-xs font-bold text-white">
-                        {{ $selectedTraceMenu->nama_menu }} ({{ optional($selectedTraceMenu->tanggal_penyajian)->format('d M Y') }})
-                    </div>
-                    <p class="text-[11px] text-slate-300 leading-relaxed">
-                        Target: {{ $selectedTraceMenu->jumlah_porsi_rencana }} sajian. Bahan terkait:
-                        @if($selectedTraceMenu->menuBahans->isNotEmpty())
-                            {{ $selectedTraceMenu->menuBahans->map(fn($mb) => ($mb->bahanBaku?->nama_bahan ?? '-') . ' (' . ($mb->bahanBaku?->kode_lot ?? '-') . ': ' . $mb->jumlah_batch . ' ' . $mb->satuan . ')')->implode(', ') }}.
-                        @else
-                            Belum ada bahan baku ditautkan ke menu ini.
-                        @endif
-                    </p>
-                    <div class="flex items-center gap-2.5 pt-1">
-                        <a href="{{ route('admin.menu.index', ['edit' => $selectedTraceMenu->id]) }}#form-menu" class="px-3.5 py-2 bg-white hover:bg-slate-100 text-[#0b1329] text-xs font-bold rounded-xl transition">
-                            Lihat Menu
-                        </a>
-                        <a href="{{ route('admin.tahap.index', ['menu_id' => $selectedTraceMenu->id]) }}" class="px-3.5 py-2 bg-white hover:bg-slate-100 text-[#0b1329] text-xs font-bold rounded-xl transition">
-                            Lihat Catatan Tahap
-                        </a>
-                    </div>
-                @else
-                    <p class="text-[11px] text-slate-400">Belum ada data menu untuk ditelusuri.</p>
-                @endif
             </div>
-
-            <!-- Card 2: Kedaluwarsa bukan sekadar label -->
-            <div class="bg-[#131f38] border border-[#1f3056] p-5 rounded-2xl space-y-2">
-                <h3 class="text-xs font-bold text-white">Kedaluwarsa bukan sekadar label</h3>
-                <p class="text-[11px] text-slate-300 leading-relaxed">
-                    Bahan kedaluwarsa tidak boleh digunakan. Jika terpakai pada menu, KPI otomatis menurunkan skor Sx (&lt; 100) dan menampilkan peringatan terpisah, meskipun skor total tinggi.
-                </p>
-            </div>
-
-            <!-- Card 3: Integritas Data -->
-            <div class="bg-[#131f38] border border-[#1f3056] p-5 rounded-2xl space-y-2">
-                <h3 class="text-xs font-bold text-white">Perlindungan riwayat &amp; kode lot</h3>
-                <p class="text-[11px] text-slate-300 leading-relaxed">
-                    Setiap kode lot bersifat unik. Perubahan atau penghapusan bahan baku langsung tercatat di Audit Log beserta pengguna dan waktunya.
-                </p>
-            </div>
-        </div>
+        </form>
     </div>
 </div>
 
 <script>
+    const bahanModal = document.getElementById('bahan-modal');
+    const defaultMasuk = "{{ date('Y-m-d\TH:i') }}";
+    const defaultExp = "{{ date('Y-m-d\TH:i', strtotime('+3 days')) }}";
+
+    function openBahanModal() {
+        bahanModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => {
+            const el = document.getElementById('input-nama');
+            if (el) el.focus();
+        }, 80);
+    }
+
+    function closeBahanModal() {
+        bahanModal.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    function openBahanModalCreate() {
+        resetBahanForm();
+        openBahanModal();
+    }
+
     function fillBahanEdit(item) {
-        document.getElementById('form-title').innerText = 'Ubah bahan · ' + item.nama_bahan;
+        document.getElementById('form-title').innerText = 'Ubah Bahan · ' + (item.nama_bahan || '');
+        document.getElementById('form-subtitle').innerText = 'Perbarui informasi stok, supplier, dan tanggal kedaluwarsa bahan.';
+        document.getElementById('btn-submit-bahan').innerText = 'Simpan Perubahan';
+        document.getElementById('btn-hapus-bahan-modal').classList.remove('hidden');
+
         document.getElementById('edit-id').value = item.id;
-        document.getElementById('input-nama').value = item.nama_bahan;
-        document.getElementById('input-stok').value = item.stok_kg;
-        document.getElementById('input-satuan').value = item.satuan;
+        document.getElementById('input-nama').value = item.nama_bahan || '';
+        document.getElementById('input-stok').value = item.stok_kg ?? '';
+        document.getElementById('input-satuan').value = item.satuan || 'kg';
         document.getElementById('input-utama').value = item.is_utama ? '1' : '0';
-        document.getElementById('input-lot').value = item.kode_lot;
         if (item.kategori) document.getElementById('input-kategori').value = item.kategori;
         if (item.supplier) document.getElementById('input-supplier').value = item.supplier;
 
@@ -292,12 +340,20 @@
         }
 
         document.getElementById('bahan-form').action = '/admin/bahan-baku/' + item.id + '/update';
+        openBahanModal();
     }
 
     function resetBahanForm() {
-        document.getElementById('form-title').innerText = 'Tambah / Ubah bahan baku';
+        document.getElementById('form-title').innerText = 'Tambah Bahan Baku';
+        document.getElementById('form-subtitle').innerText = 'Catat stok bahan masuk, supplier, dan batas tanggal kedaluwarsa.';
+        document.getElementById('btn-submit-bahan').innerText = 'Simpan Bahan';
+        document.getElementById('btn-hapus-bahan-modal').classList.add('hidden');
+
         document.getElementById('edit-id').value = '';
         document.getElementById('bahan-form').reset();
+        document.getElementById('input-supplier').value = 'UD Sumber Pangan';
+        document.getElementById('input-masuk').value = defaultMasuk;
+        document.getElementById('input-kedaluwarsa').value = defaultExp;
         document.getElementById('bahan-form').action = "{{ route('admin.bahan.store') }}";
     }
 
@@ -307,6 +363,7 @@
             mbgAlert('Pilih bahan terlebih dahulu dari daftar untuk menghapus.', 'Bahan Belum Dipilih');
             return;
         }
+        closeBahanModal();
         mbgOpenModal({
             title: 'Hapus Bahan Baku?',
             message: 'Hapus bahan ini? Bahan yang terkait menu atau riwayat pemakaian tidak dihapus tanpa pemeriksaan.',
@@ -321,5 +378,21 @@
             }
         });
     }
+
+    bahanModal.addEventListener('click', function (e) {
+        if (e.target === bahanModal) {
+            closeBahanModal();
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && bahanModal.classList.contains('open')) {
+            closeBahanModal();
+        }
+    });
+
+    @if($errors->any())
+        openBahanModal();
+    @endif
 </script>
 @endsection

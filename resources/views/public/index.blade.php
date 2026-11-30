@@ -114,12 +114,12 @@
 
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
                         <div class="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#164863]/12 shadow-sm">
-                            <div class="text-[11px] text-[#666666] font-semibold">Takaran Saji (2 Porsi)</div>
+                            <div class="text-[11px] text-[#666666] font-semibold">Kategori Porsi</div>
                             <div class="text-sm sm:text-base font-black text-[#000000] mt-0.5">
-                                Besar &plusmn;{{ $menu->ukuran_porsi_besar_gram ?: $menu->ukuran_porsi_gram }}g
+                                Porsi Besar ({{ $menu->porsi_besar_rencana }})
                             </div>
                             <div class="text-[11px] font-bold text-[#164863]">
-                                Kecil &plusmn;{{ $menu->ukuran_porsi_kecil_gram ?: 300 }}g
+                                Porsi Kecil ({{ $menu->porsi_kecil_rencana }})
                             </div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#164863]/12 shadow-sm">
@@ -190,20 +190,32 @@
             <section class="bg-[#FFFFFF] border border-[#164863]/10 p-6 sm:p-7 rounded-[24px] shadow-sm space-y-4">
                 <div class="flex items-center justify-between flex-wrap gap-3">
                     <div>
-                        <h3 class="text-base sm:text-lg font-black text-[#000000]">Kandungan Gizi per 1 Sajian</h3>
-                        <p class="text-xs text-[#666666]" id="gizi-porsi-subtitle">Menampilkan takaran Porsi Besar (&plusmn;{{ $menu->ukuran_porsi_besar_gram ?: $menu->ukuran_porsi_gram }} g) &bull; Basis Rujukan 100g TKPI</p>
+                        <h3 class="text-base sm:text-lg font-black text-[#000000]">Kandungan Gizi per 1 Sajian (Keseluruhan Porsi)</h3>
+                        <p class="text-xs text-[#666666]" id="gizi-porsi-subtitle">Informasi nilai gizi total untuk keseluruhan Porsi Besar &bull; Basis Rujukan 100g TKPI</p>
                     </div>
                     <div class="inline-flex items-center bg-[#F7F6F2] p-1 rounded-full border border-[#164863]/15 gap-1">
                         <button type="button" id="btn-porsi-besar" onclick="pilihPorsiPublik('besar')"
                                 class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#5027EF] text-[#FFFFFF] shadow-sm transition cursor-pointer border-0">
-                            Porsi Besar (&plusmn;{{ $menu->ukuran_porsi_besar_gram ?: $menu->ukuran_porsi_gram }}g)
+                            Porsi Besar
                         </button>
                         <button type="button" id="btn-porsi-kecil" onclick="pilihPorsiPublik('kecil')"
                                 class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-transparent text-[#164863] hover:text-[#000000] transition cursor-pointer border-0">
-                            Porsi Kecil (&plusmn;{{ $menu->ukuran_porsi_kecil_gram ?: 300 }}g)
+                            Porsi Kecil
                         </button>
                     </div>
                 </div>
+
+                <!-- Ringkasan Menu Porsi (Daftar Sajian dalam 1 Paket) -->
+                @if($menu->menuBahans->isNotEmpty())
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#666666]">Menu Porsi:</span>
+                        @foreach($menu->menuBahans as $mb)
+                            <span class="px-3 py-1 rounded-full bg-[#F7F6F2] border border-[#164863]/15 text-xs font-bold text-[#000000]">
+                                {{ $mb->bahanBaku?->nama_bahan ?? $mb->komponen }}
+                            </span>
+                        @endforeach
+                    </div>
+                @endif
 
                 <!-- Grid Gizi Porsi Besar -->
                 <div id="grid-gizi-besar" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
@@ -373,12 +385,8 @@
                                     {{ $mb->komponen }}
                                 </span>
                             </div>
-                            <div class="text-xs text-[#666666] space-y-0.5">
-                                <div>
-                                    Takaran Besar: <strong class="text-[#000000]">{{ $mb->berat_porsi_besar_gram > 0 ? $mb->berat_porsi_besar_gram : $mb->berat_per_sajian_gram }} g</strong> &bull;
-                                    Kecil: <strong class="text-[#164863]">{{ $mb->berat_porsi_kecil_gram > 0 ? $mb->berat_porsi_kecil_gram : round($mb->berat_per_sajian_gram * 0.68, 1) }} g</strong>
-                                </div>
-                                <div>Lot: <span class="font-mono font-semibold text-[#164863]">{{ $mb->bahanBaku?->kode_lot ?? '-' }}</span></div>
+                            <div class="text-xs text-[#666666]">
+                                Lot: <span class="font-mono font-semibold text-[#164863]">{{ $mb->bahanBaku?->kode_lot ?? '-' }}</span>
                             </div>
                             <div class="text-[11px] text-[#666666] border-t border-black/10 pt-2 flex items-center justify-between">
                                 <span>Supplier: <strong class="text-[#000000]">{{ $mb->bahanBaku?->supplier ?? 'Penyedia Lokal' }}</strong></span>
@@ -470,11 +478,11 @@
             if (isKecil) {
                 bKecil.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#5027EF] text-[#FFFFFF] shadow-sm transition cursor-pointer border-0';
                 bBesar.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-transparent text-[#164863] hover:text-[#000000] transition cursor-pointer border-0';
-                if (sub) sub.innerHTML = 'Menampilkan takaran Porsi Kecil (&plusmn;{{ $menu->ukuran_porsi_kecil_gram ?: 300 }} g) &bull; Basis Rujukan 100g TKPI';
+                if (sub) sub.innerHTML = 'Informasi nilai gizi total untuk keseluruhan Porsi Kecil &bull; Basis Rujukan 100g TKPI';
             } else {
                 bBesar.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#5027EF] text-[#FFFFFF] shadow-sm transition cursor-pointer border-0';
                 bKecil.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-transparent text-[#164863] hover:text-[#000000] transition cursor-pointer border-0';
-                if (sub) sub.innerHTML = 'Menampilkan takaran Porsi Besar (&plusmn;{{ $menu->ukuran_porsi_besar_gram ?: $menu->ukuran_porsi_gram }} g) &bull; Basis Rujukan 100g TKPI';
+                if (sub) sub.innerHTML = 'Informasi nilai gizi total untuk keseluruhan Porsi Besar &bull; Basis Rujukan 100g TKPI';
             }
         }
     </script>

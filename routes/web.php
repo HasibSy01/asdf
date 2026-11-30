@@ -77,8 +77,9 @@ Route::middleware(['auth', 'role:ahli_gizi'])->prefix('gizi')->name('gizi.')->gr
     Route::post('/data-gizi/{gizi}/update', [GiziController::class, 'updateGizi'])->name('data.update');
     Route::delete('/data-gizi/{gizi}', [GiziController::class, 'destroyGizi'])->name('data.destroy');
 
-    // Hitung & Validasi Gizi
+    // Hitung & Validasi Gizi (Per Keseluruhan Porsi Kecil & Porsi Besar)
     Route::get('/hitung-validasi', [GiziController::class, 'hitungValidasi'])->name('hitung.validasi');
+    Route::post('/simpan-gizi-porsi/{menu}', [GiziController::class, 'simpanGiziPorsi'])->name('porsi.simpan');
     Route::post('/validasi/{menu}', [GiziController::class, 'validasiMenu'])->name('validasi.process');
     Route::post('/publikasikan/{menu}', [GiziController::class, 'publikasikanMenu'])->name('publikasi.process');
     Route::post('/tarik-publikasi/{menu}', [GiziController::class, 'tarikPublikasi'])->name('tarik.publikasi');

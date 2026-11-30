@@ -47,102 +47,157 @@
     </div>
 
     @if($selectedMenu)
-    <!-- Card 1: Bahan dan nilai gizi per sajian -->
-    <div class="bg-[#131f38] border border-[#1f3056] p-6 rounded-2xl space-y-4">
-        <div>
-            <h2 class="text-sm font-bold text-white">Bahan dan nilai gizi (Porsi Besar &amp; Porsi Kecil) &middot; {{ $selectedMenu->nama_menu }}</h2>
-            <p class="text-xs text-slate-400 mt-0.5">
-                Porsi Besar: {{ $selectedMenu->porsi_besar_rencana }} sajian (&plusmn;{{ $selectedMenu->ukuran_porsi_besar_gram ?: $selectedMenu->ukuran_porsi_gram }} g) &bull;
-                Porsi Kecil: {{ $selectedMenu->porsi_kecil_rencana }} sajian (&plusmn;{{ $selectedMenu->ukuran_porsi_kecil_gram ?: 300 }} g).
-            </p>
-        </div>
-
-        <div class="overflow-x-auto rounded-xl border border-[#1f3056]">
-            <table class="w-full text-left text-xs border-collapse">
-                <thead>
-                    <tr class="bg-[#182645] text-slate-300 font-semibold border-b border-[#1f3056]">
-                        <th class="py-3 px-4">Komponen &amp; Bahan</th>
-                        <th class="py-3 px-4">Gramasi Besar / Kecil</th>
-                        <th class="py-3 px-4">Energi Besar / Kecil</th>
-                        <th class="py-3 px-4">Protein / lemak (Besar)</th>
-                        <th class="py-3 px-4">Karbo / serat (Besar)</th>
-                        <th class="py-3 px-4">Status rujukan</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-[#1f3056]/60 text-slate-300">
-                    @forelse($rincianBahanGizi as $row)
-                        <tr class="hover:bg-[#182747]/40">
-                            <td class="py-3.5 px-4 font-semibold text-white">
-                                {{ $row['menu_bahan']->komponen ?: $row['nama_bahan'] }}
-                                <div class="text-[11px] font-normal text-slate-400">{{ $row['nama_bahan'] }} ({{ $row['menu_bahan']->jumlah_batch }} {{ $row['menu_bahan']->satuan }})</div>
-                            </td>
-                            <td class="py-3.5 px-4 font-mono">
-                                {{ $row['berat_sajian_gram'] }} g / {{ $row['berat_kecil_gram'] }} g
-                            </td>
-                            <td class="py-3.5 px-4 font-semibold text-white">
-                                {{ number_format($row['energi_kkal'], 1) }} / {{ number_format($row['energi_kecil_kkal'], 1) }} kkal
-                            </td>
-                            <td class="py-3.5 px-4">{{ number_format($row['protein_g'], 1) }} / {{ number_format($row['lemak_g'], 1) }}</td>
-                            <td class="py-3.5 px-4">{{ number_format($row['karbohidrat_g'], 1) }} / {{ number_format($row['serat_g'], 1) }}</td>
-                            <td class="py-3.5 px-4 text-xs">
-                                @if($row['gizi_found'])
-                                    <span class="text-emerald-400 font-semibold">TKPI cocok</span>
-                                @else
-                                    <a href="{{ route('gizi.dashboard') }}#form-gizi" class="text-amber-400 underline font-semibold">+ Lengkapi Data Gizi</a>
-                                @endif
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="6" class="py-6 text-center text-slate-400">Menu ini belum memiliki komposisi bahan dari Admin.</td>
-                        </tr>
-                    @endforelse
-                    @if($hasilHitung)
-                        <tr class="bg-[#182645] font-bold border-t border-[#1f3056]">
-                            <td class="py-3.5 px-4 text-white">Total Porsi Besar</td>
-                            <td class="py-3.5 px-4 text-white">&plusmn;{{ $selectedMenu->ukuran_porsi_besar_gram ?: $selectedMenu->ukuran_porsi_gram }} g</td>
-                            <td class="py-3.5 px-4 text-white">{{ number_format($hasilHitung['energi_kkal'], 1) }} kkal</td>
-                            <td class="py-3.5 px-4 text-white">{{ number_format($hasilHitung['protein_g'], 1) }} / {{ number_format($hasilHitung['lemak_g'], 1) }} g</td>
-                            <td class="py-3.5 px-4 text-white">{{ number_format($hasilHitung['karbohidrat_g'], 1) }} / {{ number_format($hasilHitung['serat_g'], 1) }} g</td>
-                            <td class="py-3.5 px-4 {{ $hasilHitung['is_complete'] ? 'text-emerald-400' : 'text-amber-400' }} font-semibold">
-                                {{ $hasilHitung['is_complete'] ? 'Lengkap' : 'Data kurang' }}
-                            </td>
-                        </tr>
-                    @endif
-                    @if(!empty($hasilHitungKecil))
-                        <tr class="bg-[#182645] font-bold border-t border-[#1f3056]">
-                            <td class="py-3.5 px-4 text-white">Total Porsi Kecil</td>
-                            <td class="py-3.5 px-4 text-white">&plusmn;{{ $selectedMenu->ukuran_porsi_kecil_gram ?: 300 }} g</td>
-                            <td class="py-3.5 px-4 text-white">{{ number_format($hasilHitungKecil['energi_kkal'], 1) }} kkal</td>
-                            <td class="py-3.5 px-4 text-white">{{ number_format($hasilHitungKecil['protein_g'], 1) }} / {{ number_format($hasilHitungKecil['lemak_g'], 1) }} g</td>
-                            <td class="py-3.5 px-4 text-white">{{ number_format($hasilHitungKecil['karbohidrat_g'], 1) }} / {{ number_format($hasilHitungKecil['serat_g'], 1) }} g</td>
-                            <td class="py-3.5 px-4 {{ $hasilHitungKecil['is_complete'] ? 'text-emerald-400' : 'text-amber-400' }} font-semibold">
-                                {{ $hasilHitungKecil['is_complete'] ? 'Lengkap' : 'Data kurang' }}
-                            </td>
-                        </tr>
-                    @endif
-                </tbody>
-            </table>
-        </div>
-
-        @if($hasilHitung && !$hasilHitung['is_complete'])
-            <div class="p-4 bg-amber-950/30 border border-amber-800/60 rounded-xl text-xs text-amber-300">
-                <strong>Data gizi belum lengkap untuk bahan:</strong> {{ implode(', ', $hasilHitung['missing_data']) }}.
-                Tambahkan nilai gizi bahan tersebut di Master Data Gizi sebelum memvalidasi.
+    <!-- Card 1: Informasi Nilai Gizi per Keseluruhan Porsi (Porsi Kecil & Porsi Besar, bukan per bahan) -->
+    <div class="bg-[#131f38] border border-[#1f3056] p-6 rounded-2xl space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+                <h2 class="text-sm font-bold text-white">Informasi Nilai Gizi per Keseluruhan Porsi &middot; {{ $selectedMenu->nama_menu }}</h2>
+                <p class="text-xs text-slate-400 mt-0.5">
+                    Keterangan nilai gizi diinput &amp; ditampilkan per keseluruhan <strong>Porsi Kecil</strong> dan <strong>Porsi Besar</strong> (bukan per bahan).
+                </p>
             </div>
-        @endif
-
-        <div class="flex items-center gap-3 pt-1">
-            <a href="{{ route('gizi.dashboard') }}#form-gizi" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-[#0b1329] text-xs font-bold rounded-xl transition">
-                Kelola Master Data Gizi
-            </a>
-            <form method="GET" action="{{ route('gizi.hitung.validasi') }}" class="inline">
-                <input type="hidden" name="menu_id" value="{{ $selectedMenu->id }}">
-                <button type="submit" class="px-5 py-2.5 bg-[#192748] hover:bg-[#20335e] border border-[#2a3d69] text-xs font-semibold rounded-xl text-white transition cursor-pointer">
-                    Hitung Ulang Gizi
-                </button>
-            </form>
+            <span class="badge badge-info">
+                {{ ($hasilHitung['sumber'] ?? '') === 'input_porsi' ? 'Nilai Gizi Porsi Tersimpan' : 'Estimasi Awal Otomatis' }}
+            </span>
         </div>
+
+        <form method="POST" action="{{ route('gizi.porsi.simpan', $selectedMenu->id) }}" class="space-y-5">
+            @csrf
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- Porsi Kecil -->
+                <div class="bg-[#192748] border border-[#2a3d69] rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-[#2a3d69] pb-2.5">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Porsi Kecil</h3>
+                            <div class="text-[11px] text-slate-400">
+                                {{ $selectedMenu->porsi_kecil_rencana }} porsi
+                            </div>
+                        </div>
+                        <span class="badge badge-amber">PAUD / TK / SD 1-3</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+                        <div class="sm:col-span-5 space-y-1.5">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Menu Porsi</div>
+                            <ul class="space-y-1 text-xs text-white list-disc list-inside">
+                                @forelse($selectedMenu->menuBahans as $mb)
+                                    <li>{{ $mb->komponen ?: ($mb->bahanBaku?->nama_bahan ?? 'Komponen') }} ({{ $mb->bahanBaku?->nama_bahan ?? '-' }})</li>
+                                @empty
+                                    <li class="text-slate-400 list-none">{{ $selectedMenu->nama_menu }}</li>
+                                @endforelse
+                            </ul>
+                        </div>
+
+                        <div class="sm:col-span-7 space-y-2.5">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Informasi Nilai Gizi (1 Porsi Kecil)</div>
+                            <div class="grid grid-cols-2 gap-2.5 text-xs">
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">Energi (kkal)</label>
+                                    <input type="number" step="0.01" min="0" name="energi_kecil_kkal" required
+                                           value="{{ old('energi_kecil_kkal', $selectedMenu->energi_kecil_kkal ?? ($hasilHitungKecil['energi_kkal'] ?? 0)) }}"
+                                           class="w-full px-3 py-2 bg-[#131f38] border border-[#2a3d69] rounded-xl text-xs text-white font-mono">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">Protein (gr)</label>
+                                    <input type="number" step="0.01" min="0" name="protein_kecil_g" required
+                                           value="{{ old('protein_kecil_g', $selectedMenu->protein_kecil_g ?? ($hasilHitungKecil['protein_g'] ?? 0)) }}"
+                                           class="w-full px-3 py-2 bg-[#131f38] border border-[#2a3d69] rounded-xl text-xs text-white font-mono">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">Lemak (gr)</label>
+                                    <input type="number" step="0.01" min="0" name="lemak_kecil_g" required
+                                           value="{{ old('lemak_kecil_g', $selectedMenu->lemak_kecil_g ?? ($hasilHitungKecil['lemak_g'] ?? 0)) }}"
+                                           class="w-full px-3 py-2 bg-[#131f38] border border-[#2a3d69] rounded-xl text-xs text-white font-mono">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">Karbohidrat (gr)</label>
+                                    <input type="number" step="0.01" min="0" name="karbohidrat_kecil_g" required
+                                           value="{{ old('karbohidrat_kecil_g', $selectedMenu->karbohidrat_kecil_g ?? ($hasilHitungKecil['karbohidrat_g'] ?? 0)) }}"
+                                           class="w-full px-3 py-2 bg-[#131f38] border border-[#2a3d69] rounded-xl text-xs text-white font-mono">
+                                </div>
+                                <div class="col-span-2">
+                                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">Serat (gr)</label>
+                                    <input type="number" step="0.01" min="0" name="serat_kecil_g" required
+                                           value="{{ old('serat_kecil_g', $selectedMenu->serat_kecil_g ?? ($hasilHitungKecil['serat_g'] ?? 0)) }}"
+                                           class="w-full px-3 py-2 bg-[#131f38] border border-[#2a3d69] rounded-xl text-xs text-white font-mono">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Porsi Besar -->
+                <div class="bg-[#192748] border border-[#2a3d69] rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-[#2a3d69] pb-2.5">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Porsi Besar</h3>
+                            <div class="text-[11px] text-slate-400">
+                                {{ $selectedMenu->porsi_besar_rencana }} porsi
+                            </div>
+                        </div>
+                        <span class="badge badge-info">SD 4-6 / SMP / SMA</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+                        <div class="sm:col-span-5 space-y-1.5">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Menu Porsi</div>
+                            <ul class="space-y-1 text-xs text-white list-disc list-inside">
+                                @forelse($selectedMenu->menuBahans as $mb)
+                                    <li>{{ $mb->komponen ?: ($mb->bahanBaku?->nama_bahan ?? 'Komponen') }} ({{ $mb->bahanBaku?->nama_bahan ?? '-' }})</li>
+                                @empty
+                                    <li class="text-slate-400 list-none">{{ $selectedMenu->nama_menu }}</li>
+                                @endforelse
+                            </ul>
+                        </div>
+
+                        <div class="sm:col-span-7 space-y-2.5">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Informasi Nilai Gizi (1 Porsi Besar)</div>
+                            <div class="grid grid-cols-2 gap-2.5 text-xs">
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">Energi (kkal)</label>
+                                    <input type="number" step="0.01" min="0" name="energi_besar_kkal" required
+                                           value="{{ old('energi_besar_kkal', $selectedMenu->energi_besar_kkal ?? ($hasilHitung['energi_kkal'] ?? 0)) }}"
+                                           class="w-full px-3 py-2 bg-[#131f38] border border-[#2a3d69] rounded-xl text-xs text-white font-mono">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">Protein (gr)</label>
+                                    <input type="number" step="0.01" min="0" name="protein_besar_g" required
+                                           value="{{ old('protein_besar_g', $selectedMenu->protein_besar_g ?? ($hasilHitung['protein_g'] ?? 0)) }}"
+                                           class="w-full px-3 py-2 bg-[#131f38] border border-[#2a3d69] rounded-xl text-xs text-white font-mono">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">Lemak (gr)</label>
+                                    <input type="number" step="0.01" min="0" name="lemak_besar_g" required
+                                           value="{{ old('lemak_besar_g', $selectedMenu->lemak_besar_g ?? ($hasilHitung['lemak_g'] ?? 0)) }}"
+                                           class="w-full px-3 py-2 bg-[#131f38] border border-[#2a3d69] rounded-xl text-xs text-white font-mono">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">Karbohidrat (gr)</label>
+                                    <input type="number" step="0.01" min="0" name="karbohidrat_besar_g" required
+                                           value="{{ old('karbohidrat_besar_g', $selectedMenu->karbohidrat_besar_g ?? ($hasilHitung['karbohidrat_g'] ?? 0)) }}"
+                                           class="w-full px-3 py-2 bg-[#131f38] border border-[#2a3d69] rounded-xl text-xs text-white font-mono">
+                                </div>
+                                <div class="col-span-2">
+                                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">Serat (gr)</label>
+                                    <input type="number" step="0.01" min="0" name="serat_besar_g" required
+                                           value="{{ old('serat_besar_g', $selectedMenu->serat_besar_g ?? ($hasilHitung['serat_g'] ?? 0)) }}"
+                                           class="w-full px-3 py-2 bg-[#131f38] border border-[#2a3d69] rounded-xl text-xs text-white font-mono">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="submit" class="px-5 py-2.5 bg-[#192748] hover:bg-[#20335e] border border-[#2a3d69] text-xs font-semibold rounded-xl text-white transition cursor-pointer">
+                    Simpan Nilai Gizi Porsi
+                </button>
+                <a href="{{ route('gizi.dashboard') }}#form-gizi" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-[#0b1329] text-xs font-bold rounded-xl transition">
+                    Kelola Master Data Gizi
+                </a>
+            </div>
+        </form>
     </div>
 
     <!-- Middle 2 Columns: Acuan AKG & Ringkasan Validasi -->

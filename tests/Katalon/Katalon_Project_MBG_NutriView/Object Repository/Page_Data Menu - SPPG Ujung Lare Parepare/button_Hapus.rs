@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description></description>
+   <name>button_Hapus</name>
+   <tag></tag>
+   <elementGuidId>b999a627-dcab-4161-9f4c-1fc8b153c0be</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@onsubmit = 'return mbgConfirmForm(event, 'Hapus menu nasi kunig ayam goreng? Data riwayat yang terkait akan ikut diperiksa.', 'Hapus Data Menu?')']//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' text-xs ') and (@type = 'submit')]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>[onsubmit=&quot;return\ mbgConfirmForm\(event\,\ \'Hapus\ menu\ nasi\ kunig\ ayam\ goreng\?\ Data\ riwayat\ yang\ terkait\ akan\ ikut\ diperiksa\.\'\,\ \'Hapus\ Data\ Menu\?\'\)&quot;] .text-xs[type=&quot;submit&quot;]</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>true</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>button</value>
+      <webElementGuid>66cfa09c-2351-4f3d-81bf-a8b383157ee4</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>type</name>
+      <type>Main</type>
+      <value>submit</value>
+      <webElementGuid>65ee824d-4f60-46f4-b25e-f6b096f694cc</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>class</name>
+      <type>Main</type>
+      <value>text-rose-400 hover:text-rose-300 bg-transparent border-0 cursor-pointer p-0 text-xs</value>
+      <webElementGuid>4f86214f-05ee-4906-a5de-5e1423bb7eed</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>text</name>
+      <type>Main</type>
+      <value>
+                                                Hapus
+                                            </value>
+      <webElementGuid>e5962fb9-a0f8-4036-9e44-cf97cfd93069</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>parent</name>
+      <type>Main</type>
+      <value>md5.v1-34caa37523a82ec54a69e0d4961b735c</value>
+      <webElementGuid>d542d9ee-125b-4a32-b8b5-54a7b8ab8b6c</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@onsubmit = 'return mbgConfirmForm(event, 'Hapus menu nasi kunig ayam goreng? Data riwayat yang terkait akan ikut diperiksa.', 'Hapus Data Menu?')']//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' text-xs ') and (@type = 'submit')]</value>
+      <webElementGuid>e9fdbc1c-194d-47d1-aa91-0e73fc00b8b8</webElementGuid>
+   </webElementProperties>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:attributes</name>
+      <type>Main</type>
+      <value>//*[@onsubmit = 'return mbgConfirmForm(event, 'Hapus menu nasi kunig ayam goreng? Data riwayat yang terkait akan ikut diperiksa.', 'Hapus Data Menu?')']//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' text-xs ') and (@type = 'submit')]</value>
+      <webElementGuid>f10af5fc-d352-415b-853b-e61797c4f5aa</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:customAttributes</name>
+      <type>Main</type>
+      <value>//button[@type = 'submit' and (text() = '
+                                                Hapus
+                                            ' or . = '
+                                                Hapus
+                                            ')]</value>
+      <webElementGuid>a64f440f-9f63-4946-9434-b9a7e68dfafc</webElementGuid>
+   </webElementXpaths>
+</WebElementEntity>

@@ -100,8 +100,13 @@ class AdminController extends Controller
             : $menus->first();
         $editingGizi = $editingMenu ? $editingMenu->hitungGiziPerSajian('besar') : null;
         $editingGiziKecil = $editingMenu ? $editingMenu->hitungGiziPerSajian('kecil') : null;
+        $revisiMenus = Menu::with(['kelompokPenerima', 'menuBahans.bahanBaku'])
+            ->whereNotNull('catatan_revisi')
+            ->where('catatan_revisi', '!=', '')
+            ->orderByDesc('updated_at')
+            ->get();
 
-        return view('admin.menu.index', compact('menus', 'kelompoks', 'bahanBakus', 'editingMenu', 'editingGizi', 'editingGiziKecil'));
+        return view('admin.menu.index', compact('menus', 'kelompoks', 'bahanBakus', 'editingMenu', 'editingGizi', 'editingGiziKecil', 'revisiMenus'));
     }
 
     public function storeMenu(Request $request)
@@ -235,8 +240,9 @@ class AdminController extends Controller
         if (($oldStatus === 'terpublikasi' || $oldStatus === 'tervalidasi') && $isBahanChanged) {
             $menuData['status'] = 'menunggu_validasi';
             $menuData['is_published'] = false; // sembunyikan sementara dari portal publik (FR-007)
-        } elseif ($request->input('action_type') === 'kirim_validasi' && $oldStatus === 'draft') {
+        } elseif ($request->input('action_type') === 'kirim_validasi') {
             $menuData['status'] = 'menunggu_validasi';
+            $menuData['catatan_revisi'] = null;
         }
 
         DB::transaction(function () use ($menu, $menuData, $request, $oldValues) {
@@ -260,6 +266,7 @@ class AdminController extends Controller
         $old = $menu->toArray();
         $menu->status = 'menunggu_validasi';
         $menu->is_published = false;
+        $menu->catatan_revisi = null;
         $menu->save();
 
         AuditLog::log('kirim_validasi', 'menu', (string)$menu->id, $old, $menu->fresh()->toArray());
@@ -328,6 +335,9 @@ class AdminController extends Controller
     {
         $validated = $this->validateBahanRequest($request);
 
+        if (empty($validated['kode_lot'])) {
+            $validated['kode_lot'] = $this->generateKodeLot($validated['nama_bahan']);
+        }
         $validated['is_utama'] = $request->boolean('is_utama');
         $bahan = BahanBaku::create($validated);
 
@@ -340,6 +350,9 @@ class AdminController extends Controller
     {
         $validated = $this->validateBahanRequest($request, $bahan->id);
 
+        if (empty($validated['kode_lot'])) {
+            $validated['kode_lot'] = $bahan->kode_lot;
+        }
         $validated['is_utama'] = $request->boolean('is_utama');
         $old = $bahan->toArray();
         $bahan->update($validated);
@@ -1222,7 +1235,7 @@ class AdminController extends Controller
 
     private function validateBahanRequest(Request $request, ?int $ignoreId = null): array
     {
-        $uniqueRule = 'required|string|unique:bahan_bakus,kode_lot' . ($ignoreId ? ',' . $ignoreId : '');
+        $uniqueRule = 'nullable|string|unique:bahan_bakus,kode_lot' . ($ignoreId ? ',' . $ignoreId : '');
 
         return $request->validate([
             'nama_bahan' => 'required|string',
@@ -1239,6 +1252,17 @@ class AdminController extends Controller
             'tanggal_kedaluwarsa.after' => 'Tanggal kedaluwarsa harus setelah tanggal masuk (FR-006).',
             'supplier.required' => 'Nama supplier wajib diisi.',
         ]);
+    }
+
+    private function generateKodeLot(string $namaBahan): string
+    {
+        $clean = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $namaBahan) ?? '');
+        $prefix = substr($clean !== '' ? $clean : 'BHN', 0, 3);
+        do {
+            $kode = sprintf('%s-%s-%03d', $prefix, date('ymd'), random_int(100, 999));
+        } while (BahanBaku::where('kode_lot', $kode)->exists());
+
+        return $kode;
     }
 
     private function findJadwalBentrok(string $tanggal, string $petugas, string $mulai, string $selesai, ?int $excludeId = null): ?JadwalProduksi

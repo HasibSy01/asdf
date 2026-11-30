@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description></description>
+   <name>button_Cari</name>
+   <tag></tag>
+   <elementGuidId>f9eaf993-4fdc-450c-aeb2-7ab325fefa61</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' sm:flex-row ')]//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' btn-secondary ') and contains(concat(' ', normalize-space(@class), ' '), ' btn ') and (@type = 'submit')]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>.sm\:flex-row .btn-secondary.btn[type=&quot;submit&quot;]</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>true</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>button</value>
+      <webElementGuid>b0e6387f-1da8-4db6-8cb4-ed8556c22d00</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>type</name>
+      <type>Main</type>
+      <value>submit</value>
+      <webElementGuid>f224dd7c-ca86-4e97-802a-d92503f0c8d2</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>class</name>
+      <type>Main</type>
+      <value>btn btn-secondary</value>
+      <webElementGuid>950a5d84-a8f8-4be8-8306-2a97b9823080</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>text</name>
+      <type>Main</type>
+      <value>Cari</value>
+      <webElementGuid>9ba5f2f5-1b3e-4261-a031-99761a6c349f</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>parent</name>
+      <type>Main</type>
+      <value>md5.v1-a72e713bf018cd7b83462aefdb6a0058</value>
+      <webElementGuid>f3b04608-d41d-4457-b0d5-714b73798910</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' sm:flex-row ')]//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' btn-secondary ') and contains(concat(' ', normalize-space(@class), ' '), ' btn ') and (@type = 'submit')]</value>
+      <webElementGuid>433d4609-5253-47eb-a4db-5ff15d9c1512</webElementGuid>
+   </webElementProperties>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:attributes</name>
+      <type>Main</type>
+      <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' sm:flex-row ')]//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' btn-secondary ') and contains(concat(' ', normalize-space(@class), ' '), ' btn ') and (@type = 'submit')]</value>
+      <webElementGuid>8e35da24-a0d7-4b23-9236-080c1d9600e1</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:customAttributes</name>
+      <type>Main</type>
+      <value>//button[@type = 'submit' and (text() = 'Cari' or . = 'Cari')]</value>
+      <webElementGuid>cb7524d2-79d0-4111-bd0e-ac1ab684e9a8</webElementGuid>
+   </webElementXpaths>
+</WebElementEntity>

@@ -206,52 +206,6 @@
         @endif
     </div>
 
-    {{-- Audit Log --}}
-    @if($auditLogs->isNotEmpty())
-    <div class="card">
-        <h2 class="card-title">Log Aktivitas Terkini (RBAC)</h2>
-        <div class="space-y-2">
-            @foreach($auditLogs as $log)
-            <div class="flex items-start gap-3 py-2.5 border-b border-[#E5E5E5] last:border-0">
-                <div class="shrink-0 mt-0.5">
-                    @php
-                        $logIcon = match($log->action) {
-                            'buat_pengguna' => ['bg' => 'bg-green-100', 'text' => 'text-green-700', 'icon' => '+'],
-                            'hapus_pengguna' => ['bg' => 'bg-red-100', 'text' => 'text-red-700', 'icon' => '−'],
-                            'ubah_role' => ['bg' => 'bg-[#FFBD17]/20', 'text' => 'text-[#000]', 'icon' => '⇄'],
-                            'reset_password_pengguna' => ['bg' => 'bg-orange-100', 'text' => 'text-orange-700', 'icon' => '🔑'],
-                            default => ['bg' => 'bg-[#5027EF]/10', 'text' => 'text-[#5027EF]', 'icon' => '✎'],
-                        };
-                    @endphp
-                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold {{ $logIcon['bg'] }} {{ $logIcon['text'] }}">
-                        {{ $logIcon['icon'] }}
-                    </span>
-                </div>
-                <div class="flex-1 min-w-0">
-                    <div class="text-sm font-semibold text-[#000000]">
-                        {{ str_replace(['buat_pengguna', 'ubah_pengguna', 'hapus_pengguna', 'reset_password_pengguna', 'ubah_role'],
-                                       ['Tambah Pengguna', 'Edit Pengguna', 'Hapus Pengguna', 'Reset Password', 'Ubah Role'],
-                                       $log->action) }}
-                        @if(isset($log->new_values['name']))
-                            &ndash; <span class="font-normal">{{ $log->new_values['name'] }}</span>
-                        @elseif(isset($log->old_values['name']))
-                            &ndash; <span class="font-normal">{{ $log->old_values['name'] }}</span>
-                        @endif
-                    </div>
-                    <div class="text-xs text-[#666666] mt-0.5">
-                        Oleh: <span class="font-medium">{{ $log->username }}</span>
-                        &bull; {{ $log->created_at->translatedFormat('d M Y, H:i') }}
-                        @if($log->action === 'ubah_role' && isset($log->old_values['role'], $log->new_values['role']))
-                            &bull; Role: <span class="line-through">{{ $log->old_values['role'] }}</span> → <strong>{{ $log->new_values['role'] }}</strong>
-                        @endif
-                    </div>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-    @endif
-
 </div>
 
 {{-- ============================================================ --}}

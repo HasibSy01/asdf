@@ -197,6 +197,29 @@ class GiziController extends Controller
         ));
     }
 
+    public function simpanGiziPorsi(Request $request, Menu $menu)
+    {
+        $validated = $request->validate([
+            'energi_kecil_kkal' => 'required|numeric|min:0',
+            'protein_kecil_g' => 'required|numeric|min:0',
+            'lemak_kecil_g' => 'required|numeric|min:0',
+            'karbohidrat_kecil_g' => 'required|numeric|min:0',
+            'serat_kecil_g' => 'required|numeric|min:0',
+            'energi_besar_kkal' => 'required|numeric|min:0',
+            'protein_besar_g' => 'required|numeric|min:0',
+            'lemak_besar_g' => 'required|numeric|min:0',
+            'karbohidrat_besar_g' => 'required|numeric|min:0',
+            'serat_besar_g' => 'required|numeric|min:0',
+        ]);
+
+        $old = $menu->toArray();
+        $menu->update($validated);
+        AuditLog::log('simpan_gizi_porsi', 'menu', (string) $menu->id, $old, $menu->fresh()->toArray());
+
+        return redirect()->route('gizi.hitung.validasi', ['menu_id' => $menu->id])
+            ->with('success', 'Informasi nilai gizi keseluruhan Porsi Kecil dan Porsi Besar berhasil disimpan.');
+    }
+
     public function validasiMenu(Request $request, Menu $menu)
     {
         $validated = $request->validate([
@@ -208,8 +231,8 @@ class GiziController extends Controller
         $old = $menu->toArray();
 
         if ($validated['status'] === 'tervalidasi') {
-            $gizi = $menu->hitungGiziPerSajian();
-            if ($menu->menuBahans->isEmpty() || !$gizi['is_complete']) {
+            $gizi = $menu->hitungGiziPerSajian('besar');
+            if (!$gizi['is_complete'] || ($menu->menuBahans->isEmpty() && $menu->energi_besar_kkal === null)) {
                 $missingList = !empty($gizi['missing_data'])
                     ? implode(', ', $gizi['missing_data'])
                     : 'belum ada komponen bahan baku pada menu ini';

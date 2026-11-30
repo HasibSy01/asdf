@@ -19,6 +19,16 @@ class Menu extends Model
         'jumlah_porsi_rencana',
         'porsi_besar_rencana',
         'porsi_kecil_rencana',
+        'energi_kecil_kkal',
+        'protein_kecil_g',
+        'lemak_kecil_g',
+        'karbohidrat_kecil_g',
+        'serat_kecil_g',
+        'energi_besar_kkal',
+        'protein_besar_g',
+        'lemak_besar_g',
+        'karbohidrat_besar_g',
+        'serat_besar_g',
         'status',
         'catatan_revisi',
         'is_published',
@@ -35,6 +45,16 @@ class Menu extends Model
         'jumlah_porsi_rencana' => 'integer',
         'porsi_besar_rencana' => 'integer',
         'porsi_kecil_rencana' => 'integer',
+        'energi_kecil_kkal' => 'decimal:2',
+        'protein_kecil_g' => 'decimal:2',
+        'lemak_kecil_g' => 'decimal:2',
+        'karbohidrat_kecil_g' => 'decimal:2',
+        'serat_kecil_g' => 'decimal:2',
+        'energi_besar_kkal' => 'decimal:2',
+        'protein_besar_g' => 'decimal:2',
+        'lemak_besar_g' => 'decimal:2',
+        'karbohidrat_besar_g' => 'decimal:2',
+        'serat_besar_g' => 'decimal:2',
     ];
 
     public function menuBahans()
@@ -63,10 +83,44 @@ class Menu extends Model
     }
 
     /**
-     * Hitung akumulasi total gizi per sajian untuk Porsi Besar ('besar') atau Porsi Kecil ('kecil')
+     * Hitung / ambil nilai gizi per keseluruhan Porsi Besar ('besar') atau Porsi Kecil ('kecil')
      */
     public function hitungGiziPerSajian(string $tipePorsi = 'besar'): array
     {
+        $gramBesarAcuan = (int) ($this->ukuran_porsi_besar_gram ?: $this->ukuran_porsi_gram ?: 450);
+        $gramKecilAcuan = (int) ($this->ukuran_porsi_kecil_gram ?: max(150, round($gramBesarAcuan * 0.68)));
+
+        // Prioritaskan nilai gizi keseluruhan porsi yang diinput langsung oleh Ahli Gizi
+        if ($tipePorsi === 'kecil' && $this->energi_kecil_kkal !== null) {
+            return [
+                'tipe_porsi' => 'kecil',
+                'ukuran_gram' => $gramKecilAcuan,
+                'energi_kkal' => round((float) $this->energi_kecil_kkal, 2),
+                'protein_g' => round((float) ($this->protein_kecil_g ?? 0), 2),
+                'lemak_g' => round((float) ($this->lemak_kecil_g ?? 0), 2),
+                'karbohidrat_g' => round((float) ($this->karbohidrat_kecil_g ?? 0), 2),
+                'serat_g' => round((float) ($this->serat_kecil_g ?? 0), 2),
+                'missing_data' => [],
+                'is_complete' => true,
+                'sumber' => 'input_porsi',
+            ];
+        }
+
+        if ($tipePorsi !== 'kecil' && $this->energi_besar_kkal !== null) {
+            return [
+                'tipe_porsi' => 'besar',
+                'ukuran_gram' => $gramBesarAcuan,
+                'energi_kkal' => round((float) $this->energi_besar_kkal, 2),
+                'protein_g' => round((float) ($this->protein_besar_g ?? 0), 2),
+                'lemak_g' => round((float) ($this->lemak_besar_g ?? 0), 2),
+                'karbohidrat_g' => round((float) ($this->karbohidrat_besar_g ?? 0), 2),
+                'serat_g' => round((float) ($this->serat_besar_g ?? 0), 2),
+                'missing_data' => [],
+                'is_complete' => true,
+                'sumber' => 'input_porsi',
+            ];
+        }
+
         $totalEnergi = 0;
         $totalProtein = 0;
         $totalLemak = 0;
@@ -74,8 +128,6 @@ class Menu extends Model
         $totalSerat = 0;
         $missingData = [];
 
-        $gramBesarAcuan = (int) ($this->ukuran_porsi_besar_gram ?: $this->ukuran_porsi_gram ?: 450);
-        $gramKecilAcuan = (int) ($this->ukuran_porsi_kecil_gram ?: max(150, round($gramBesarAcuan * 0.68)));
         $rasioKecil = $gramBesarAcuan > 0 ? ($gramKecilAcuan / $gramBesarAcuan) : 0.68;
 
         foreach ($this->menuBahans as $mb) {
