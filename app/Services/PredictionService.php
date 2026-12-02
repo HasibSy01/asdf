@@ -128,11 +128,14 @@ class PredictionService
                 'kelas' => 'Belum dinilai',
                 'probabilitas' => null,
                 'sisa_menit_aman' => null,
+                'durasi_kemas_menit' => null,
+                'total_waktu_menit' => null,
             ];
         }
 
         $eval = $this->hitungCadanganAmbangBatas($waktuMatang, $waktuKemasSelesai, $estimasiAntarMenit);
-        $totalMenit = Carbon::parse($waktuMatang)->diffInMinutes(Carbon::parse($waktuKemasSelesai)) + $estimasiAntarMenit;
+        $durasiKemas = (int) round(Carbon::parse($waktuMatang)->diffInMinutes(Carbon::parse($waktuKemasSelesai)));
+        $totalMenit = $durasiKemas + $estimasiAntarMenit;
         $batasAman = (int) config('mbg.operasional.batas_aman_menit', 240);
         $sisaMenit = max(0, $batasAman - $totalMenit);
 
@@ -149,6 +152,8 @@ class PredictionService
             'kelas' => $eval['kelas'],
             'probabilitas' => $eval['probabilitas'],
             'sisa_menit_aman' => $sisaMenit,
+            'durasi_kemas_menit' => $durasiKemas,
+            'total_waktu_menit' => $totalMenit,
         ];
     }
 

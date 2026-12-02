@@ -87,7 +87,12 @@
                         {{ $ev['status_risiko'] }} ({{ $ev['kelas'] }})
                     </div>
                     <div class="text-[11px] text-slate-300">
-                        Estimasi risiko telat: {{ $ev['probabilitas'] !== null ? number_format((float)$ev['probabilitas'], 1, ',', '.') . '%' : '--' }} &bull; Estimasi tempuh {{ $kel->estimasi_waktu_tempuh_menit }} menit
+                        Risiko telat: <strong>{{ $ev['probabilitas'] !== null ? number_format((float)$ev['probabilitas'], 1, ',', '.') . '%' : '--' }}</strong>
+                        @if(isset($ev['durasi_kemas_menit'], $ev['total_waktu_menit']))
+                            &bull; Jeda kemas {{ $ev['durasi_kemas_menit'] }} mnt + tempuh {{ $kel->estimasi_waktu_tempuh_menit }} mnt = <strong>{{ $ev['total_waktu_menit'] }} mnt</strong> (sisa {{ $ev['sisa_menit_aman'] }} mnt dari 240 mnt)
+                        @else
+                            &bull; Estimasi tempuh {{ $kel->estimasi_waktu_tempuh_menit }} menit
+                        @endif
                     </div>
                 </div>
             @empty

@@ -63,6 +63,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     // Manajemen Pengguna & RBAC (FR-RBAC)
     Route::get('/manajemen-pengguna', [AdminController::class, 'rbacIndex'])->name('rbac.index');
     Route::post('/manajemen-pengguna', [AdminController::class, 'rbacStore'])->name('rbac.store');
+    Route::post('/manajemen-pengguna/hak-akses', [AdminController::class, 'rbacUpdatePermissions'])->name('rbac.permissions.update');
+    Route::post('/manajemen-pengguna/hak-akses/reset', [AdminController::class, 'rbacResetPermissions'])->name('rbac.permissions.reset');
     Route::post('/manajemen-pengguna/{user}/update', [AdminController::class, 'rbacUpdate'])->name('rbac.update');
     Route::delete('/manajemen-pengguna/{user}', [AdminController::class, 'rbacDestroy'])->name('rbac.destroy');
     Route::post('/manajemen-pengguna/{user}/reset-password', [AdminController::class, 'rbacResetPassword'])->name('rbac.reset_password');

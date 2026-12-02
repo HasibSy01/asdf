@@ -14,6 +14,7 @@ use App\Models\KpiPrediksi;
 use App\Models\AuditLog;
 use App\Services\KpiService;
 use App\Services\PredictionService;
+use App\Services\RbacService;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Carbon\Carbon;
@@ -1468,8 +1469,18 @@ class AdminController extends Controller
     }
 
     // =========================================================================
-    // RBAC — Manajemen Pengguna (FR-RBAC)
+    // RBAC — Manajemen Pengguna & Kontrol Hak Akses (FR-RBAC)
     // =========================================================================
+
+    private function defaultRbacMatrix(): array
+    {
+        return RbacService::defaultMatrix();
+    }
+
+    private function getRbacMatrix(): array
+    {
+        return RbacService::getRoleMatrix();
+    }
 
     public function rbacIndex(Request $request)
     {
@@ -1494,16 +1505,87 @@ class AdminController extends Controller
         $totalAdmin = User::where('role', 'admin')->count();
         $totalGizi  = User::where('role', 'ahli_gizi')->count();
         $totalUsers = User::count();
+        $rbacMatrix = $this->getRbacMatrix();
+
+        $userPermMap = [];
+        $customPermUserIds = [];
+        foreach ($users as $u) {
+            $userPermMap[$u->id] = RbacService::getUserPermissions($u);
+            if (RbacService::hasCustomPermissions($u->id)) {
+                $customPermUserIds[] = $u->id;
+            }
+        }
+
+        $roleDefaultsMap = [
+            'admin'     => RbacService::getRoleDefaults('admin'),
+            'ahli_gizi' => RbacService::getRoleDefaults('ahli_gizi'),
+        ];
 
         $auditLogs = AuditLog::with('user')
-            ->whereIn('action', ['buat_pengguna', 'ubah_pengguna', 'hapus_pengguna', 'reset_password_pengguna', 'ubah_role'])
+            ->whereIn('action', ['buat_pengguna', 'ubah_pengguna', 'hapus_pengguna', 'reset_password_pengguna', 'ubah_role', 'ubah_hak_akses_rbac'])
             ->orderByDesc('created_at')
             ->limit(10)
             ->get();
 
         return view('admin.rbac.index', compact(
-            'users', 'totalAdmin', 'totalGizi', 'totalUsers', 'auditLogs', 'search', 'roleFilter'
+            'users',
+            'totalAdmin',
+            'totalGizi',
+            'totalUsers',
+            'auditLogs',
+            'search',
+            'roleFilter',
+            'rbacMatrix',
+            'userPermMap',
+            'customPermUserIds',
+            'roleDefaultsMap'
         ));
+    }
+
+    public function rbacUpdatePermissions(Request $request)
+    {
+        $defaults = $this->defaultRbacMatrix();
+        $input = $request->input('permissions', []);
+        $allowed = ['penuh', 'baca', 'none'];
+
+        $oldMatrix = $this->getRbacMatrix();
+        $toSave = [];
+
+        foreach ($defaults as $row) {
+            $k = $row['key'];
+            $adminVal = $row['locked_admin']
+                ? 'penuh'
+                : (in_array($input[$k]['admin'] ?? '', $allowed, true) ? $input[$k]['admin'] : $row['admin']);
+            $giziVal = in_array($input[$k]['ahli_gizi'] ?? '', $allowed, true) ? $input[$k]['ahli_gizi'] : $row['ahli_gizi'];
+            $publikVal = in_array($input[$k]['publik'] ?? '', $allowed, true) ? $input[$k]['publik'] : $row['publik'];
+
+            $toSave[$k] = [
+                'admin' => $adminVal,
+                'ahli_gizi' => $giziVal,
+                'publik' => $publikVal,
+            ];
+        }
+
+        $dir = storage_path('app');
+        if (!is_dir($dir)) {
+            mkdir($dir, 0775, true);
+        }
+        file_put_contents($dir . DIRECTORY_SEPARATOR . 'rbac_permissions.json', json_encode($toSave, JSON_PRETTY_PRINT));
+
+        AuditLog::log('ubah_hak_akses_rbac', 'rbac_matrix', 'default', $oldMatrix, $toSave);
+
+        return redirect()->route('admin.rbac.index')->with('success', 'Konfigurasi hak akses kontrol RBAC berhasil diperbarui.');
+    }
+
+    public function rbacResetPermissions()
+    {
+        $path = storage_path('app/rbac_permissions.json');
+        if (file_exists($path)) {
+            unlink($path);
+        }
+        AuditLog::log('reset_hak_akses_rbac', 'rbac_matrix', 'default', null, $this->defaultRbacMatrix());
+
+        return redirect()->route('admin.rbac.index')->with('success', 'Matriks hak akses RBAC dikembalikan ke pengaturan default.');
     }
 
     public function rbacStore(Request $request)
@@ -1557,19 +1639,40 @@ class AdminController extends Controller
                 ->with('error', 'Anda tidak dapat mengubah role akun Anda sendiri.');
         }
 
-        $old = ['name' => $user->name, 'username' => $user->username, 'email' => $user->email, 'role' => $user->role];
+        $old = [
+            'name'        => $user->name,
+            'username'    => $user->username,
+            'email'       => $user->email,
+            'role'        => $user->role,
+            'permissions' => RbacService::getUserPermissions($user),
+        ];
         $user->update($data);
+
+        $newPerms = $old['permissions'];
+        if ($request->has('user_permissions') && is_array($request->input('user_permissions'))) {
+            $newPerms = RbacService::saveUserPermissions(
+                $user,
+                $request->input('user_permissions', []),
+                $user->id === auth()->id()
+            );
+        }
 
         AuditLog::log(
             action: $old['role'] !== $user->role ? 'ubah_role' : 'ubah_pengguna',
             modelType: 'User',
             modelId: (string) $user->id,
             oldValues: $old,
-            newValues: ['name' => $user->name, 'username' => $user->username, 'email' => $user->email, 'role' => $user->role]
+            newValues: [
+                'name'        => $user->name,
+                'username'    => $user->username,
+                'email'       => $user->email,
+                'role'        => $user->role,
+                'permissions' => $newPerms,
+            ]
         );
 
         return redirect()->route('admin.rbac.index')
-            ->with('success', "Data pengguna \"{$user->name}\" berhasil diperbarui.");
+            ->with('success', "Data dan hak akses pengguna \"{$user->name}\" berhasil diperbarui.");
     }
 
     public function rbacDestroy(Request $request, User $user)
@@ -1587,6 +1690,7 @@ class AdminController extends Controller
             oldValues: ['name' => $user->name, 'username' => $user->username, 'role' => $user->role]
         );
 
+        RbacService::deleteUserPermissions($user->id);
         $user->delete();
 
         return redirect()->route('admin.rbac.index')

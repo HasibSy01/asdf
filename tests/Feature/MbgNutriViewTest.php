@@ -918,4 +918,80 @@ class MbgNutriViewTest extends TestCase
             'status' => 'Selesai',
         ]);
     }
+
+    /**
+     * FR-RBAC: Edit pengguna bisa mengatur kontrol akses per modul (Penuh, Baca, Tidak Ada) dan ditegakkan di middleware
+     */
+    public function test_edit_pengguna_kontrol_akses_per_modul_penuh_baca_tidak_ada(): void
+    {
+        $overridePath = storage_path('app/rbac_user_permissions.json');
+        $hadFile = file_exists($overridePath);
+        $backupContent = $hadFile ? file_get_contents($overridePath) : null;
+
+        try {
+            $admin = User::where('role', 'admin')->firstOrFail();
+
+            // Buat akun admin kedua untuk diuji kontrol akses per-modulnya
+            $staffAdmin = User::create([
+                'name' => 'Admin Operasional Uji',
+                'username' => 'admin.uji.rbac',
+                'email' => 'admin.uji.rbac@mbg.local',
+                'role' => 'admin',
+                'password' => \Illuminate\Support\Facades\Hash::make('password123'),
+            ]);
+
+            // Admin utama mengedit akun kedua: data_menu = baca, bahan_baku = none, penerima_porsi = penuh
+            $this->actingAs($admin)->post(route('admin.rbac.update', $staffAdmin), [
+                'name' => 'Admin Operasional Uji',
+                'username' => 'admin.uji.rbac',
+                'email' => 'admin.uji.rbac@mbg.local',
+                'role' => 'admin',
+                'user_permissions' => [
+                    'rbac' => 'none',
+                    'data_menu' => 'baca',
+                    'bahan_baku' => 'none',
+                    'penerima_porsi' => 'penuh',
+                    'jadwal_tahap' => 'penuh',
+                    'prediksi_risiko' => 'baca',
+                    'kpi_mingguan' => 'baca',
+                    'data_gizi' => 'none',
+                    'validasi_menu' => 'none',
+                    'hitung_gizi' => 'none',
+                    'portal_publik' => 'baca',
+                ],
+            ])->assertStatus(302)->assertSessionHas('success');
+
+            $this->assertSame('baca', $staffAdmin->moduleAccess('data_menu'));
+            $this->assertSame('none', $staffAdmin->moduleAccess('bahan_baku'));
+            $this->assertSame('penuh', $staffAdmin->moduleAccess('penerima_porsi'));
+
+            // 1. Modul diatur 'none' (Tidak Ada) -> tidak bisa dibuka (redirect ke dashboard dengan error)
+            $this->actingAs($staffAdmin)->get(route('admin.bahan.index'))
+                ->assertStatus(302)
+                ->assertRedirect(route('admin.dashboard'))
+                ->assertSessionHas('error');
+
+            // 2. Modul diatur 'baca' -> boleh GET (lihat), tetapi diblokir saat POST (tambah/ubah)
+            $this->actingAs($staffAdmin)->get(route('admin.menu.index'))
+                ->assertStatus(200);
+
+            $this->actingAs($staffAdmin)->post(route('admin.menu.store'), [
+                'nama_menu' => 'Menu Ditolak Baca',
+                'tanggal_penyajian' => now()->format('Y-m-d'),
+                'jumlah_porsi_rencana' => 100,
+            ])->assertStatus(302)->assertSessionHas('error');
+
+            $this->assertDatabaseMissing('menus', ['nama_menu' => 'Menu Ditolak Baca']);
+
+            // 3. Modul diatur 'penuh' -> tetap bisa dibuka normal
+            $this->actingAs($staffAdmin)->get(route('admin.penerima.index'))
+                ->assertStatus(200);
+        } finally {
+            if ($hadFile) {
+                file_put_contents($overridePath, (string) $backupContent);
+            } elseif (file_exists($overridePath)) {
+                unlink($overridePath);
+            }
+        }
+    }
 }

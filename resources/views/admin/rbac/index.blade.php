@@ -32,47 +32,90 @@
         </div>
     </div>
 
-    {{-- Role Matrix --}}
+    {{-- Role Matrix (Langsung Bisa Diedit) --}}
     <div class="card">
-        <h2 class="card-title">Matriks Hak Akses Role</h2>
-        <div class="overflow-x-auto">
-            <table class="data-table text-xs">
-                <thead>
-                    <tr>
-                        <th>Modul / Fitur</th>
-                        <th class="text-center">Admin SPPG</th>
-                        <th class="text-center">Ahli Gizi</th>
-                        <th class="text-center">Publik</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @php
-                        $matrix = [
-                            ['Manajemen Pengguna (RBAC)',     '✅ Penuh',  '—',          '—'],
-                            ['Data Menu (CRUD)',              '✅ Penuh',  '👁 Baca',    '—'],
-                            ['Bahan Baku (CRUD)',             '✅ Penuh',  '—',          '—'],
-                            ['Penerima & Porsi (CRUD)',       '✅ Penuh',  '—',          '—'],
-                            ['Jadwal Produksi (CRUD)',        '✅ Penuh',  '—',          '—'],
-                            ['Pencatatan Tahap',              '✅ Penuh',  '—',          '—'],
-                            ['Prediksi Risiko',               '✅ Penuh',  '👁 Baca',    '—'],
-                            ['KPI Mingguan',                  '✅ Penuh',  '👁 Baca',    '—'],
-                            ['Data Gizi (CRUD)',              '—',         '✅ Penuh',   '—'],
-                            ['Validasi & Publikasi Menu',     '—',         '✅ Penuh',   '—'],
-                            ['Hitung & Validasi Gizi',        '—',         '✅ Penuh',   '—'],
-                            ['Portal Publik (QR, Alur)',      '👁 Baca',   '👁 Baca',   '👁 Baca'],
-                        ];
-                    @endphp
-                    @foreach($matrix as $row)
-                    <tr>
-                        <td class="font-medium">{{ $row[0] }}</td>
-                        <td class="text-center">{{ $row[1] }}</td>
-                        <td class="text-center">{{ $row[2] }}</td>
-                        <td class="text-center">{{ $row[3] }}</td>
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
+        <form method="POST" action="{{ route('admin.rbac.permissions.update') }}">
+            @csrf
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                    <h2 class="card-title mb-0">Kontrol Hak Akses Role (RBAC)</h2>
+                    <p class="text-xs text-[#666666] mt-0.5">Ubah tingkat akses (Penuh, Baca, atau Tidak Ada) per modul lalu klik Simpan Hak Akses.</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="resetRbacDefault()" class="gizi-btn-secondary">
+                        Reset Default
+                    </button>
+                    <button type="submit" class="gizi-btn-primary">
+                        Simpan Hak Akses
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="data-table text-xs">
+                    <thead>
+                        <tr>
+                            <th>Modul / Fitur</th>
+                            <th class="text-center" style="width: 170px;">Admin SPPG</th>
+                            <th class="text-center" style="width: 170px;">Ahli Gizi</th>
+                            <th class="text-center" style="width: 170px;">Publik</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($rbacMatrix as $row)
+                            @php
+                                $k = $row['key'];
+                                $styleFor = fn ($val) => match ($val) {
+                                    'penuh' => 'background:#DCFCE7;color:#166534;border-color:#86EFAC;font-weight:700;',
+                                    'baca'  => 'background:#EEF2FF;color:#3730A3;border-color:#C7D2FE;font-weight:700;',
+                                    default => 'background:#F1F5F9;color:#64748B;border-color:#CBD5E1;font-weight:600;',
+                                };
+                            @endphp
+                            <tr>
+                                <td class="font-semibold text-[#0F172A]">{{ $row['label'] }}</td>
+                                <td class="text-center">
+                                    @if(!empty($row['locked_admin']))
+                                        <input type="hidden" name="permissions[{{ $k }}][admin]" value="penuh">
+                                        <span class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-bold bg-[#DCFCE7] text-[#166534] border border-[#86EFAC]">
+                                            Penuh (Terkunci)
+                                        </span>
+                                    @else
+                                        <select name="permissions[{{ $k }}][admin]" onchange="styleRbacSelect(this)"
+                                                class="gizi-input text-xs text-center rbac-perm-select"
+                                                style="height:32px;padding:0 10px;{{ $styleFor($row['admin']) }}">
+                                            <option value="penuh" {{ $row['admin'] === 'penuh' ? 'selected' : '' }}>Penuh</option>
+                                            <option value="baca" {{ $row['admin'] === 'baca' ? 'selected' : '' }}>Baca</option>
+                                            <option value="none" {{ $row['admin'] === 'none' ? 'selected' : '' }}>Tidak Ada</option>
+                                        </select>
+                                    @endif
+                                </td>
+                                <td class="text-center">
+                                    <select name="permissions[{{ $k }}][ahli_gizi]" onchange="styleRbacSelect(this)"
+                                            class="gizi-input text-xs text-center rbac-perm-select"
+                                            style="height:32px;padding:0 10px;{{ $styleFor($row['ahli_gizi']) }}">
+                                        <option value="penuh" {{ $row['ahli_gizi'] === 'penuh' ? 'selected' : '' }}>Penuh</option>
+                                        <option value="baca" {{ $row['ahli_gizi'] === 'baca' ? 'selected' : '' }}>Baca</option>
+                                        <option value="none" {{ $row['ahli_gizi'] === 'none' ? 'selected' : '' }}>Tidak Ada</option>
+                                    </select>
+                                </td>
+                                <td class="text-center">
+                                    <select name="permissions[{{ $k }}][publik]" onchange="styleRbacSelect(this)"
+                                            class="gizi-input text-xs text-center rbac-perm-select"
+                                            style="height:32px;padding:0 10px;{{ $styleFor($row['publik']) }}">
+                                        <option value="penuh" {{ $row['publik'] === 'penuh' ? 'selected' : '' }}>Penuh</option>
+                                        <option value="baca" {{ $row['publik'] === 'baca' ? 'selected' : '' }}>Baca</option>
+                                        <option value="none" {{ $row['publik'] === 'none' ? 'selected' : '' }}>Tidak Ada</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </form>
+        <form id="form-reset-rbac" method="POST" action="{{ route('admin.rbac.permissions.reset') }}" class="hidden">
+            @csrf
+        </form>
     </div>
 
     {{-- Search & Filter + Tambah Pengguna --}}
@@ -131,25 +174,32 @@
                         <td class="text-[#666666] font-mono text-xs">{{ $user->username }}</td>
                         <td class="text-[#666666] text-xs">{{ $user->email }}</td>
                         <td>
-                            @if($user->role === 'admin')
-                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#5027EF]/10 text-[#5027EF]">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-[#5027EF]"></span>
-                                    Admin SPPG
-                                </span>
-                            @else
-                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#164863]/10 text-[#164863]">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-[#164863]"></span>
-                                    Ahli Gizi
-                                </span>
-                            @endif
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                @if($user->role === 'admin')
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#5027EF]/10 text-[#5027EF]">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#5027EF]"></span>
+                                        Admin SPPG
+                                    </span>
+                                @else
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#164863]/10 text-[#164863]">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#164863]"></span>
+                                        Ahli Gizi
+                                    </span>
+                                @endif
+                                @if(in_array($user->id, $customPermUserIds ?? [], true))
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]" title="Pengguna ini memiliki pengaturan hak akses modul khusus">
+                                        Akses Kustom
+                                    </span>
+                                @endif
+                            </div>
                         </td>
                         <td class="text-xs text-[#666666]">{{ $user->created_at?->format('d/m/Y') ?? '—' }}</td>
                         <td>
                             <div class="flex items-center justify-center gap-1.5">
                                 {{-- Edit --}}
                                 <button type="button"
-                                    onclick="openEditModal({{ $user->id }}, '{{ addslashes($user->name) }}', '{{ $user->username }}', '{{ $user->email }}', '{{ $user->role }}')"
-                                    class="p-1.5 rounded-lg text-[#5027EF] hover:bg-[#5027EF]/10 transition" title="Edit pengguna">
+                                    onclick="openEditModal({{ $user->id }}, '{{ addslashes($user->name) }}', '{{ $user->username }}', '{{ $user->email }}', '{{ $user->role }}', {{ $user->id === auth()->id() ? 'true' : 'false' }})"
+                                    class="p-1.5 rounded-lg text-[#5027EF] hover:bg-[#5027EF]/10 transition" title="Edit pengguna &amp; kontrol akses">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                                     </svg>
@@ -262,42 +312,98 @@
 </div>
 
 {{-- ============================================================ --}}
-{{-- MODAL: Edit Pengguna                                          --}}
+{{-- MODAL: Edit Pengguna & Kontrol Akses Modul                   --}}
 {{-- ============================================================ --}}
 <div id="modal-edit" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg">
-        <div class="flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#E5E5E5]">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+        <div class="flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#E5E5E5] shrink-0">
             <div>
                 <span class="text-xs font-bold text-[#5027EF] uppercase tracking-wider">Edit Pengguna</span>
-                <h3 class="text-lg font-extrabold text-[#000000] mt-0.5">Perbarui Data Akun</h3>
+                <h3 class="text-lg font-extrabold text-[#000000] mt-0.5">Perbarui Data Akun &amp; Kontrol Akses</h3>
             </div>
             <button type="button" onclick="document.getElementById('modal-edit').classList.add('hidden')"
                 class="p-1.5 rounded-xl text-[#666666] hover:text-[#000000] hover:bg-[#F7F6F2] transition" aria-label="Tutup">✕</button>
         </div>
-        <form id="form-edit" method="POST" action="" class="px-6 py-5 space-y-4">
+        <form id="form-edit" method="POST" action="" class="flex flex-col flex-1 min-h-0">
             @csrf
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="sm:col-span-2">
-                    <label class="form-label">Nama Lengkap <span class="text-red-500">*</span></label>
-                    <input type="text" id="edit-name" name="name" class="form-input" required maxlength="100">
+            <div class="px-6 py-5 space-y-5 overflow-y-auto flex-1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="sm:col-span-2">
+                        <label class="form-label">Nama Lengkap <span class="text-red-500">*</span></label>
+                        <input type="text" id="edit-name" name="name" class="form-input" required maxlength="100">
+                    </div>
+                    <div>
+                        <label class="form-label">Username <span class="text-red-500">*</span></label>
+                        <input type="text" id="edit-username" name="username" class="form-input" required maxlength="50">
+                    </div>
+                    <div>
+                        <label class="form-label">Role <span class="text-red-500">*</span></label>
+                        <select id="edit-role" name="role" class="form-input" required>
+                            <option value="admin">Admin SPPG</option>
+                            <option value="ahli_gizi">Ahli Gizi</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="form-label">Email <span class="text-red-500">*</span></label>
+                        <input type="email" id="edit-email" name="email" class="form-input" required>
+                    </div>
                 </div>
-                <div>
-                    <label class="form-label">Username <span class="text-red-500">*</span></label>
-                    <input type="text" id="edit-username" name="username" class="form-input" required maxlength="50">
-                </div>
-                <div>
-                    <label class="form-label">Role <span class="text-red-500">*</span></label>
-                    <select id="edit-role" name="role" class="form-input" required>
-                        <option value="admin">Admin SPPG</option>
-                        <option value="ahli_gizi">Ahli Gizi</option>
-                    </select>
-                </div>
-                <div class="sm:col-span-2">
-                    <label class="form-label">Email <span class="text-red-500">*</span></label>
-                    <input type="email" id="edit-email" name="email" class="form-input" required>
+
+                {{-- Kontrol Akses Modul / Fitur Khusus Pengguna --}}
+                <div class="pt-4 border-t border-[#E5E5E5]">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h4 class="text-sm font-extrabold text-[#0F172A]">Kontrol Akses Modul / Fitur</h4>
+                            <p class="text-xs text-[#666666] mt-0.5">
+                                Atur hak akses pengguna ini per modul: <strong>Penuh</strong> (kelola), <strong>Baca</strong> (lihat saja), atau <strong>Tidak Ada</strong>.
+                            </p>
+                        </div>
+                        <button type="button" onclick="applyRoleDefaultPerms()" class="gizi-btn-secondary text-xs shrink-0" style="height:32px;padding:0 12px;">
+                            Ikuti Default Role
+                        </button>
+                    </div>
+
+                    <div class="border border-[#E2E8F0] rounded-xl overflow-hidden">
+                        <table class="data-table text-xs mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Modul / Fitur</th>
+                                    <th class="text-center" style="width: 175px;">Tingkat Akses</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($rbacMatrix as $row)
+                                    @php $k = $row['key']; @endphp
+                                    <tr>
+                                        <td class="font-semibold text-[#0F172A]">
+                                            {{ $row['label'] }}
+                                            @if($k === 'rbac')
+                                                <span id="edit-rbac-self-note" class="hidden ml-1 text-[10px] font-semibold text-[#166534]">(Terkunci untuk akun sendiri)</span>
+                                            @endif
+                                        </td>
+                                        <td class="text-center">
+                                            <select id="edit-perm-{{ $k }}"
+                                                    name="user_permissions[{{ $k }}]"
+                                                    onchange="styleRbacSelect(this)"
+                                                    class="gizi-input text-xs text-center edit-user-perm-select"
+                                                    data-module="{{ $k }}"
+                                                    style="height:32px;padding:0 10px;">
+                                                <option value="penuh">Penuh</option>
+                                                <option value="baca">Baca</option>
+                                                <option value="none">Tidak Ada</option>
+                                            </select>
+                                            @if($k === 'rbac')
+                                                <input type="hidden" id="edit-perm-rbac-hidden" name="user_permissions[rbac]" value="penuh" disabled>
+                                            @endif
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
-            <div class="flex justify-end gap-2 pt-2">
+            <div class="flex justify-end gap-2 px-6 py-4 border-t border-[#E5E5E5] bg-[#FAFAFA] shrink-0">
                 <button type="button" onclick="document.getElementById('modal-edit').classList.add('hidden')"
                     class="btn-secondary text-sm px-4 py-2 rounded-xl font-bold">Batal</button>
                 <button type="submit" class="btn-primary text-sm px-4 py-2 rounded-xl font-bold">Simpan Perubahan</button>
@@ -341,14 +447,86 @@
 
 @push('scripts')
 <script>
-function openEditModal(id, name, username, email, role) {
+const RBAC_USER_PERMS = @json($userPermMap ?? []);
+const RBAC_ROLE_DEFAULTS = @json($roleDefaultsMap ?? []);
+let currentEditIsSelf = false;
+
+function populateEditPermissions(perms, isSelf) {
+    const rbacSelfNote = document.getElementById('edit-rbac-self-note');
+    const rbacHidden = document.getElementById('edit-perm-rbac-hidden');
+
+    document.querySelectorAll('.edit-user-perm-select').forEach(function (sel) {
+        const modKey = sel.getAttribute('data-module');
+        let val = (perms && perms[modKey]) ? perms[modKey] : 'none';
+
+        if (modKey === 'rbac' && isSelf) {
+            val = 'penuh';
+            sel.value = 'penuh';
+            sel.disabled = true;
+            if (rbacHidden) rbacHidden.disabled = false;
+            if (rbacSelfNote) rbacSelfNote.classList.remove('hidden');
+        } else {
+            sel.disabled = false;
+            sel.value = val;
+            if (modKey === 'rbac') {
+                if (rbacHidden) rbacHidden.disabled = true;
+                if (rbacSelfNote) rbacSelfNote.classList.add('hidden');
+            }
+        }
+        styleRbacSelect(sel);
+    });
+}
+
+function applyRoleDefaultPerms() {
+    const selectedRole = document.getElementById('edit-role').value;
+    const roleDefaults = RBAC_ROLE_DEFAULTS[selectedRole] || {};
+    populateEditPermissions(roleDefaults, currentEditIsSelf);
+}
+
+function openEditModal(id, name, username, email, role, isSelf) {
+    currentEditIsSelf = Boolean(isSelf);
     const form = document.getElementById('form-edit');
     form.action = '/admin/manajemen-pengguna/' + id + '/update';
     document.getElementById('edit-name').value = name;
     document.getElementById('edit-username').value = username;
     document.getElementById('edit-email').value = email;
     document.getElementById('edit-role').value = role;
+
+    const perms = RBAC_USER_PERMS[id] || RBAC_ROLE_DEFAULTS[role] || {};
+    populateEditPermissions(perms, currentEditIsSelf);
+
     document.getElementById('modal-edit').classList.remove('hidden');
+}
+
+function styleRbacSelect(el) {
+    if (el.value === 'penuh') {
+        el.style.background = '#DCFCE7';
+        el.style.color = '#166534';
+        el.style.borderColor = '#86EFAC';
+        el.style.fontWeight = '700';
+    } else if (el.value === 'baca') {
+        el.style.background = '#EEF2FF';
+        el.style.color = '#3730A3';
+        el.style.borderColor = '#C7D2FE';
+        el.style.fontWeight = '700';
+    } else {
+        el.style.background = '#F1F5F9';
+        el.style.color = '#64748B';
+        el.style.borderColor = '#CBD5E1';
+        el.style.fontWeight = '600';
+    }
+}
+
+function resetRbacDefault() {
+    mbgOpenModal({
+        title: 'Reset Hak Akses RBAC?',
+        message: 'Kembalikan seluruh pengaturan matriks hak akses Admin, Ahli Gizi, dan Publik ke konfigurasi default?',
+        variant: 'info',
+        confirmText: 'Ya, Reset Default',
+        onConfirm: function () {
+            document.getElementById('form-reset-rbac').submit();
+        }
+    });
 }
 
 function openResetModal(id, name) {

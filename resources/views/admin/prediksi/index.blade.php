@@ -114,7 +114,7 @@
                         <th class="py-3 px-4">Titik antar</th>
                         <th class="py-3 px-4">Prediksi kelayakan waktu</th>
                         <th class="py-3 px-4">Estimasi risiko telat</th>
-                        <th class="py-3 px-4">Konteks tempuh &amp; sisa waktu</th>
+                        <th class="py-3 px-4">Rincian Perhitungan Waktu (Batas 240 Menit)</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-[#1f3056]/60 text-slate-300">
@@ -122,6 +122,8 @@
                         @php
                             $kel = $te['kelompok'];
                             $ev = $te['evaluasi'];
+                            $durKemas = $ev['durasi_kemas_menit'] ?? null;
+                            $totMenit = $ev['total_waktu_menit'] ?? null;
                         @endphp
                         <tr class="hover:bg-[#182747]/40">
                             <td class="py-3.5 px-4 font-semibold text-white">
@@ -130,13 +132,20 @@
                             <td class="py-3.5 px-4 font-semibold {{ $ev['status_risiko'] === 'Aman' ? 'text-emerald-400' : ($ev['status_risiko'] === 'Waspada' ? 'text-amber-400' : ($ev['status_risiko'] === 'Risiko tinggi' ? 'text-rose-400' : 'text-slate-400')) }}">
                                 {{ $ev['status_risiko'] }} ({{ $ev['kelas'] }})
                             </td>
-                            <td class="py-3.5 px-4 font-semibold text-white">
+                            <td class="py-3.5 px-4 font-mono font-semibold text-white">
                                 {{ $ev['probabilitas'] !== null ? number_format((float)$ev['probabilitas'], 1, ',', '.') . '%' : '--' }}
                             </td>
-                            <td class="py-3.5 px-4">
-                                Estimasi tempuh {{ $kel->estimasi_waktu_tempuh_menit }} menit
-                                @if($ev['sisa_menit_aman'] !== null)
-                                    &bull; Sisa jendela aman: {{ $ev['sisa_menit_aman'] }} menit
+                            <td class="py-3.5 px-4 font-mono text-[11.5px]">
+                                @if($durKemas !== null && $totMenit !== null)
+                                    <div>
+                                        Jeda kemas <strong>{{ $durKemas }} mnt</strong> + Tempuh <strong>{{ $kel->estimasi_waktu_tempuh_menit }} mnt</strong>
+                                        = <strong class="text-[#164863]">{{ $totMenit }} mnt</strong>
+                                    </div>
+                                    <div class="text-[11px] text-slate-400">
+                                        Sisa batas aman: 240 &minus; {{ $totMenit }} = <strong>{{ $ev['sisa_menit_aman'] }} menit</strong>
+                                    </div>
+                                @else
+                                    Estimasi tempuh {{ $kel->estimasi_waktu_tempuh_menit }} menit &bull; Menunggu jam matang &amp; selesai kemas
                                 @endif
                             </td>
                         </tr>
@@ -149,6 +158,32 @@
             </table>
         </div>
 
+        <!-- Rincian Rumus Perhitungan Rekomendasi Kelayakan -->
+        @php
+            $batasAmanMnt = (int) config('mbg.operasional.batas_aman_menit', 240);
+            $ambangWaspadaMnt = (int) config('mbg.operasional.ambang_waspada_menit', 200);
+            $jamMatangStr = $waktuMatang ? \Carbon\Carbon::parse($waktuMatang)->format('H.i') . ' WITA' : '--';
+            $jamKemasStr = ($alurKemas && $alurKemas->waktu_selesai_aktual) ? \Carbon\Carbon::parse($alurKemas->waktu_selesai_aktual)->format('H.i') . ' WITA' : '--';
+            $jedaKemasAktif = ($waktuMatang && $alurKemas && $alurKemas->waktu_selesai_aktual)
+                ? (int) round(\Carbon\Carbon::parse($waktuMatang)->diffInMinutes(\Carbon\Carbon::parse($alurKemas->waktu_selesai_aktual)))
+                : null;
+        @endphp
+        <div class="bg-[#192748] border border-[#2a3d69] p-5 rounded-xl space-y-3">
+            <h4 class="text-xs font-bold text-white">Rumus &amp; Cara Perhitungan Rekomendasi Kelayakan</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11.5px] text-slate-300">
+                <div class="space-y-1.5 font-mono bg-white/70 p-3 rounded-lg border border-slate-200">
+                    <div>1. <strong>Jeda Kemas</strong> = Selesai Kemas ({{ $jamKemasStr }}) &minus; Matang ({{ $jamMatangStr }}){{ $jedaKemasAktif !== null ? ' = ' . $jedaKemasAktif . ' mnt' : '' }}</div>
+                    <div>2. <strong>Total Waktu</strong> = Jeda Kemas + Estimasi Tempuh ke Sekolah</div>
+                    <div>3. <strong>Sisa Batas Aman</strong> = {{ $batasAmanMnt }} menit (4 jam) &minus; Total Waktu</div>
+                </div>
+                <div class="space-y-1.5 bg-white/70 p-3 rounded-lg border border-slate-200 leading-relaxed">
+                    <div><span class="badge badge-success">Layak</span> Total Waktu &lt; {{ $ambangWaspadaMnt }} mnt &rarr; Risiko = <code>max(15%, (Total / {{ $batasAmanMnt }}) &times; 35%)</code></div>
+                    <div><span class="badge badge-warning">Waspada Kritis</span> {{ $ambangWaspadaMnt }}&ndash;{{ $batasAmanMnt }} mnt &rarr; Tidak Layak (Risiko <strong>64,0%</strong>)</div>
+                    <div><span class="badge badge-danger">Risiko Tinggi</span> &gt; {{ $batasAmanMnt }} mnt &rarr; Tidak Layak, <code>min(98%, 75% + (Total &minus; {{ $batasAmanMnt }}) &times; 0,5%)</code></div>
+                </div>
+            </div>
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
             <div class="bg-[#192748] border border-[#2a3d69] p-4 rounded-xl space-y-1">
                 <h4 class="text-xs font-bold text-white">Pendukung keputusan; keputusan akhir pada petugas dapur</h4>
@@ -158,9 +193,9 @@
             </div>
 
             <div class="bg-[#192748] border border-[#2a3d69] p-4 rounded-xl space-y-1">
-                <h4 class="text-xs font-bold text-white">Transparansi model &amp; ambang batas cadangan</h4>
+                <h4 class="text-xs font-bold text-white">Model Random Forest &amp; ambang batas 4 jam</h4>
                 <p class="text-[11px] text-slate-300 leading-relaxed">
-                    Sistem menggunakan model Random Forest, dan otomatis beralih ke aturan ambang batas 4 jam (240 menit pasca matang) apabila layanan Python tidak merespons &le; 5 detik.
+                    Sistem menjalankan model Random Forest dan beralih ke rumus ambang batas 4 jam ({{ $batasAmanMnt }} menit pasca matang) apabila layanan Python tidak merespons &le; 5 detik.
                 </p>
             </div>
         </div>

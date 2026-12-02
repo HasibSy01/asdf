@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Services\RbacService;
 
 class User extends Authenticatable
 {
@@ -34,6 +35,22 @@ class User extends Authenticatable
     public function isAhliGizi(): bool
     {
         return $this->role === 'ahli_gizi';
+    }
+
+    public function moduleAccess(string $moduleKey): string
+    {
+        $perms = RbacService::getUserPermissions($this);
+        return $perms[$moduleKey] ?? 'none';
+    }
+
+    public function canAccessModule(string $moduleKey): bool
+    {
+        return $this->moduleAccess($moduleKey) !== 'none';
+    }
+
+    public function canWriteModule(string $moduleKey): bool
+    {
+        return $this->moduleAccess($moduleKey) === 'penuh';
     }
 
     /**

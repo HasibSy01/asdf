@@ -125,48 +125,70 @@
                         <a href="{{ route('admin.dashboard') }}" class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                             Dashboard
                         </a>
-                <a href="{{ route('admin.menu.index') }}" class="nav-item {{ request()->routeIs('admin.menu.*') ? 'active' : '' }} flex items-center justify-between">
-                    <span>Data Menu</span>
-                    @if($adminRevisiNotif->count() > 0)
-                        <span class="px-2 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-extrabold leading-none">
-                            {{ $adminRevisiNotif->count() }}
-                        </span>
-                    @endif
-                </a>
+                        @if(auth()->user()->canAccessModule('data_menu'))
+                        <a href="{{ route('admin.menu.index') }}" class="nav-item {{ request()->routeIs('admin.menu.*') ? 'active' : '' }} flex items-center justify-between">
+                            <span>Data Menu</span>
+                            @if($adminRevisiNotif->count() > 0)
+                                <span class="px-2 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-extrabold leading-none">
+                                    {{ $adminRevisiNotif->count() }}
+                                </span>
+                            @endif
+                        </a>
+                        @endif
+                        @if(auth()->user()->canAccessModule('bahan_baku'))
                         <a href="{{ route('admin.bahan.index') }}" class="nav-item {{ request()->routeIs('admin.bahan.*') ? 'active' : '' }}">
                             Bahan Baku
                         </a>
+                        @endif
+                        @if(auth()->user()->canAccessModule('penerima_porsi'))
                         <a href="{{ route('admin.penerima.index') }}" class="nav-item {{ request()->routeIs('admin.penerima.*') ? 'active' : '' }}">
                             Penerima dan Porsi
                         </a>
+                        @endif
+                        @if(auth()->user()->canAccessModule('jadwal_tahap'))
                         <a href="{{ route('admin.jadwal.index') }}" class="nav-item {{ request()->routeIs('admin.jadwal.*') || request()->routeIs('admin.tahap.*') ? 'active' : '' }}">
                             Jadwal &amp; Tahap
                         </a>
+                        @endif
+                        @if(auth()->user()->canAccessModule('prediksi_risiko'))
                         <a href="{{ route('admin.prediksi.index') }}" class="nav-item {{ request()->routeIs('admin.prediksi.*') ? 'active' : '' }}">
                             Prediksi Risiko
                         </a>
+                        @endif
+                        @if(auth()->user()->canAccessModule('kpi_mingguan'))
                         <a href="{{ route('admin.kpi.index') }}" class="nav-item {{ request()->routeIs('admin.kpi.*') ? 'active' : '' }}">
                             KPI Mingguan
                         </a>
+                        @endif
+                        @if(auth()->user()->canAccessModule('rbac'))
                         <a href="{{ route('admin.rbac.index') }}" class="nav-item {{ request()->routeIs('admin.rbac.*') ? 'active' : '' }}">
                             Manajemen Pengguna
                         </a>
+                        @endif
                     @else
                         <a href="{{ route('gizi.dashboard') }}" class="nav-item {{ request()->routeIs('gizi.dashboard') ? 'active' : '' }}">
                             Dashboard / Data Gizi
                         </a>
+                        @if(auth()->user()->canAccessModule('hitung_gizi') || auth()->user()->canAccessModule('validasi_menu'))
                         <a href="{{ route('gizi.hitung.validasi') }}" class="nav-item {{ request()->routeIs('gizi.hitung.validasi') ? 'active' : '' }}">
                             Hitung &amp; Validasi
                         </a>
+                        @endif
+                        @if(auth()->user()->canAccessModule('data_menu'))
                         <a href="{{ route('gizi.menu.lihat') }}" class="nav-item {{ request()->routeIs('gizi.menu.lihat') ? 'active' : '' }}">
                             Menu dan Bahan
                         </a>
+                        @endif
+                        @if(auth()->user()->canAccessModule('prediksi_risiko'))
                         <a href="{{ route('gizi.prediksi.lihat') }}" class="nav-item {{ request()->routeIs('gizi.prediksi.lihat') ? 'active' : '' }}">
                             Prediksi Risiko
                         </a>
+                        @endif
+                        @if(auth()->user()->canAccessModule('kpi_mingguan'))
                         <a href="{{ route('gizi.kpi.lihat') }}" class="nav-item {{ request()->routeIs('gizi.kpi.lihat') ? 'active' : '' }}">
                             KPI Mingguan
                         </a>
+                        @endif
                     @endif
                 </nav>
             </div>
@@ -183,10 +205,12 @@
                 </div>
 
                 <div class="pt-1 space-y-2.5">
+                    @if(auth()->user()->canAccessModule('portal_publik'))
                     <a href="{{ route('public.index') }}" class="footer-link">
                         <span>Portal publik</span>
                         <span>↗</span>
                     </a>
+                    @endif
 
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

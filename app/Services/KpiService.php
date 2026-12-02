@@ -113,10 +113,11 @@ class KpiService
             2
         );
 
-        // Kategori KPI berdasarkan ambang config/mbg.php
-        if ($skorTotal >= (float) ($thresholds['baik_min'] ?? 90.0)) {
+        // Kategori KPI berdasarkan ambang config/mbg.php (selaras dengan pembulatan tampilan 1 desimal)
+        $skorKategori = round($skorTotal, 1);
+        if ($skorKategori >= (float) ($thresholds['baik_min'] ?? 90.0)) {
             $kategori = 'Baik';
-        } elseif ($skorTotal >= (float) ($thresholds['perlu_perbaikan_min'] ?? 75.0)) {
+        } elseif ($skorKategori >= (float) ($thresholds['perlu_perbaikan_min'] ?? 75.0)) {
             $kategori = 'Perlu perbaikan';
         } else {
             $kategori = 'Prioritas perbaikan';
@@ -199,10 +200,11 @@ class KpiService
             $avgSw = round((float) $batchRecords->avg('skor_sw'), 2);
             $avgSb = round((float) $batchRecords->avg('skor_sb'), 2);
             $avgTotal = round((float) $batchRecords->avg('skor_total'), 2);
+            $avgTotalDisplay = round($avgTotal, 1);
 
-            if ($avgTotal >= (float) ($thresholds['baik_min'] ?? 90.0)) {
+            if ($avgTotalDisplay >= (float) ($thresholds['baik_min'] ?? 90.0)) {
                 $kategoriMingguan = 'Baik';
-            } elseif ($avgTotal >= (float) ($thresholds['perlu_perbaikan_min'] ?? 75.0)) {
+            } elseif ($avgTotalDisplay >= (float) ($thresholds['perlu_perbaikan_min'] ?? 75.0)) {
                 $kategoriMingguan = 'Perlu perbaikan';
             } else {
                 $kategoriMingguan = 'Prioritas perbaikan';
