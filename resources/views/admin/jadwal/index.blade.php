@@ -73,7 +73,7 @@
             <div>
                 <h2 class="text-sm font-bold text-white">Pencatatan Cepat Tahapan Dapur</h2>
                 <p class="text-xs text-slate-400 mt-0.5">
-                    Klik <strong>Mulai</strong> saat tahap dimulai, lalu <strong>Selesai Sekarang</strong> saat rampung untuk merekam jam WITA dan durasi kerja.
+                    Status <strong>Tepat waktu</strong> atau <strong>Terlambat</strong> ditentukan langsung dari jam selesai pada <strong>Rencana Jadwal Produksi</strong> di bawah.
                 </p>
             </div>
         </div>
@@ -83,16 +83,18 @@
                 <thead>
                     <tr class="bg-[#182645] text-slate-300 font-semibold border-b border-[#1f3056]">
                         <th class="py-3 px-4">Tahap</th>
+                        <th class="py-3 px-4">Target Rencana Jadwal</th>
                         <th class="py-3 px-4">Mulai aktual</th>
                         <th class="py-3 px-4">Selesai &amp; Durasi</th>
                         <th class="py-3 px-4">Petugas &amp; Porsi</th>
-                        <th class="py-3 px-4">Status / Aksi</th>
+                        <th class="py-3 px-4">Keputusan / Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-[#1f3056]/60 text-slate-300">
                     @foreach($tahapRows as $tr)
                         @php
                             $al = $tr['alur'];
+                            $acuan = $jadwalAcuanMap[$tr['key']] ?? ['has_jadwal' => false, 'mulai_rencana' => null, 'selesai_rencana' => null, 'target_selesai' => null, 'petugas_rencana' => null];
                             $mulaiCarbon = $al?->waktu_mulai_aktual ? \Carbon\Carbon::parse($al->waktu_mulai_aktual) : null;
                             $selesaiCarbon = $al?->waktu_selesai_aktual ? \Carbon\Carbon::parse($al->waktu_selesai_aktual) : null;
                             $mulaiStr = $mulaiCarbon ? $mulaiCarbon->format('H.i') : '';
@@ -101,9 +103,33 @@
                                 ? (int) round($mulaiCarbon->diffInMinutes($selesaiCarbon))
                                 : null;
                             $rowStatus = $al?->status_tahap ?? 'belum_mulai';
+
+                            $selisihTerlambat = 0;
+                            if ($selesaiCarbon && $acuan['target_selesai']) {
+                                $tglAcuan = optional($al->tanggal)->format('Y-m-d') ?? optional($activeMenu?->tanggal_penyajian)->format('Y-m-d') ?? date('Y-m-d');
+                                $targetBase = \Carbon\Carbon::parse($tglAcuan . ' ' . substr((string)$acuan['target_selesai'], 0, 5) . ':00');
+                                if ($rowStatus === 'terlambat' && $selesaiCarbon->gt($targetBase)) {
+                                    $selisihTerlambat = max(1, (int) round($targetBase->diffInMinutes($selesaiCarbon)));
+                                }
+                            }
                         @endphp
                         <tr class="hover:bg-[#182747]/40">
                             <td class="py-3.5 px-4 font-semibold text-white">{{ $tr['label'] }}</td>
+                            <td class="py-3.5 px-4 font-mono">
+                                @if($acuan['has_jadwal'])
+                                    <div class="font-semibold text-[#164863]">
+                                        {{ str_replace(':', '.', $acuan['mulai_rencana']) }} &ndash; {{ str_replace(':', '.', $acuan['selesai_rencana']) }} WITA
+                                    </div>
+                                    <div class="text-[10px] font-sans font-semibold text-emerald-400">Terhubung Rencana Jadwal</div>
+                                @else
+                                    <div class="text-slate-400">
+                                        Batas standar &le; {{ $acuan['target_selesai'] ? str_replace(':', '.', substr($acuan['target_selesai'], 0, 5)) . ' WITA' : '-' }}
+                                    </div>
+                                    <button type="button" onclick="openJadwalModalForStage('{{ $tr['label'] }}')" class="text-[10px] font-sans font-bold text-[#164863] underline bg-transparent border-0 p-0 cursor-pointer mt-0.5">
+                                        + Atur di Rencana Jadwal
+                                    </button>
+                                @endif
+                            </td>
                             <td class="py-3.5 px-4 font-mono">
                                 {{ $mulaiStr ? $mulaiStr . ' WITA' : 'Belum mulai' }}
                             </td>
@@ -127,7 +153,7 @@
                                 @endif
                             </td>
                             <td class="py-3.5 px-4">
-                                {{ $al?->petugas_aktual ?? '-' }}
+                                {{ $al?->petugas_aktual ?: ($acuan['petugas_rencana'] ?? '-') }}
                                 @if($al?->porsi_terkemas)
                                     <span class="text-[11px] text-sky-300">({{ $al->porsi_terkemas }} porsi)</span>
                                 @endif
@@ -164,7 +190,11 @@
                                             </form>
                                         @else
                                             <span class="badge {{ $rowStatus === 'terlambat' ? 'badge-danger' : 'badge-success' }}">
-                                                {{ $rowStatus === 'terlambat' ? 'Terlambat' : '✓ Selesai' }}
+                                                @if($rowStatus === 'terlambat')
+                                                    Terlambat{{ $selisihTerlambat > 0 ? ' (+' . $selisihTerlambat . ' mnt)' : '' }}
+                                                @else
+                                                    ✓ Tepat waktu
+                                                @endif
                                             </span>
                                             <form method="POST" action="{{ route('admin.tahap.quick') }}" class="inline">
                                                 @csrf
@@ -270,7 +300,7 @@
                             </td>
                             <td class="py-3.5 px-4">
                                 <div class="mb-1.5">
-                                    <span class="badge {{ $j->status === 'Selesai' ? 'badge-success' : 'badge-info' }}">{{ $j->status }}</span>
+                                    <span class="badge {{ $j->status === 'Terlambat' ? 'badge-danger' : ($j->status === 'Selesai' ? 'badge-success' : 'badge-info') }}">{{ $j->status }}</span>
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <button type="button" onclick='fillJadwalEdit(@json($j))' class="gizi-tbl-btn">Ubah</button>
@@ -434,7 +464,14 @@
                         </div>
                         <div>
                             <label class="gizi-field-label" for="input-tahap">Tahap / komponen<span class="req">*</span></label>
-                            <input type="text" name="tahap" id="input-tahap" value="{{ old('tahap', 'Olah · Nasi') }}" required placeholder="Contoh: Olah · Sayur" class="gizi-input">
+                            <input type="text" name="tahap" id="input-tahap" list="daftar-tahap-dapur" value="{{ old('tahap', 'Olah · Nasi') }}" required placeholder="Contoh: Olah · Sayur" class="gizi-input">
+                            <datalist id="daftar-tahap-dapur">
+                                <option value="Terima bahan">
+                                <option value="Olah · Nasi">
+                                <option value="Olah · Lauk & Sayur">
+                                <option value="Kemas · Pemorsian">
+                                <option value="Distribusi · Armada 1">
+                            </datalist>
                         </div>
                         <div>
                             <label class="gizi-field-label" for="input-petugas">Petugas rencana<span class="req">*</span></label>
@@ -553,6 +590,12 @@
 
     function openJadwalModalCreate() {
         resetJadwalForm();
+        openJadwalModal();
+    }
+
+    function openJadwalModalForStage(stageLabel) {
+        resetJadwalForm();
+        document.getElementById('input-tahap').value = stageLabel;
         openJadwalModal();
     }
 

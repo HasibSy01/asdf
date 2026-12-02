@@ -847,4 +847,75 @@ class MbgNutriViewTest extends TestCase
         // OR-002: Uji perintah backup hanya jika database bukan :memory: atau pastikan command terdaftar & menangani gracefully
         $this->assertArrayHasKey('mbg:backup', \Illuminate\Support\Facades\Artisan::all());
     }
+
+    /**
+     * Integrasi Rencana Jadwal Produksi sebagai alat pengambilan keputusan tepat waktu vs terlambat
+     */
+    public function test_integrasi_rencana_jadwal_menentukan_status_terlambat_pencatatan_tahap(): void
+    {
+        $admin = User::where('role', 'admin')->firstOrFail();
+        $menu = \App\Models\Menu::firstOrFail();
+        $kelompok = \App\Models\KelompokPenerima::firstOrFail();
+        $tanggal = optional($menu->tanggal_penyajian)->format('Y-m-d') ?? now()->format('Y-m-d');
+
+        // Hapus jadwal pengolahan lama untuk menu ini agar pengujian bersih
+        \App\Models\JadwalProduksi::where('menu_id', $menu->id)->delete();
+
+        // 1. Buat Rencana Jadwal tahap Olah: 02:00 - 05:00
+        $this->actingAs($admin)->post(route('admin.jadwal.store'), [
+            'menu_id' => $menu->id,
+            'kelompok_penerima_id' => $kelompok->id,
+            'tanggal' => $tanggal,
+            'tahap' => 'Olah · Nasi Putih',
+            'waktu_mulai_rencana' => '02:00',
+            'waktu_selesai_rencana' => '05:00',
+            'petugas_rencana' => 'Tim Olah Integrasi',
+            'porsi_target' => 300,
+        ])->assertStatus(302);
+
+        $jadwal = \App\Models\JadwalProduksi::where('menu_id', $menu->id)
+            ->where('petugas_rencana', 'Tim Olah Integrasi')
+            ->firstOrFail();
+
+        // 2. Catat aktual pengolahan selesai 05:20 (melewati batas rencana 05:00) -> wajib berstatus 'terlambat'
+        $this->actingAs($admin)->post(route('admin.tahap.store'), [
+            'menu_id' => $menu->id,
+            'batch_no' => 'Tahap 1',
+            'tanggal' => $tanggal,
+            'tahap' => 'pengolahan',
+            'waktu_mulai_aktual' => '02:10',
+            'waktu_selesai_aktual' => '05:20',
+            'petugas_aktual' => 'Tim Olah Integrasi',
+            'porsi_terkemas' => 300,
+        ])->assertStatus(302);
+
+        $this->assertDatabaseHas('alur_operasionals', [
+            'menu_id' => $menu->id,
+            'tahap' => 'pengolahan',
+            'status_tahap' => 'terlambat',
+        ]);
+
+        // 3. Ubah Rencana Jadwal Olah menjadi 02:00 - 05:30 -> status tahap otomatis berubah jadi 'selesai' (Tepat waktu)
+        $this->actingAs($admin)->post(route('admin.jadwal.update', $jadwal->id), [
+            'menu_id' => $menu->id,
+            'kelompok_penerima_id' => $kelompok->id,
+            'tanggal' => $tanggal,
+            'tahap' => 'Olah · Nasi Putih',
+            'waktu_mulai_rencana' => '02:00',
+            'waktu_selesai_rencana' => '05:30',
+            'petugas_rencana' => 'Tim Olah Integrasi',
+            'porsi_target' => 300,
+        ])->assertStatus(302);
+
+        $this->assertDatabaseHas('alur_operasionals', [
+            'menu_id' => $menu->id,
+            'tahap' => 'pengolahan',
+            'status_tahap' => 'selesai',
+        ]);
+
+        $this->assertDatabaseHas('jadwal_produksis', [
+            'id' => $jadwal->id,
+            'status' => 'Selesai',
+        ]);
+    }
 }

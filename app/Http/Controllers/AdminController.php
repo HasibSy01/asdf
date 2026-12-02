@@ -572,6 +572,21 @@ class AdminController extends Controller
 
         $editingJadwal = $request->filled('edit') ? JadwalProduksi::find($request->edit) : null;
 
+        // Peta acuan Rencana Jadwal Produksi per tahap dapur (alat keputusan tepat waktu vs terlambat)
+        $jadwalAcuanMap = [];
+        foreach (['terima_bahan', 'pengolahan', 'pengemasan', 'pengantaran'] as $tKey) {
+            $jadwalAcuanMap[$tKey] = $activeMenu
+                ? $this->getJadwalAcuanForTahap((int) $activeMenu->id, $batchNo, $tKey)
+                : [
+                    'has_jadwal' => false,
+                    'mulai_rencana' => null,
+                    'selesai_rencana' => null,
+                    'target_selesai' => config("mbg.operasional.batas_tahap.{$tKey}"),
+                    'petugas_rencana' => null,
+                    'jadwals' => collect(),
+                ];
+        }
+
         return compact(
             'jadwalList',
             'menus',
@@ -581,7 +596,8 @@ class AdminController extends Controller
             'activeMenu',
             'batchNo',
             'alurs',
-            'titiks'
+            'titiks',
+            'jadwalAcuanMap'
         );
     }
 
@@ -626,7 +642,11 @@ class AdminController extends Controller
             AuditLog::log('tambah_jadwal', 'jadwal_produksi', (string)$jadwal->id, null, $jadwal->toArray());
         });
 
-        return redirect()->route('admin.jadwal.index')->with('success', 'Jadwal produksi berhasil disimpan.');
+        // Evaluasi ulang status tahap dapur terhadap rencana jadwal baru
+        $this->sinkronkanStatusTahapDariJadwal((int) $validated['menu_id'], $validated['batch_no']);
+
+        return redirect()->route('admin.jadwal.index', ['menu_id' => $validated['menu_id']])
+            ->with('success', 'Jadwal produksi berhasil disimpan dan disinkronkan dengan Pencatatan Tahap.');
     }
 
     public function updateJadwal(Request $request, JadwalProduksi $jadwal)
@@ -665,15 +685,24 @@ class AdminController extends Controller
             AuditLog::log('ubah_jadwal', 'jadwal_produksi', (string)$jadwal->id, $old, $jadwal->fresh()->toArray());
         });
 
-        return redirect()->route('admin.jadwal.index')->with('success', 'Jadwal produksi berhasil diperbarui.');
+        // Evaluasi ulang status tahap dapur terhadap rencana jadwal terbaru
+        $this->sinkronkanStatusTahapDariJadwal((int) $validated['menu_id'], $validated['batch_no']);
+
+        return redirect()->route('admin.jadwal.index', ['menu_id' => $validated['menu_id']])
+            ->with('success', 'Jadwal produksi berhasil diperbarui dan status Pencatatan Tahap otomatis disesuaikan.');
     }
 
     public function destroyJadwal(JadwalProduksi $jadwal)
     {
         $old = $jadwal->toArray();
+        $menuId = (int) $jadwal->menu_id;
+        $batchNo = $jadwal->batch_no ?: 'Tahap 1';
         $jadwal->delete();
         AuditLog::log('hapus_jadwal', 'jadwal_produksi', (string)$old['id'], $old, null);
-        return redirect()->route('admin.jadwal.index')->with('success', 'Jadwal produksi berhasil dihapus.');
+        $this->sinkronkanStatusTahapDariJadwal($menuId, $batchNo);
+
+        return redirect()->route('admin.jadwal.index', ['menu_id' => $menuId])
+            ->with('success', 'Jadwal produksi berhasil dihapus.');
     }
 
     // --- PENCATATAN TAHAP (MENGGUNAKAN HALAMAN TERPADU JADWAL & TAHAP) ---
@@ -852,12 +881,10 @@ class AdminController extends Controller
         ];
         $tahapLabel = $labelMap[$tahap] ?? $tahap;
 
-        // Ambil nama petugas dari jadwal rencana jika tersedia, atau nama akun login
-        $jadwalTerkait = JadwalProduksi::where('menu_id', $menu->id)
-            ->where('batch_no', $batchNo)
-            ->where('tahap', 'LIKE', '%' . $tahap . '%')
-            ->first();
-        $defaultPetugas = $jadwalTerkait?->petugas_rencana ?: (auth()->user()?->name ?: 'Petugas Dapur SPPG');
+        // Ambil acuan Rencana Jadwal Produksi untuk tahap ini
+        $acuanJadwal = $this->getJadwalAcuanForTahap((int) $menu->id, $batchNo, $tahap);
+        $jadwalTerkait = $acuanJadwal['jadwals']->first();
+        $defaultPetugas = $acuanJadwal['petugas_rencana'] ?: (auth()->user()?->name ?: 'Petugas Dapur SPPG');
 
         $existing = AlurOperasional::where('menu_id', $menu->id)
             ->where('batch_no', $batchNo)
@@ -919,8 +946,13 @@ class AdminController extends Controller
                 return $rec;
             });
 
-            return redirect()->route('admin.tahap.index', ['menu_id' => $menu->id, 'batch_no' => $batchNo])
-                ->with('success', "Tahap {$tahapLabel} dimulai otomatis pukul {$mulaiAt->format('H.i')} WITA. Klik 'Selesai Sekarang' saat tahap rampung.");
+            // Sinkronkan status Rencana Jadwal Produksi terkait menjadi Berlangsung
+            foreach ($acuanJadwal['jadwals'] as $jdw) {
+                $jdw->update(['status' => 'Berlangsung']);
+            }
+
+            return redirect()->route('admin.jadwal.index', ['menu_id' => $menu->id])
+                ->with('success', "Tahap {$tahapLabel} dimulai pukul {$mulaiAt->format('H.i')} WITA. Klik 'Selesai Sekarang' saat tahap rampung.");
         }
 
         // Aksi = selesai -> catat waktu selesai otomatis & hitung durasi
@@ -962,7 +994,8 @@ class AdminController extends Controller
         }
 
         $durasiMenit = (int) round($mulaiAt->diffInMinutes($selesaiAt));
-        $isTerlambat = $this->isTahapTerlambat((int) $menu->id, $batchNo, $tanggal, $tahap, $selesaiAt);
+        $evaluasi = $this->evaluasiTerlambatTahap((int) $menu->id, $batchNo, $tanggal, $tahap, $selesaiAt);
+        $isTerlambat = $evaluasi['is_terlambat'];
 
         $payload = [
             'tanggal' => $tanggal,
@@ -1013,20 +1046,30 @@ class AdminController extends Controller
             AuditLog::log('selesai_tahap_cepat', 'alur_operasional', (string) $record->id, null, $record->toArray());
         });
 
+        // Sinkronkan status Rencana Jadwal Produksi terkait (Selesai / Terlambat)
+        foreach ($acuanJadwal['jadwals'] as $jdw) {
+            $jdw->update(['status' => $isTerlambat ? 'Terlambat' : 'Selesai']);
+        }
+
         if (in_array($tahap, ['pengemasan', 'pengantaran'], true)) {
             $this->predictionService->jalankanPrediksi($menu, $batchNo);
         }
 
         $infoDurasi = "{$mulaiAt->format('H.i')} – {$selesaiAt->format('H.i')} WITA ({$durasiMenit} menit)";
-        $msg = "Tahap {$tahapLabel} selesai dicatat otomatis: {$infoDurasi}.";
+        $targetStr = $evaluasi['target_selesai'] ? str_replace(':', '.', $evaluasi['target_selesai']) . ' WITA' : null;
+        $sumberAcuan = $evaluasi['has_jadwal'] ? 'Rencana Jadwal' : 'Acuan Standar';
+
+        $msg = "Tahap {$tahapLabel} selesai dicatat: {$infoDurasi}.";
         if ($tahap === 'pengolahan') {
             $msg .= ' Batas aman konsumsi 4 jam hingga ' . $selesaiAt->copy()->addHours(4)->format('H.i') . ' WITA.';
         }
         if ($isTerlambat) {
-            $msg .= ' Status ditandai TERLAMBAT karena melewati target jadwal.';
+            $msg .= " Status: TERLAMBAT (+{$evaluasi['selisih_menit']} menit dari {$sumberAcuan} {$targetStr}).";
+        } elseif ($targetStr) {
+            $msg .= " Status: TEPAT WAKTU ({$sumberAcuan} {$targetStr}).";
         }
 
-        return redirect()->route('admin.tahap.index', ['menu_id' => $menu->id, 'batch_no' => $batchNo])
+        return redirect()->route('admin.jadwal.index', ['menu_id' => $menu->id])
             ->with('success', $msg);
     }
 
@@ -1279,25 +1322,137 @@ class AdminController extends Controller
             ->first();
     }
 
-    private function isTahapTerlambat(int $menuId, string $batchNo, string $tanggal, string $tahap, Carbon $selesaiAt): bool
+    private function matchTahapKey(?string $rawTahap): ?string
     {
-        $jadwal = JadwalProduksi::where('menu_id', $menuId)
+        if (!$rawTahap) {
+            return null;
+        }
+        $t = strtolower(trim($rawTahap));
+        if (str_contains($t, 'terima') || str_contains($t, 'bahan')) {
+            return 'terima_bahan';
+        }
+        if (str_contains($t, 'olah') || str_contains($t, 'masak')) {
+            return 'pengolahan';
+        }
+        if (str_contains($t, 'kemas') || str_contains($t, 'porsi')) {
+            return 'pengemasan';
+        }
+        if (str_contains($t, 'distribusi') || str_contains($t, 'antar') || str_contains($t, 'kirim')) {
+            return 'pengantaran';
+        }
+        return null;
+    }
+
+    private function getJadwalAcuanForTahap(int $menuId, string $batchNo, string $tahap): array
+    {
+        $rows = JadwalProduksi::where('menu_id', $menuId)
             ->where('batch_no', $batchNo)
             ->get()
-            ->first(function (JadwalProduksi $item) use ($tahap) {
-                $normalized = strtolower(str_replace([' ', '-'], '_', trim($item->tahap)));
-                return $normalized === $tahap || str_contains($normalized, str_replace('_', ' ', $tahap));
-            });
+            ->filter(fn (JadwalProduksi $item) => $this->matchTahapKey($item->tahap) === $tahap)
+            ->values();
 
-        $targetTime = $jadwal?->waktu_selesai_rencana ?? config("mbg.operasional.batas_tahap.{$tahap}");
-        if (!$targetTime) {
-            return false;
+        if ($rows->isEmpty()) {
+            $rows = JadwalProduksi::where('menu_id', $menuId)
+                ->get()
+                ->filter(fn (JadwalProduksi $item) => $this->matchTahapKey($item->tahap) === $tahap)
+                ->values();
         }
 
-        $toleransiMenit = (int) config('mbg.operasional.toleransi_terlambat_menit', 15);
-        $deadline = Carbon::parse($tanggal . ' ' . $targetTime)->addMinutes($toleransiMenit);
+        $hasJadwal = $rows->isNotEmpty();
+        $mulaiRencana = $hasJadwal
+            ? substr((string) $rows->min('waktu_mulai_rencana'), 0, 5)
+            : null;
+        $selesaiRencana = $hasJadwal
+            ? substr((string) $rows->max('waktu_selesai_rencana'), 0, 5)
+            : null;
+        $petugasRencana = $hasJadwal
+            ? $rows->pluck('petugas_rencana')->filter()->unique()->implode(', ')
+            : null;
 
-        return $selesaiAt->gt($deadline);
+        return [
+            'has_jadwal' => $hasJadwal,
+            'mulai_rencana' => $mulaiRencana,
+            'selesai_rencana' => $selesaiRencana,
+            'target_selesai' => $selesaiRencana ?: config("mbg.operasional.batas_tahap.{$tahap}"),
+            'petugas_rencana' => $petugasRencana,
+            'jadwals' => $rows,
+        ];
+    }
+
+    private function evaluasiTerlambatTahap(int $menuId, string $batchNo, string $tanggal, string $tahap, Carbon $selesaiAt): array
+    {
+        $acuan = $this->getJadwalAcuanForTahap($menuId, $batchNo, $tahap);
+        $targetTime = $acuan['target_selesai'];
+
+        if (!$targetTime) {
+            return [
+                'is_terlambat' => false,
+                'selisih_menit' => 0,
+                'target_selesai' => null,
+                'has_jadwal' => false,
+            ];
+        }
+
+        $targetHm = substr((string) $targetTime, 0, 5);
+        if ($acuan['has_jadwal']) {
+            // Keputusan langsung mengacu pada jam selesai Rencana Jadwal Produksi (sampai detik :59 pada menit target)
+            $deadline = Carbon::parse($tanggal . ' ' . $targetHm . ':59');
+        } else {
+            $toleransiMenit = (int) config('mbg.operasional.toleransi_terlambat_menit', 15);
+            $deadline = Carbon::parse($tanggal . ' ' . $targetHm . ':00')->addMinutes($toleransiMenit);
+        }
+
+        $isTerlambat = $selesaiAt->gt($deadline);
+        $targetBase = Carbon::parse($tanggal . ' ' . $targetHm . ':00');
+        $selisihMenit = $isTerlambat ? max(1, (int) round($targetBase->diffInMinutes($selesaiAt))) : 0;
+
+        return [
+            'is_terlambat' => $isTerlambat,
+            'selisih_menit' => $selisihMenit,
+            'target_selesai' => $targetHm,
+            'has_jadwal' => $acuan['has_jadwal'],
+        ];
+    }
+
+    private function isTahapTerlambat(int $menuId, string $batchNo, string $tanggal, string $tahap, Carbon $selesaiAt): bool
+    {
+        return $this->evaluasiTerlambatTahap($menuId, $batchNo, $tanggal, $tahap, $selesaiAt)['is_terlambat'];
+    }
+
+    private function sinkronkanStatusTahapDariJadwal(int $menuId, string $batchNo): void
+    {
+        $alurs = AlurOperasional::where('menu_id', $menuId)
+            ->where('batch_no', $batchNo)
+            ->get();
+
+        foreach ($alurs as $alur) {
+            $acuan = $this->getJadwalAcuanForTahap($menuId, $batchNo, $alur->tahap);
+
+            if ($alur->waktu_selesai_aktual) {
+                $tanggal = optional($alur->tanggal)->format('Y-m-d') ?: Carbon::today()->toDateString();
+                $selesaiAt = Carbon::parse($alur->waktu_selesai_aktual);
+                $eval = $this->evaluasiTerlambatTahap($menuId, $batchNo, $tanggal, $alur->tahap, $selesaiAt);
+                $newStatus = $eval['is_terlambat'] ? 'terlambat' : 'selesai';
+
+                if ($alur->status_tahap !== $newStatus) {
+                    $alur->status_tahap = $newStatus;
+                    $alur->save();
+                }
+
+                foreach ($acuan['jadwals'] as $jdw) {
+                    $jdwStatus = $eval['is_terlambat'] ? 'Terlambat' : 'Selesai';
+                    if ($jdw->status !== $jdwStatus) {
+                        $jdw->update(['status' => $jdwStatus]);
+                    }
+                }
+            } elseif ($alur->status_tahap === 'berlangsung') {
+                foreach ($acuan['jadwals'] as $jdw) {
+                    if ($jdw->status !== 'Berlangsung') {
+                        $jdw->update(['status' => 'Berlangsung']);
+                    }
+                }
+            }
+        }
     }
 
     private function parseStageDateTime(string $tanggal, ?string $value): ?Carbon
