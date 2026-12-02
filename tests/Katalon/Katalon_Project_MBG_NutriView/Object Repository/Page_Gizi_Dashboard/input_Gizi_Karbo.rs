@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Gizi_Karbo</description>
+   <name>input_Gizi_Karbo</name>
+   <tag></tag>
+   <elementGuidId>9b11467a-c2a8-4c6f-8825-d0461a58a54a</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-gizi-karbo&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-gizi-karbo</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>3a97e425-b5ba-4ab7-83ba-0ed7f47518da</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-gizi-karbo&apos;]</value>
+      <webElementGuid>7c0f90fd-55f2-4646-bf03-953f6f0941b7</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

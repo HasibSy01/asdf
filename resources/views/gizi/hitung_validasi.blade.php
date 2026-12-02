@@ -230,7 +230,7 @@
             <div class="p-4 bg-[#192748] border border-[#2a3d69] rounded-xl space-y-1">
                 <h4 class="text-xs font-bold text-white">Alur kendali mutu</h4>
                 <p class="text-[11px] text-slate-300 leading-relaxed">
-                    Publikasi ke portal publik hanya diaktifkan setelah menu dinyatakan <strong>Tervalidasi</strong> oleh Ahli Gizi. Jika Admin mengubah bahan setelah tervalidasi/terpublikasi, status otomatis kembali ke <strong>Menunggu Validasi</strong>.
+                    Menu bisa tayang di portal publik setelah Ahli Gizi menyatakan statusnya <strong>Tervalidasi</strong>. Jika Admin mengubah bahan sesudahnya, status kembali ke <strong>Menunggu Validasi</strong>.
                 </p>
             </div>
         </div>

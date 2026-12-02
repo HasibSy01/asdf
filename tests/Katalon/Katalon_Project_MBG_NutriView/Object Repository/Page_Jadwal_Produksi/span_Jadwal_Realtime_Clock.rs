@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for span_Jadwal_Realtime_Clock</description>
+   <name>span_Jadwal_Realtime_Clock</name>
+   <tag></tag>
+   <elementGuidId>5d078844-1d63-4411-9a79-344ebd1a71b5</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;jadwal-realtime-clock&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#jadwal-realtime-clock</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>span</value>
+      <webElementGuid>55089fd7-2baa-4d46-a3ec-ef0d2f0ec3b9</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;jadwal-realtime-clock&apos;]</value>
+      <webElementGuid>596763c7-f651-4c7c-94d7-502ca5c59a27</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

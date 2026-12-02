@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Porsi_Besar_Kel</description>
+   <name>input_Porsi_Besar_Kel</name>
+   <tag></tag>
+   <elementGuidId>3c3f11b1-dd21-4e38-9702-70baa2a93d69</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//input[@name=&apos;penerima_porsi_besar&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>input[name=&apos;penerima_porsi_besar&apos;]</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>a20bc77d-1960-4cd8-9f32-bc2431acd863</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//input[@name=&apos;penerima_porsi_besar&apos;]</value>
+      <webElementGuid>763aeedc-3f07-420e-ab2a-26644cca431e</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

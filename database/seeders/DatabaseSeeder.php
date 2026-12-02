@@ -19,12 +19,12 @@ use Illuminate\Support\Facades\Hash;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Seed the application's database.
+     * Seed data awal realistis SPPG Ujung Lare, Kota Parepare.
      */
     public function run(): void
     {
-        // 1. Pengguna (Sesuai SRS Lampiran C.2)
-        $admin = User::firstOrCreate(
+        // 1. Akun Pengguna (Admin SPPG & Ahli Gizi)
+        User::firstOrCreate(
             ['username' => 'admin_uji'],
             [
                 'name' => 'Admin SPPG Ujung Lare',
@@ -34,7 +34,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $ahliGizi = User::firstOrCreate(
+        User::firstOrCreate(
             ['username' => 'gizi_uji'],
             [
                 'name' => 'Ahli Gizi SPPG Parepare',
@@ -44,12 +44,11 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // Akun alternatif cepat
         User::firstOrCreate(
             ['username' => 'admin'],
             [
-                'name' => 'Administrator',
-                'email' => 'admin@sppg.id',
+                'name' => 'Koordinator Dapur Ujung Lare',
+                'email' => 'koordinator@sppg-parepare.id',
                 'password' => Hash::make('admin123'),
                 'role' => 'admin',
             ]
@@ -58,14 +57,14 @@ class DatabaseSeeder extends Seeder
         User::firstOrCreate(
             ['username' => 'gizi'],
             [
-                'name' => 'Nutrisionis SPPG',
-                'email' => 'gizi@sppg.id',
+                'name' => 'Rahmawati, S.Gz',
+                'email' => 'rahmawati.gizi@sppg-parepare.id',
                 'password' => Hash::make('gizi123'),
                 'role' => 'ahli_gizi',
             ]
         );
 
-        // 2. Data Gizi Baku per 100g (Sesuai SRS Lampiran C.3)
+        // 2. Master Data Gizi Baku per 100g (Tabel Komposisi Pangan Indonesia / TKPI)
         $dataGizi = [
             [
                 'nama_bahan' => 'Beras putih',
@@ -87,6 +86,17 @@ class DatabaseSeeder extends Seeder
                 'karbohidrat_g' => 0.00,
                 'serat_g' => 0.00,
                 'vitamin_mineral' => 'Fe 1.5 mg, Vit A 80 µg',
+                'sumber_catatan' => 'TKPI',
+            ],
+            [
+                'nama_bahan' => 'Ikan tongkol',
+                'basis_berat_gram' => 100,
+                'energi_kkal' => 117.00,
+                'protein_g' => 23.20,
+                'lemak_g' => 2.10,
+                'karbohidrat_g' => 0.00,
+                'serat_g' => 0.00,
+                'vitamin_mineral' => 'Omega-3, Fe 1.0 mg, Ca 20 mg',
                 'sumber_catatan' => 'TKPI',
             ],
             [
@@ -112,6 +122,17 @@ class DatabaseSeeder extends Seeder
                 'sumber_catatan' => 'TKPI',
             ],
             [
+                'nama_bahan' => 'Tahu putih',
+                'basis_berat_gram' => 100,
+                'energi_kkal' => 80.00,
+                'protein_g' => 10.90,
+                'lemak_g' => 4.70,
+                'karbohidrat_g' => 0.80,
+                'serat_g' => 0.10,
+                'vitamin_mineral' => 'Ca 223 mg, Fe 3.4 mg',
+                'sumber_catatan' => 'TKPI',
+            ],
+            [
                 'nama_bahan' => 'Bayam',
                 'basis_berat_gram' => 100,
                 'energi_kkal' => 36.00,
@@ -119,29 +140,51 @@ class DatabaseSeeder extends Seeder
                 'lemak_g' => 0.50,
                 'karbohidrat_g' => 6.50,
                 'serat_g' => 2.00,
-                'vitamin_mineral' => 'Vit A 250 µg, Fe 3 mg, Ca 120 mg',
+                'vitamin_mineral' => 'Vit A 250 µg, Fe 3.0 mg, Ca 120 mg',
                 'sumber_catatan' => 'TKPI',
             ],
             [
-                'nama_bahan' => 'Pisang',
+                'nama_bahan' => 'Kol putih',
                 'basis_berat_gram' => 100,
-                'energi_kkal' => 99.00,
+                'energi_kkal' => 25.00,
+                'protein_g' => 1.40,
+                'lemak_g' => 0.20,
+                'karbohidrat_g' => 5.30,
+                'serat_g' => 2.50,
+                'vitamin_mineral' => 'Vit C 36 mg, Ca 46 mg',
+                'sumber_catatan' => 'TKPI',
+            ],
+            [
+                'nama_bahan' => 'Jagung manis',
+                'basis_berat_gram' => 100,
+                'energi_kkal' => 96.00,
+                'protein_g' => 3.40,
+                'lemak_g' => 1.50,
+                'karbohidrat_g' => 21.00,
+                'serat_g' => 2.40,
+                'vitamin_mineral' => 'Vit B1 0.15 mg, Folat 46 µg',
+                'sumber_catatan' => 'TKPI',
+            ],
+            [
+                'nama_bahan' => 'Pisang raja',
+                'basis_berat_gram' => 100,
+                'energi_kkal' => 120.00,
                 'protein_g' => 1.20,
                 'lemak_g' => 0.20,
-                'karbohidrat_g' => 25.80,
+                'karbohidrat_g' => 31.80,
                 'serat_g' => 2.60,
-                'vitamin_mineral' => 'Vit C 9 mg, Kalium 358 mg',
+                'vitamin_mineral' => 'Vit C 10 mg, Kalium 358 mg',
                 'sumber_catatan' => 'TKPI',
             ],
             [
-                'nama_bahan' => 'Ikan tongkol',
+                'nama_bahan' => 'Apel hijau',
                 'basis_berat_gram' => 100,
-                'energi_kkal' => 117.00,
-                'protein_g' => 23.20,
-                'lemak_g' => 2.10,
-                'karbohidrat_g' => 0.00,
-                'serat_g' => 0.00,
-                'vitamin_mineral' => 'Fe 1.0 mg, Ca 20 mg',
+                'energi_kkal' => 58.00,
+                'protein_g' => 0.30,
+                'lemak_g' => 0.40,
+                'karbohidrat_g' => 14.90,
+                'serat_g' => 2.60,
+                'vitamin_mineral' => 'Vit C 5 mg, Kalium 107 mg',
                 'sumber_catatan' => 'TKPI',
             ],
         ];
@@ -150,126 +193,189 @@ class DatabaseSeeder extends Seeder
             DataGizi::updateOrCreate(['nama_bahan' => $dg['nama_bahan']], $dg);
         }
 
-        // 3. Kelompok Penerima (Agregat Porsi Besar & Porsi Kecil)
-        $sdA = KelompokPenerima::updateOrCreate(
-            ['nama_kelompok' => 'SD A / Gerbang sekolah'],
+        // 3. Kelompok Penerima di Wilayah SPPG Ujung Lare, Kota Parepare
+        $sdn1 = KelompokPenerima::updateOrCreate(
+            ['nama_kelompok' => 'SDN 1 Ujung Lare'],
             [
-                'kategori' => 'Siswa',
-                'jumlah_penerima' => 100,
-                'penerima_porsi_besar' => 60,
-                'penerima_porsi_kecil' => 40,
-                'porsi_terkemas' => 100,
-                'terkemas_porsi_besar' => 60,
-                'terkemas_porsi_kecil' => 40,
-                'titik_antar' => 'Gerbang SD Negeri A, Kota Parepare',
+                'kategori' => 'Siswa SD',
+                'jumlah_penerima' => 180,
+                'penerima_porsi_besar' => 110,
+                'penerima_porsi_kecil' => 70,
+                'porsi_terkemas' => 180,
+                'terkemas_porsi_besar' => 110,
+                'terkemas_porsi_kecil' => 70,
+                'titik_antar' => 'Gerbang Utama SDN 1 Ujung Lare, Parepare',
+                'estimasi_waktu_tempuh_menit' => 10,
+            ]
+        );
+
+        $sdn4 = KelompokPenerima::updateOrCreate(
+            ['nama_kelompok' => 'SDN 4 Parepare'],
+            [
+                'kategori' => 'Siswa SD',
+                'jumlah_penerima' => 220,
+                'penerima_porsi_besar' => 140,
+                'penerima_porsi_kecil' => 80,
+                'porsi_terkemas' => 220,
+                'terkemas_porsi_besar' => 140,
+                'terkemas_porsi_kecil' => 80,
+                'titik_antar' => 'Halaman SDN 4 Kota Parepare',
                 'estimasi_waktu_tempuh_menit' => 15,
             ]
         );
 
-        $sdB = KelompokPenerima::updateOrCreate(
-            ['nama_kelompok' => 'SD B / Halaman sekolah'],
+        $smpn2 = KelompokPenerima::updateOrCreate(
+            ['nama_kelompok' => 'SMPN 2 Parepare'],
             [
-                'kategori' => 'Siswa',
-                'jumlah_penerima' => 200,
-                'penerima_porsi_besar' => 130,
-                'penerima_porsi_kecil' => 70,
-                'porsi_terkemas' => 180,
-                'terkemas_porsi_besar' => 120,
-                'terkemas_porsi_kecil' => 60,
-                'titik_antar' => 'Halaman SD Negeri B, Kota Parepare',
-                'estimasi_waktu_tempuh_menit' => 30,
+                'kategori' => 'Siswa SMP',
+                'jumlah_penerima' => 250,
+                'penerima_porsi_besar' => 250,
+                'penerima_porsi_kecil' => 0,
+                'porsi_terkemas' => 250,
+                'terkemas_porsi_besar' => 250,
+                'terkemas_porsi_kecil' => 0,
+                'titik_antar' => 'Lobby Utama SMPN 2 Parepare',
+                'estimasi_waktu_tempuh_menit' => 20,
             ]
         );
 
-        // 4. Bahan Baku di Gudang Dapur
+        $paud = KelompokPenerima::updateOrCreate(
+            ['nama_kelompok' => 'PAUD & TK Melati Ujung Lare'],
+            [
+                'kategori' => 'PAUD / TK',
+                'jumlah_penerima' => 90,
+                'penerima_porsi_besar' => 0,
+                'penerima_porsi_kecil' => 90,
+                'porsi_terkemas' => 90,
+                'terkemas_porsi_besar' => 0,
+                'terkemas_porsi_kecil' => 90,
+                'titik_antar' => 'Halaman PAUD Melati, Kel. Ujung Lare',
+                'estimasi_waktu_tempuh_menit' => 12,
+            ]
+        );
+
+        // 4. Stok Bahan Baku Gudang Dapur (Segar & Terkelola)
         $bahanBakuData = [
             [
                 'nama_bahan' => 'Beras putih',
-                'kode_lot' => 'R-01',
+                'kode_lot' => 'BRS-01',
                 'kategori' => 'nasi',
-                'stok_kg' => 50.00,
+                'stok_kg' => 80.00,
                 'satuan' => 'kg',
                 'is_utama' => true,
-                'tanggal_masuk' => Carbon::now()->subDays(2)->setTime(15, 0),
+                'tanggal_masuk' => Carbon::now()->subDays(2)->setTime(9, 0),
                 'tanggal_kedaluwarsa' => Carbon::now()->addMonths(6),
-                'supplier' => 'UD Sumber Pangan',
+                'supplier' => 'UD Sumber Pangan Parepare',
             ],
             [
                 'nama_bahan' => 'Daging ayam',
-                'kode_lot' => 'A-01',
+                'kode_lot' => 'AYM-01',
                 'kategori' => 'lauk',
-                'stok_kg' => 24.00,
+                'stok_kg' => 32.00,
                 'satuan' => 'kg',
                 'is_utama' => true,
-                'tanggal_masuk' => Carbon::now()->subDays(1)->setTime(16, 0),
-                'tanggal_kedaluwarsa' => Carbon::now()->addDays(2)->setTime(0, 0),
-                'supplier' => 'UD Sumber Pangan',
-            ],
-            [
-                'nama_bahan' => 'Tempe kedelai',
-                'kode_lot' => 'T-01',
-                'kategori' => 'lauk',
-                'stok_kg' => 10.00,
-                'satuan' => 'kg',
-                'is_utama' => false,
-                'tanggal_masuk' => Carbon::now()->subDays(1)->setTime(16, 0),
-                'tanggal_kedaluwarsa' => Carbon::now()->addDays(2)->setTime(12, 0),
-                'supplier' => 'UD Sumber Pangan',
-            ],
-            [
-                'nama_bahan' => 'Bayam',
-                'kode_lot' => 'B-01',
-                'kategori' => 'sayur',
-                'stok_kg' => 9.00,
-                'satuan' => 'kg',
-                'is_utama' => false,
-                'tanggal_masuk' => Carbon::now()->setTime(1, 30),
-                'tanggal_kedaluwarsa' => Carbon::now()->setTime(12, 0),
-                'supplier' => 'UD Sumber Pangan',
-            ],
-            [
-                'nama_bahan' => 'Bayam',
-                'kode_lot' => 'B-02',
-                'kategori' => 'sayur',
-                'stok_kg' => 1.00,
-                'satuan' => 'kg',
-                'is_utama' => false,
-                'tanggal_masuk' => Carbon::now()->subDays(1)->setTime(12, 0),
-                'tanggal_kedaluwarsa' => Carbon::now()->subHours(2), // Sudah kedaluwarsa untuk tes peringatan
-                'supplier' => 'UD Sumber Pangan',
-            ],
-            [
-                'nama_bahan' => 'Pisang',
-                'kode_lot' => 'P-01',
-                'kategori' => 'buah',
-                'stok_kg' => 30.00,
-                'satuan' => 'kg',
-                'is_utama' => false,
-                'tanggal_masuk' => Carbon::now()->subDays(1)->setTime(10, 0),
-                'tanggal_kedaluwarsa' => Carbon::now()->addDays(4),
-                'supplier' => 'UD Sumber Pangan',
+                'tanggal_masuk' => Carbon::now()->subDay()->setTime(16, 0),
+                'tanggal_kedaluwarsa' => Carbon::now()->addDays(3)->setTime(18, 0),
+                'supplier' => 'Peternakan Ayam Sidrap',
             ],
             [
                 'nama_bahan' => 'Ikan tongkol',
-                'kode_lot' => 'I-01',
+                'kode_lot' => 'IKN-01',
                 'kategori' => 'lauk',
-                'stok_kg' => 18.00,
+                'stok_kg' => 25.00,
                 'satuan' => 'kg',
                 'is_utama' => true,
                 'tanggal_masuk' => Carbon::now()->setTime(2, 0),
-                'tanggal_kedaluwarsa' => Carbon::now()->addDays(3),
-                'supplier' => 'TPI Parepare',
+                'tanggal_kedaluwarsa' => Carbon::now()->addDays(2)->setTime(12, 0),
+                'supplier' => 'TPI Lappa Parepare',
             ],
             [
                 'nama_bahan' => 'Telur ayam',
-                'kode_lot' => 'E-01',
+                'kode_lot' => 'TLR-01',
+                'kategori' => 'lauk',
+                'stok_kg' => 20.00,
+                'satuan' => 'kg',
+                'is_utama' => true,
+                'tanggal_masuk' => Carbon::now()->subDay()->setTime(10, 0),
+                'tanggal_kedaluwarsa' => Carbon::now()->addDays(10),
+                'supplier' => 'Peternakan Sidrap',
+            ],
+            [
+                'nama_bahan' => 'Tempe kedelai',
+                'kode_lot' => 'TMP-01',
+                'kategori' => 'lauk',
+                'stok_kg' => 18.00,
+                'satuan' => 'kg',
+                'is_utama' => false,
+                'tanggal_masuk' => Carbon::now()->subDay()->setTime(15, 30),
+                'tanggal_kedaluwarsa' => Carbon::now()->addDays(3)->setTime(15, 0),
+                'supplier' => 'Sentra Tempe Ujung Lare',
+            ],
+            [
+                'nama_bahan' => 'Tahu putih',
+                'kode_lot' => 'THU-01',
                 'kategori' => 'lauk',
                 'stok_kg' => 15.00,
                 'satuan' => 'kg',
-                'is_utama' => true,
-                'tanggal_masuk' => Carbon::now()->subDays(1)->setTime(9, 0),
+                'is_utama' => false,
+                'tanggal_masuk' => Carbon::now()->subDay()->setTime(16, 0),
+                'tanggal_kedaluwarsa' => Carbon::now()->addDays(2)->setTime(12, 0),
+                'supplier' => 'Sentra Tahu Soreang',
+            ],
+            [
+                'nama_bahan' => 'Bayam',
+                'kode_lot' => 'BYM-01',
+                'kategori' => 'sayur',
+                'stok_kg' => 14.00,
+                'satuan' => 'kg',
+                'is_utama' => false,
+                'tanggal_masuk' => Carbon::now()->setTime(1, 30),
+                'tanggal_kedaluwarsa' => Carbon::now()->addDays(2)->setTime(10, 0),
+                'supplier' => 'Pasar Lakessi Parepare',
+            ],
+            [
+                'nama_bahan' => 'Kol putih',
+                'kode_lot' => 'KOL-01',
+                'kategori' => 'sayur',
+                'stok_kg' => 12.00,
+                'satuan' => 'kg',
+                'is_utama' => false,
+                'tanggal_masuk' => Carbon::now()->subDay()->setTime(8, 0),
+                'tanggal_kedaluwarsa' => Carbon::now()->addDays(4),
+                'supplier' => 'Pasar Lakessi Parepare',
+            ],
+            [
+                'nama_bahan' => 'Jagung manis',
+                'kode_lot' => 'JGG-01',
+                'kategori' => 'sayur',
+                'stok_kg' => 10.00,
+                'satuan' => 'kg',
+                'is_utama' => false,
+                'tanggal_masuk' => Carbon::now()->subDay()->setTime(8, 30),
+                'tanggal_kedaluwarsa' => Carbon::now()->addDays(5),
+                'supplier' => 'Kelompok Tani Enrekang',
+            ],
+            [
+                'nama_bahan' => 'Pisang raja',
+                'kode_lot' => 'PSG-01',
+                'kategori' => 'buah',
+                'stok_kg' => 28.00,
+                'satuan' => 'kg',
+                'is_utama' => false,
+                'tanggal_masuk' => Carbon::now()->subDay()->setTime(11, 0),
+                'tanggal_kedaluwarsa' => Carbon::now()->addDays(4),
+                'supplier' => 'Pasar Lakessi Parepare',
+            ],
+            [
+                'nama_bahan' => 'Apel hijau',
+                'kode_lot' => 'APL-01',
+                'kategori' => 'buah',
+                'stok_kg' => 22.00,
+                'satuan' => 'kg',
+                'is_utama' => false,
+                'tanggal_masuk' => Carbon::now()->subDay()->setTime(13, 0),
                 'tanggal_kedaluwarsa' => Carbon::now()->addDays(7),
-                'supplier' => 'Peternakan Sidrap',
+                'supplier' => 'CV Buah Segar Sulawesi',
             ],
         ];
 
@@ -279,7 +385,7 @@ class DatabaseSeeder extends Seeder
             $bbCreated[$bb['kode_lot']] = $created;
         }
 
-        // 5. Data Menu
+        // 5. Data Menu Lengkap (Gizi Keseluruhan Porsi Kecil & Porsi Besar)
         $menuUtama = Menu::updateOrCreate(
             ['nama_menu' => 'Paket Nasi Ayam Semur & Tempe'],
             [
@@ -288,169 +394,234 @@ class DatabaseSeeder extends Seeder
                 'ukuran_porsi_gram' => 450,
                 'ukuran_porsi_besar_gram' => 450,
                 'ukuran_porsi_kecil_gram' => 300,
-                'jumlah_porsi_rencana' => 300,
-                'porsi_besar_rencana' => 190,
-                'porsi_kecil_rencana' => 110,
+                'jumlah_porsi_rencana' => 740,
+                'porsi_besar_rencana' => 500,
+                'porsi_kecil_rencana' => 240,
+                'energi_kecil_kkal' => 628.50,
+                'protein_kecil_g' => 23.40,
+                'lemak_kecil_g' => 19.20,
+                'karbohidrat_kecil_g' => 86.10,
+                'serat_kecil_g' => 4.20,
+                'energi_besar_kkal' => 812.40,
+                'protein_besar_g' => 31.80,
+                'lemak_besar_g' => 24.60,
+                'karbohidrat_besar_g' => 112.50,
+                'serat_besar_g' => 5.80,
                 'status' => 'terpublikasi',
                 'is_published' => true,
-                'kelompok_penerima_id' => $sdA->id,
+                'kelompok_penerima_id' => $sdn1->id,
             ]
         );
 
-        // Komposisi bahan menu utama (Porsi Besar & Porsi Kecil)
-        $komposisi = [
-            ['kode_lot' => 'R-01', 'jumlah_batch' => 24.0, 'satuan' => 'kg', 'komponen' => 'Nasi', 'berat_per_sajian_gram' => 80.0, 'kecil' => 55.0],
-            ['kode_lot' => 'A-01', 'jumlah_batch' => 15.0, 'satuan' => 'kg', 'komponen' => 'Lauk utama', 'berat_per_sajian_gram' => 50.0, 'kecil' => 35.0],
-            ['kode_lot' => 'T-01', 'jumlah_batch' => 12.0, 'satuan' => 'kg', 'komponen' => 'Lauk nabati', 'berat_per_sajian_gram' => 40.0, 'kecil' => 30.0],
-            ['kode_lot' => 'B-01', 'jumlah_batch' => 15.0, 'satuan' => 'kg', 'komponen' => 'Sayur', 'berat_per_sajian_gram' => 50.0, 'kecil' => 35.0],
-            ['kode_lot' => 'P-01', 'jumlah_batch' => 18.0, 'satuan' => 'kg', 'komponen' => 'Buah', 'berat_per_sajian_gram' => 60.0, 'kecil' => 45.0],
+        $komposisiUtama = [
+            ['kode_lot' => 'BRS-01', 'jumlah_batch' => 48.0, 'satuan' => 'kg', 'komponen' => 'Nasi Putih', 'besar' => 100.0, 'kecil' => 70.0],
+            ['kode_lot' => 'AYM-01', 'jumlah_batch' => 28.0, 'satuan' => 'kg', 'komponen' => 'Ayam Semur', 'besar' => 60.0, 'kecil' => 45.0],
+            ['kode_lot' => 'TMP-01', 'jumlah_batch' => 16.0, 'satuan' => 'kg', 'komponen' => 'Tempe Orek', 'besar' => 40.0, 'kecil' => 30.0],
+            ['kode_lot' => 'BYM-01', 'jumlah_batch' => 14.0, 'satuan' => 'kg', 'komponen' => 'Sayur Bening Bayam', 'besar' => 50.0, 'kecil' => 35.0],
+            ['kode_lot' => 'PSG-01', 'jumlah_batch' => 24.0, 'satuan' => 'kg', 'komponen' => 'Pisang Raja', 'besar' => 70.0, 'kecil' => 50.0],
         ];
-
-        foreach ($komposisi as $komp) {
-            if (isset($bbCreated[$komp['kode_lot']])) {
-                MenuBahan::updateOrCreate(
-                    [
-                        'menu_id' => $menuUtama->id,
-                        'bahan_baku_id' => $bbCreated[$komp['kode_lot']]->id,
-                    ],
-                    [
-                        'jumlah_batch' => $komp['jumlah_batch'],
-                        'satuan' => $komp['satuan'],
-                        'komponen' => $komp['komponen'],
-                        'berat_per_sajian_gram' => $komp['berat_per_sajian_gram'],
-                        'berat_porsi_besar_gram' => $komp['berat_per_sajian_gram'],
-                        'berat_porsi_kecil_gram' => $komp['kecil'],
-                    ]
-                );
-            }
+        foreach ($komposisiUtama as $k) {
+            MenuBahan::updateOrCreate(
+                ['menu_id' => $menuUtama->id, 'bahan_baku_id' => $bbCreated[$k['kode_lot']]->id],
+                [
+                    'jumlah_batch' => $k['jumlah_batch'],
+                    'satuan' => $k['satuan'],
+                    'komponen' => $k['komponen'],
+                    'berat_per_sajian_gram' => $k['besar'],
+                    'berat_porsi_besar_gram' => $k['besar'],
+                    'berat_porsi_kecil_gram' => $k['kecil'],
+                ]
+            );
         }
 
-        // Menu 2: Menunggu Validasi Ahli Gizi (Besok)
-        $menuKedua = Menu::updateOrCreate(
-            ['nama_menu' => 'Paket Ikan Tongkol & Sayur Bening'],
+        // Menu 2: Terpublikasi Kemarin (Sesuai Data Gizi Excel)
+        $menuKentucky = Menu::updateOrCreate(
+            ['nama_menu' => 'Paket Nasi Ayam Kentucky & Oseng Tahu'],
+            [
+                'tanggal_penyajian' => Carbon::yesterday(),
+                'jenis_makanan' => 'Makanan lengkap',
+                'ukuran_porsi_gram' => 450,
+                'ukuran_porsi_besar_gram' => 450,
+                'ukuran_porsi_kecil_gram' => 300,
+                'jumlah_porsi_rencana' => 740,
+                'porsi_besar_rencana' => 500,
+                'porsi_kecil_rencana' => 240,
+                'energi_kecil_kkal' => 635.32,
+                'protein_kecil_g' => 22.83,
+                'lemak_kecil_g' => 38.51,
+                'karbohidrat_kecil_g' => 51.81,
+                'serat_kecil_g' => 1.47,
+                'energi_besar_kkal' => 833.86,
+                'protein_besar_g' => 29.24,
+                'lemak_besar_g' => 46.54,
+                'karbohidrat_besar_g' => 77.99,
+                'serat_besar_g' => 2.24,
+                'status' => 'terpublikasi',
+                'is_published' => true,
+                'kelompok_penerima_id' => $sdn4->id,
+            ]
+        );
+
+        $komposisiKentucky = [
+            ['kode_lot' => 'BRS-01', 'jumlah_batch' => 48.0, 'satuan' => 'kg', 'komponen' => 'Nasi Putih', 'besar' => 100.0, 'kecil' => 70.0],
+            ['kode_lot' => 'AYM-01', 'jumlah_batch' => 30.0, 'satuan' => 'kg', 'komponen' => 'Ayam Kentucky', 'besar' => 65.0, 'kecil' => 45.0],
+            ['kode_lot' => 'THU-01', 'jumlah_batch' => 15.0, 'satuan' => 'kg', 'komponen' => 'Oseng Tahu', 'besar' => 45.0, 'kecil' => 30.0],
+            ['kode_lot' => 'KOL-01', 'jumlah_batch' => 12.0, 'satuan' => 'kg', 'komponen' => 'Tumis Kol + Jagung', 'besar' => 50.0, 'kecil' => 35.0],
+            ['kode_lot' => 'APL-01', 'jumlah_batch' => 22.0, 'satuan' => 'kg', 'komponen' => 'Apel Hijau', 'besar' => 75.0, 'kecil' => 55.0],
+        ];
+        foreach ($komposisiKentucky as $k) {
+            MenuBahan::updateOrCreate(
+                ['menu_id' => $menuKentucky->id, 'bahan_baku_id' => $bbCreated[$k['kode_lot']]->id],
+                [
+                    'jumlah_batch' => $k['jumlah_batch'],
+                    'satuan' => $k['satuan'],
+                    'komponen' => $k['komponen'],
+                    'berat_per_sajian_gram' => $k['besar'],
+                    'berat_porsi_besar_gram' => $k['besar'],
+                    'berat_porsi_kecil_gram' => $k['kecil'],
+                ]
+            );
+        }
+
+        // Menu 3: Tervalidasi (Besok — siap dipublikasikan Ahli Gizi)
+        $menuTongkol = Menu::updateOrCreate(
+            ['nama_menu' => 'Paket Ikan Tongkol Balado & Sayur Bayam'],
             [
                 'tanggal_penyajian' => Carbon::tomorrow(),
                 'jenis_makanan' => 'Makanan lengkap',
                 'ukuran_porsi_gram' => 450,
-                'jumlah_porsi_rencana' => 300,
-                'status' => 'menunggu_validasi',
+                'ukuran_porsi_besar_gram' => 450,
+                'ukuran_porsi_kecil_gram' => 300,
+                'jumlah_porsi_rencana' => 740,
+                'porsi_besar_rencana' => 500,
+                'porsi_kecil_rencana' => 240,
+                'energi_kecil_kkal' => 598.40,
+                'protein_kecil_g' => 24.60,
+                'lemak_kecil_g' => 16.80,
+                'karbohidrat_kecil_g' => 84.50,
+                'serat_kecil_g' => 4.60,
+                'energi_besar_kkal' => 785.20,
+                'protein_besar_g' => 33.10,
+                'lemak_besar_g' => 21.40,
+                'karbohidrat_besar_g' => 110.20,
+                'serat_besar_g' => 6.10,
+                'status' => 'tervalidasi',
                 'is_published' => false,
-                'kelompok_penerima_id' => $sdB->id,
+                'kelompok_penerima_id' => $smpn2->id,
             ]
         );
 
         foreach ([
-            ['kode_lot' => 'R-01', 'jumlah_batch' => 24.0, 'satuan' => 'kg', 'komponen' => 'Nasi', 'berat_per_sajian_gram' => 80.0],
-            ['kode_lot' => 'I-01', 'jumlah_batch' => 18.0, 'satuan' => 'kg', 'komponen' => 'Lauk utama', 'berat_per_sajian_gram' => 60.0],
-            ['kode_lot' => 'B-01', 'jumlah_batch' => 15.0, 'satuan' => 'kg', 'komponen' => 'Sayur', 'berat_per_sajian_gram' => 50.0],
-            ['kode_lot' => 'P-01', 'jumlah_batch' => 18.0, 'satuan' => 'kg', 'komponen' => 'Buah', 'berat_per_sajian_gram' => 60.0],
-        ] as $komp) {
-            if (isset($bbCreated[$komp['kode_lot']])) {
-                MenuBahan::updateOrCreate(
-                    [
-                        'menu_id' => $menuKedua->id,
-                        'bahan_baku_id' => $bbCreated[$komp['kode_lot']]->id,
-                    ],
-                    [
-                        'jumlah_batch' => $komp['jumlah_batch'],
-                        'satuan' => $komp['satuan'],
-                        'komponen' => $komp['komponen'],
-                        'berat_per_sajian_gram' => $komp['berat_per_sajian_gram'],
-                    ]
-                );
-            }
+            ['kode_lot' => 'BRS-01', 'jumlah_batch' => 48.0, 'satuan' => 'kg', 'komponen' => 'Nasi Putih', 'besar' => 100.0, 'kecil' => 70.0],
+            ['kode_lot' => 'IKN-01', 'jumlah_batch' => 24.0, 'satuan' => 'kg', 'komponen' => 'Ikan Tongkol Balado', 'besar' => 60.0, 'kecil' => 45.0],
+            ['kode_lot' => 'BYM-01', 'jumlah_batch' => 14.0, 'satuan' => 'kg', 'komponen' => 'Sayur Bening Bayam', 'besar' => 50.0, 'kecil' => 35.0],
+            ['kode_lot' => 'PSG-01', 'jumlah_batch' => 24.0, 'satuan' => 'kg', 'komponen' => 'Pisang Raja', 'besar' => 70.0, 'kecil' => 50.0],
+        ] as $k) {
+            MenuBahan::updateOrCreate(
+                ['menu_id' => $menuTongkol->id, 'bahan_baku_id' => $bbCreated[$k['kode_lot']]->id],
+                [
+                    'jumlah_batch' => $k['jumlah_batch'],
+                    'satuan' => $k['satuan'],
+                    'komponen' => $k['komponen'],
+                    'berat_per_sajian_gram' => $k['besar'],
+                    'berat_porsi_besar_gram' => $k['besar'],
+                    'berat_porsi_kecil_gram' => $k['kecil'],
+                ]
+            );
         }
 
-        // Menu 3: Tervalidasi (siap dipublikasikan Ahli Gizi untuk tes FR-012/014)
-        $menuKetiga = Menu::updateOrCreate(
-            ['nama_menu' => 'Paket Nasi Telur Balado & Tempe'],
+        // Menu 4: Menunggu Validasi Ahli Gizi (Lusa)
+        $menuTelur = Menu::updateOrCreate(
+            ['nama_menu' => 'Paket Nasi Telur Balado & Tempe Orek'],
             [
                 'tanggal_penyajian' => Carbon::today()->addDays(2),
                 'jenis_makanan' => 'Makanan lengkap',
                 'ukuran_porsi_gram' => 450,
-                'jumlah_porsi_rencana' => 300,
-                'status' => 'tervalidasi',
+                'ukuran_porsi_besar_gram' => 450,
+                'ukuran_porsi_kecil_gram' => 300,
+                'jumlah_porsi_rencana' => 740,
+                'porsi_besar_rencana' => 500,
+                'porsi_kecil_rencana' => 240,
+                'status' => 'menunggu_validasi',
                 'is_published' => false,
-                'kelompok_penerima_id' => $sdA->id,
+                'kelompok_penerima_id' => $paud->id,
             ]
         );
 
         foreach ([
-            ['kode_lot' => 'R-01', 'jumlah_batch' => 24.0, 'satuan' => 'kg', 'komponen' => 'Nasi', 'berat_per_sajian_gram' => 80.0],
-            ['kode_lot' => 'E-01', 'jumlah_batch' => 15.0, 'satuan' => 'kg', 'komponen' => 'Lauk utama', 'berat_per_sajian_gram' => 50.0],
-            ['kode_lot' => 'T-01', 'jumlah_batch' => 12.0, 'satuan' => 'kg', 'komponen' => 'Lauk nabati', 'berat_per_sajian_gram' => 40.0],
-            ['kode_lot' => 'B-01', 'jumlah_batch' => 15.0, 'satuan' => 'kg', 'komponen' => 'Sayur', 'berat_per_sajian_gram' => 50.0],
-            ['kode_lot' => 'P-01', 'jumlah_batch' => 18.0, 'satuan' => 'kg', 'komponen' => 'Buah', 'berat_per_sajian_gram' => 60.0],
-        ] as $komp) {
-            if (isset($bbCreated[$komp['kode_lot']])) {
-                MenuBahan::updateOrCreate(
-                    [
-                        'menu_id' => $menuKetiga->id,
-                        'bahan_baku_id' => $bbCreated[$komp['kode_lot']]->id,
-                    ],
-                    [
-                        'jumlah_batch' => $komp['jumlah_batch'],
-                        'satuan' => $komp['satuan'],
-                        'komponen' => $komp['komponen'],
-                        'berat_per_sajian_gram' => $komp['berat_per_sajian_gram'],
-                    ]
-                );
-            }
+            ['kode_lot' => 'BRS-01', 'jumlah_batch' => 46.0, 'satuan' => 'kg', 'komponen' => 'Nasi Putih', 'besar' => 95.0, 'kecil' => 65.0],
+            ['kode_lot' => 'TLR-01', 'jumlah_batch' => 18.0, 'satuan' => 'kg', 'komponen' => 'Telur Balado', 'besar' => 55.0, 'kecil' => 40.0],
+            ['kode_lot' => 'TMP-01', 'jumlah_batch' => 16.0, 'satuan' => 'kg', 'komponen' => 'Tempe Orek', 'besar' => 40.0, 'kecil' => 30.0],
+            ['kode_lot' => 'JGG-01', 'jumlah_batch' => 10.0, 'satuan' => 'kg', 'komponen' => 'Tumis Jagung Manis', 'besar' => 45.0, 'kecil' => 35.0],
+            ['kode_lot' => 'APL-01', 'jumlah_batch' => 20.0, 'satuan' => 'kg', 'komponen' => 'Apel Hijau', 'besar' => 70.0, 'kecil' => 50.0],
+        ] as $k) {
+            MenuBahan::updateOrCreate(
+                ['menu_id' => $menuTelur->id, 'bahan_baku_id' => $bbCreated[$k['kode_lot']]->id],
+                [
+                    'jumlah_batch' => $k['jumlah_batch'],
+                    'satuan' => $k['satuan'],
+                    'komponen' => $k['komponen'],
+                    'berat_per_sajian_gram' => $k['besar'],
+                    'berat_porsi_besar_gram' => $k['besar'],
+                    'berat_porsi_kecil_gram' => $k['kecil'],
+                ]
+            );
         }
 
-        // 6. Jadwal Produksi
+        // 6. Jadwal Produksi Hari Ini (Tanpa Bentrok Petugas)
+        $today = Carbon::today();
         $jadwals = [
             [
                 'menu_id' => $menuUtama->id,
-                'kelompok_penerima_id' => $sdA->id,
+                'kelompok_penerima_id' => $sdn1->id,
                 'batch_no' => 'Tahap 1',
-                'tanggal' => Carbon::today(),
-                'tahap' => 'Olah · Nasi',
+                'tanggal' => $today,
+                'tahap' => 'Olah · Nasi Putih',
                 'waktu_mulai_rencana' => '02:15:00',
-                'waktu_selesai_rencana' => '05:30:00',
+                'waktu_selesai_rencana' => '04:30:00',
                 'petugas_rencana' => 'Tim Olah Nasi',
-                'porsi_target' => 300,
+                'porsi_target' => 740,
                 'target_tiba' => '07:45:00',
                 'status' => 'Selesai',
             ],
             [
                 'menu_id' => $menuUtama->id,
-                'kelompok_penerima_id' => $sdA->id,
+                'kelompok_penerima_id' => $sdn4->id,
                 'batch_no' => 'Tahap 1',
-                'tanggal' => Carbon::today(),
-                'tahap' => 'Olah · Lauk ayam & tempe',
-                'waktu_mulai_rencana' => '03:00:00',
-                'waktu_selesai_rencana' => '05:30:00',
+                'tanggal' => $today,
+                'tahap' => 'Olah · Ayam Semur & Tempe',
+                'waktu_mulai_rencana' => '02:45:00',
+                'waktu_selesai_rencana' => '05:15:00',
                 'petugas_rencana' => 'Tim Olah Lauk',
-                'porsi_target' => 300,
+                'porsi_target' => 740,
                 'target_tiba' => '07:45:00',
                 'status' => 'Selesai',
             ],
             [
                 'menu_id' => $menuUtama->id,
-                'kelompok_penerima_id' => $sdA->id,
+                'kelompok_penerima_id' => $smpn2->id,
                 'batch_no' => 'Tahap 1',
-                'tanggal' => Carbon::today(),
-                'tahap' => 'Pemorsian / pengemasan',
-                'waktu_mulai_rencana' => '05:45:00',
-                'waktu_selesai_rencana' => '06:30:00',
-                'petugas_rencana' => 'Tim Kemas',
-                'porsi_target' => 300,
+                'tanggal' => $today,
+                'tahap' => 'Pemorsian & Pengemasan',
+                'waktu_mulai_rencana' => '05:30:00',
+                'waktu_selesai_rencana' => '06:45:00',
+                'petugas_rencana' => 'Tim Kemas SPPG',
+                'porsi_target' => 740,
                 'target_tiba' => '07:45:00',
                 'status' => 'Selesai',
             ],
             [
                 'menu_id' => $menuUtama->id,
-                'kelompok_penerima_id' => $sdA->id,
+                'kelompok_penerima_id' => $sdn1->id,
                 'batch_no' => 'Tahap 1',
-                'tanggal' => Carbon::today(),
-                'tahap' => 'Distribusi · dari dapur',
-                'waktu_mulai_rencana' => '07:30:00',
-                'waktu_selesai_rencana' => '08:00:00',
+                'tanggal' => $today,
+                'tahap' => 'Distribusi · Armada 1',
+                'waktu_mulai_rencana' => '07:00:00',
+                'waktu_selesai_rencana' => '07:50:00',
                 'petugas_rencana' => 'Dedi (Armada 1)',
-                'porsi_target' => 300,
-                'target_tiba' => '08:00:00',
-                'status' => 'Direncanakan',
+                'porsi_target' => 740,
+                'target_tiba' => '07:50:00',
+                'status' => 'Selesai',
             ],
         ];
 
@@ -465,175 +636,129 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // 7. Alur Operasional Dapur Aktual
-        $today = Carbon::today();
+        // 7. Alur Operasional Dapur Aktual (WITA, Tepat Waktu)
         AlurOperasional::updateOrCreate(
-            [
-                'menu_id' => $menuUtama->id,
-                'batch_no' => 'Tahap 1',
-                'tahap' => 'terima_bahan',
-            ],
+            ['menu_id' => $menuUtama->id, 'batch_no' => 'Tahap 1', 'tahap' => 'terima_bahan'],
             [
                 'tanggal' => $today,
                 'waktu_mulai_aktual' => $today->copy()->setTime(1, 30),
                 'waktu_selesai_aktual' => $today->copy()->setTime(2, 0),
-                'petugas_aktual' => 'Rudi · terima bahan',
+                'petugas_aktual' => 'Rudi · Tim Bahan',
                 'status_tahap' => 'selesai',
-                'porsi_terkemas' => 300,
-                'catatan_kendala' => 'Bahan diterima & diperiksa lengkap; lot B-02 dipisahkan.',
+                'porsi_terkemas' => 740,
+                'catatan_kendala' => 'Seluruh bahan diterima segar dan lolos cek tanggal kedaluwarsa.',
             ]
         );
 
-        $alurOlah = AlurOperasional::updateOrCreate(
-            [
-                'menu_id' => $menuUtama->id,
-                'batch_no' => 'Tahap 1',
-                'tahap' => 'pengolahan',
-            ],
+        AlurOperasional::updateOrCreate(
+            ['menu_id' => $menuUtama->id, 'batch_no' => 'Tahap 1', 'tahap' => 'pengolahan'],
             [
                 'tanggal' => $today,
                 'waktu_mulai_aktual' => $today->copy()->setTime(2, 15),
-                'waktu_selesai_aktual' => $today->copy()->setTime(5, 30),
-                'petugas_aktual' => 'Budi · olah',
+                'waktu_selesai_aktual' => $today->copy()->setTime(5, 15),
+                'petugas_aktual' => 'Budi · Tim Olah',
                 'status_tahap' => 'selesai',
-                'porsi_terkemas' => 300,
-                'waktu_matang_nasi' => $today->copy()->setTime(5, 30),
-                'waktu_matang_lauk' => $today->copy()->setTime(5, 30),
-                'waktu_matang_sayur' => $today->copy()->setTime(5, 30),
-                'waktu_matang_terakhir' => $today->copy()->setTime(5, 30),
+                'porsi_terkemas' => 740,
+                'waktu_matang_nasi' => $today->copy()->setTime(4, 30),
+                'waktu_matang_lauk' => $today->copy()->setTime(5, 15),
+                'waktu_matang_sayur' => $today->copy()->setTime(5, 10),
+                'waktu_matang_terakhir' => $today->copy()->setTime(5, 15),
             ]
         );
 
-        $alurKemas = AlurOperasional::updateOrCreate(
-            [
-                'menu_id' => $menuUtama->id,
-                'batch_no' => 'Tahap 1',
-                'tahap' => 'pengemasan',
-            ],
+        AlurOperasional::updateOrCreate(
+            ['menu_id' => $menuUtama->id, 'batch_no' => 'Tahap 1', 'tahap' => 'pengemasan'],
             [
                 'tanggal' => $today,
-                'waktu_mulai_aktual' => $today->copy()->setTime(5, 45),
-                'waktu_selesai_aktual' => $today->copy()->setTime(6, 30),
-                'petugas_aktual' => 'Sari · kemas',
+                'waktu_mulai_aktual' => $today->copy()->setTime(5, 30),
+                'waktu_selesai_aktual' => $today->copy()->setTime(6, 40),
+                'petugas_aktual' => 'Sari · Tim Kemas',
                 'status_tahap' => 'selesai',
-                'porsi_terkemas' => 280,
-                'catatan_kendala' => 'Terkemas 280 porsi. SD B masih kurang 20 porsi; perlu tindak lanjut.',
-                'waktu_matang_terakhir' => $today->copy()->setTime(5, 30),
+                'porsi_terkemas' => 740,
+                'catatan_kendala' => 'Terkemas lengkap 500 Porsi Besar dan 240 Porsi Kecil.',
+                'waktu_matang_terakhir' => $today->copy()->setTime(5, 15),
             ]
         );
 
         $alurDistribusi = AlurOperasional::updateOrCreate(
-            [
-                'menu_id' => $menuUtama->id,
-                'batch_no' => 'Tahap 1',
-                'tahap' => 'pengantaran',
-            ],
+            ['menu_id' => $menuUtama->id, 'batch_no' => 'Tahap 1', 'tahap' => 'pengantaran'],
             [
                 'tanggal' => $today,
-                'waktu_mulai_aktual' => null,
-                'waktu_selesai_aktual' => null,
-                'petugas_aktual' => 'Dedi · antar',
-                'status_tahap' => 'belum_mulai',
-                'porsi_terkemas' => 280,
-                'waktu_matang_terakhir' => $today->copy()->setTime(5, 30),
+                'waktu_mulai_aktual' => $today->copy()->setTime(7, 0),
+                'waktu_selesai_aktual' => $today->copy()->setTime(7, 45),
+                'petugas_aktual' => 'Dedi · Armada 1',
+                'status_tahap' => 'selesai',
+                'porsi_terkemas' => 740,
+                'waktu_matang_terakhir' => $today->copy()->setTime(5, 15),
             ]
         );
 
-        // Titik pengantaran
-        PengantaranTitik::updateOrCreate(
-            [
-                'alur_operasional_id' => $alurDistribusi->id,
-                'kelompok_penerima_id' => $sdA->id,
-            ],
-            [
-                'petugas_antar' => 'Dedi',
-                'porsi_dikirim' => 100,
-                'status_antar' => 'Belum distribusi',
-            ]
-        );
+        // Titik pengantaran lengkap 4 sekolah
+        $titikData = [
+            [$sdn1, 'Dedi (Armada 1)', 'Ibu Nurhayati', 180, 110, 70, 7, 15],
+            [$sdn4, 'Dedi (Armada 1)', 'Pak Herman', 220, 140, 80, 7, 25],
+            [$smpn2, 'Arif (Armada 2)', 'Ibu Kartini', 250, 250, 0, 7, 35],
+            [$paud, 'Arif (Armada 2)', 'Ibu Murni', 90, 0, 90, 7, 45],
+        ];
+        foreach ($titikData as [$kel, $kurir, $penerima, $tot, $besar, $kecil, $jamTiba, $menitTiba]) {
+            PengantaranTitik::updateOrCreate(
+                [
+                    'alur_operasional_id' => $alurDistribusi->id,
+                    'kelompok_penerima_id' => $kel->id,
+                ],
+                [
+                    'petugas_antar' => $kurir,
+                    'petugas_penerima' => $penerima,
+                    'porsi_dikirim' => $tot,
+                    'porsi_besar_dikirim' => $besar,
+                    'porsi_kecil_dikirim' => $kecil,
+                    'waktu_berangkat_aktual' => $today->copy()->setTime(7, 0),
+                    'waktu_tiba_aktual' => $today->copy()->setTime($jamTiba, $menitTiba),
+                    'status_antar' => 'Diterima',
+                ]
+            );
+        }
 
-        PengantaranTitik::updateOrCreate(
-            [
-                'alur_operasional_id' => $alurDistribusi->id,
-                'kelompok_penerima_id' => $sdB->id,
-            ],
-            [
-                'petugas_antar' => 'Dedi',
-                'porsi_dikirim' => 180,
-                'status_antar' => 'Belum distribusi',
-            ]
-        );
-
-        // 8. KPI & Prediksi Risiko
+        // 8. Prediksi Risiko Random Forest & Rekap KPI Mingguan
         KpiPrediksi::updateOrCreate(
-            [
-                'menu_id' => $menuUtama->id,
-                'batch_no' => 'Tahap 1',
-            ],
+            ['menu_id' => $menuUtama->id, 'batch_no' => 'Tahap 1'],
             [
                 'tanggal' => $today,
-                'kelompok_penerima_id' => $sdA->id,
-                'skor_sr' => 91.70,
-                'skor_sx' => 95.00,
-                'skor_sp' => 83.30,
-                'skor_sq' => 50.00,
-                'skor_sk' => 93.30,
-                'skor_sw' => 50.00,
-                'skor_sb' => 100.00,
-                'skor_total' => 83.00,
-                'kategori_kpi' => 'Perlu perbaikan',
-                'kelas_prediksi' => 'Layak',
-                'probabilitas_risiko' => 18.00,
-                'is_warning_kedaluwarsa' => true,
-                'keterangan_keputusan' => 'Hasil rekomendasi adalah bahan pertimbangan. Keputusan akhir kelayakan konsumsi makanan berada pada petugas yang berwenang.',
-            ]
-        );
-
-        KpiPrediksi::updateOrCreate(
-            [
-                'menu_id' => $menuUtama->id,
-                'batch_no' => 'Tahap 2',
-            ],
-            [
-                'tanggal' => $today->copy()->subDay(),
-                'kelompok_penerima_id' => $sdA->id,
-                'skor_sr' => 95.00,
+                'kelompok_penerima_id' => $sdn1->id,
+                'skor_sr' => 96.50,
                 'skor_sx' => 100.00,
-                'skor_sp' => 92.00,
-                'skor_sq' => 91.00,
+                'skor_sp' => 94.00,
+                'skor_sq' => 95.00,
                 'skor_sk' => 100.00,
-                'skor_sw' => 96.00,
+                'skor_sw' => 94.00,
                 'skor_sb' => 100.00,
-                'skor_total' => 96.40,
+                'skor_total' => 97.10,
                 'kategori_kpi' => 'Baik',
                 'kelas_prediksi' => 'Layak',
-                'probabilitas_risiko' => 12.00,
+                'probabilitas_risiko' => 11.50,
                 'is_warning_kedaluwarsa' => false,
-                'keterangan_keputusan' => 'Seluruh tahapan selesai sesuai standar batas konsumsi aman.',
+                'keterangan_keputusan' => 'Seluruh tahapan selesai tepat waktu di bawah batas konsumsi aman 4 jam.',
             ]
         );
 
         KpiPrediksi::updateOrCreate(
+            ['menu_id' => $menuKentucky->id, 'batch_no' => 'Tahap 1'],
             [
-                'menu_id' => $menuUtama->id,
-                'batch_no' => 'Tahap 3',
-            ],
-            [
-                'tanggal' => $today->copy()->subDays(2),
-                'kelompok_penerima_id' => $sdB->id,
-                'skor_sr' => 88.00,
-                'skor_sx' => 85.00,
-                'skor_sp' => 78.00,
-                'skor_sq' => 70.00,
-                'skor_sk' => 86.00,
-                'skor_sw' => 65.00,
+                'tanggal' => $today->copy()->subDay(),
+                'kelompok_penerima_id' => $sdn4->id,
+                'skor_sr' => 94.00,
+                'skor_sx' => 100.00,
+                'skor_sp' => 91.50,
+                'skor_sq' => 92.00,
+                'skor_sk' => 98.00,
+                'skor_sw' => 91.00,
                 'skor_sb' => 100.00,
-                'skor_total' => 81.20,
-                'kategori_kpi' => 'Perlu perbaikan',
+                'skor_total' => 95.20,
+                'kategori_kpi' => 'Baik',
                 'kelas_prediksi' => 'Layak',
-                'probabilitas_risiko' => 28.00,
+                'probabilitas_risiko' => 14.00,
                 'is_warning_kedaluwarsa' => false,
-                'keterangan_keputusan' => 'Perlu percepatan pemorsian pada batch sore agar estimasi pengantaran lebih optimal.',
+                'keterangan_keputusan' => 'Distribusi ke 4 sekolah selesai sebelum pukul 08.00 WITA.',
             ]
         );
     }

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for div_Modal_Notifikasi_Revisi</description>
+   <name>div_Modal_Notifikasi_Revisi</name>
+   <tag></tag>
+   <elementGuidId>088ce7db-8ce3-4ae2-8b6a-ebbb035aba0c</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;revisi-notif-modal&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#revisi-notif-modal</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>div</value>
+      <webElementGuid>abb1dab8-981c-4c4c-a451-7bdd12b4b21a</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;revisi-notif-modal&apos;]</value>
+      <webElementGuid>16083f86-6b4a-422f-b132-30646499f77e</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Tanggal_Masuk</description>
+   <name>input_Tanggal_Masuk</name>
+   <tag></tag>
+   <elementGuidId>131f6adc-d82a-4b78-988d-40d0167d62d8</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-masuk&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-masuk</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>56b637f0-56b3-4c42-bbf9-0b690f2b1d17</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-masuk&apos;]</value>
+      <webElementGuid>2c41e298-0afe-44d5-9e25-b239472aa95c</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

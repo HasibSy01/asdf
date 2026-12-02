@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Klik tombol aksi cepat pencatatan waktu tahap operasional</description>
+   <name>TC_029</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>b8ac8ca3-67e1-4f49-bfca-1017a5dde340</testCaseGuid>
+</TestCaseEntity>

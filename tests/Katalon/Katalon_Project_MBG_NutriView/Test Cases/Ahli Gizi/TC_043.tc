@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Akses hanya lihat Menu dan Bahan, Prediksi Risiko, dan KPI Mingguan oleh Ahli Gizi</description>
+   <name>TC_043</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>71b4dd9b-b030-4b2d-95d3-33cc50a20efd</testCaseGuid>
+</TestCaseEntity>

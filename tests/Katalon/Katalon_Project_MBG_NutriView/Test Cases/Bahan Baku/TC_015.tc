@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Filter masa simpan bahan baku berstatus Valid Aman</description>
+   <name>TC_015</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>c999a631-5298-4f71-8c1e-9627e7966cd1</testCaseGuid>
+</TestCaseEntity>

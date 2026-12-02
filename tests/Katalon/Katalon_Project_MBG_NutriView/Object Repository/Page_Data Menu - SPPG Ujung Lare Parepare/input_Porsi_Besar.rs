@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Porsi_Besar</description>
+   <name>input_Porsi_Besar</name>
+   <tag></tag>
+   <elementGuidId>df98c2c8-ff73-4389-b688-b7113f2d8672</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-menu-target-besar&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-menu-target-besar</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>3853347b-59c0-4a3e-aa57-0f56dd6eba8e</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-menu-target-besar&apos;]</value>
+      <webElementGuid>3bb4364f-2af1-4d50-abc8-aa9de3962f83</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

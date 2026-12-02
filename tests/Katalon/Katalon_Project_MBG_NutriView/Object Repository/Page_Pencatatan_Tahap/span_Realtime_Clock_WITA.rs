@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for span_Realtime_Clock_WITA</description>
+   <name>span_Realtime_Clock_WITA</name>
+   <tag></tag>
+   <elementGuidId>e48b9435-385a-4843-a724-8c42303bb329</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;realtime-clock-wita&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#realtime-clock-wita</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>span</value>
+      <webElementGuid>8a5a4cdf-46e5-4614-9b6d-87c1a6f36693</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;realtime-clock-wita&apos;]</value>
+      <webElementGuid>4a5fb394-d85c-414e-bd2e-861120935073</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

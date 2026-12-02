@@ -72,7 +72,7 @@ return [
     'backup' => [
         'retention_days' => (int) env('MBG_BACKUP_RETENTION_DAYS', 14),
         'directory' => 'backups',
-        'mysqldump_bin' => env('MBG_MYSQLDUMP_BIN', 'E:\\laragon-kipli\\laragon\\bin\\mysql\\mysql-8.4.3-winx64\\bin\\mysqldump.exe'),
+        'mysqldump_bin' => env('MBG_MYSQLDUMP_BIN', 'E:\\laragon-kipli\\laragon\\bin\\mysql\\mysql-8.0.30-winx64\\bin\\mysqldump.exe'),
     ],
 ];
 

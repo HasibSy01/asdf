@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Gizi_Bahan</description>
+   <name>input_Gizi_Bahan</name>
+   <tag></tag>
+   <elementGuidId>33a18a54-108d-4592-832b-728a8e60d0ef</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-gizi-bahan&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-gizi-bahan</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>542b4b14-d473-4604-a4f0-27739ef145c2</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-gizi-bahan&apos;]</value>
+      <webElementGuid>d955dbce-c090-4a68-b348-1f5e1bcc4348</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

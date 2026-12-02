@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Login sebagai Ahli Gizi dan buka Dashboard Data Gizi</description>
+   <name>TC_039</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>59693405-388d-4f68-b2fd-ff664f6386ff</testCaseGuid>
+</TestCaseEntity>

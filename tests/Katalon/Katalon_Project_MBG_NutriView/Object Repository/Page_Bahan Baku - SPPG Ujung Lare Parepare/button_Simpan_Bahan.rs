@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for button_Simpan_Bahan</description>
+   <name>button_Simpan_Bahan</name>
+   <tag></tag>
+   <elementGuidId>ac552f67-5ab4-4dd1-ba2a-234858195262</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;btn-submit-bahan&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#btn-submit-bahan</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>button</value>
+      <webElementGuid>affde90d-d28c-449f-b9e2-4a38b52b26a6</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;btn-submit-bahan&apos;]</value>
+      <webElementGuid>8534bd86-0c0f-4dc1-9dd8-5af11a709300</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

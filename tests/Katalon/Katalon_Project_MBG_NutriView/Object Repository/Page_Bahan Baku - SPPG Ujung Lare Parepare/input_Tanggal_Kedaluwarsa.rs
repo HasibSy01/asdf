@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Tanggal_Kedaluwarsa</description>
+   <name>input_Tanggal_Kedaluwarsa</name>
+   <tag></tag>
+   <elementGuidId>830d4026-798d-4484-944e-bd2b8dde7c51</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-kedaluwarsa&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-kedaluwarsa</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>5900792a-3bd4-453b-9e73-b9faef0485dd</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-kedaluwarsa&apos;]</value>
+      <webElementGuid>5a9376b1-2bc3-48db-ab25-bcf0d9bd574f</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

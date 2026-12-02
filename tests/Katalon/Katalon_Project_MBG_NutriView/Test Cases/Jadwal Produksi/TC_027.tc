@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Buka popup Ubah jadwal dari tabel rencana jadwal</description>
+   <name>TC_027</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>ac0ed800-e029-4625-8a17-413ab63b7011</testCaseGuid>
+</TestCaseEntity>

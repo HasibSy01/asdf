@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Porsi_Kecil</description>
+   <name>input_Porsi_Kecil</name>
+   <tag></tag>
+   <elementGuidId>69e9ccde-b1bd-446c-ba8c-2eaf267e98ee</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-menu-target-kecil&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-menu-target-kecil</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>835ce4b3-7ac3-434c-9001-cd6d7305da65</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-menu-target-kecil&apos;]</value>
+      <webElementGuid>4daf7d5d-58b1-45a6-a5c2-e7efcccfa70d</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

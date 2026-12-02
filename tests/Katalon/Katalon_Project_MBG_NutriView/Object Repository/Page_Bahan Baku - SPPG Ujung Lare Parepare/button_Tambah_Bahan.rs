@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for button_Tambah_Bahan</description>
+   <name>button_Tambah_Bahan</name>
+   <tag></tag>
+   <elementGuidId>c6e4fd5d-d52f-44ec-b024-cc011db8e4c4</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//button[@onclick=&apos;openBahanModalCreate()&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>button[onclick=&apos;openBahanModalCreate()&apos;]</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>button</value>
+      <webElementGuid>e29492f3-e5f5-48bc-8737-1f7217b8acd0</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//button[@onclick=&apos;openBahanModalCreate()&apos;]</value>
+      <webElementGuid>e5735bc0-b5f6-45a5-b6ac-29c726a74912</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

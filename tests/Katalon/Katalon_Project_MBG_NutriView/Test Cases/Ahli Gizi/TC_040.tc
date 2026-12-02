@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Pencarian bahan rujukan TKPI pada Master Data Gizi</description>
+   <name>TC_040</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>55091120-87e4-4dcd-a579-5087f4e92da2</testCaseGuid>
+</TestCaseEntity>

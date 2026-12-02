@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for div_Bahan_Modal</description>
+   <name>div_Bahan_Modal</name>
+   <tag></tag>
+   <elementGuidId>abe4080a-d4fa-48fe-9da6-7aec77c291bc</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;bahan-modal&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#bahan-modal</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>div</value>
+      <webElementGuid>7c5a87ab-4826-4ecd-ac88-37319468ddc7</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;bahan-modal&apos;]</value>
+      <webElementGuid>c38f18c2-7397-4042-98c0-a607469ac974</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for button_Tambah_Data_Gizi</description>
+   <name>button_Tambah_Data_Gizi</name>
+   <tag></tag>
+   <elementGuidId>3f33cdf9-88b7-4ec8-a290-dba72439cc21</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//button[@onclick=&apos;openGiziModalCreate()&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>button[onclick=&apos;openGiziModalCreate()&apos;]</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>button</value>
+      <webElementGuid>386a3ac5-e3fe-4612-ae47-96f978c5b634</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//button[@onclick=&apos;openGiziModalCreate()&apos;]</value>
+      <webElementGuid>8f220c62-ebe4-45ef-8f92-10e30947c239</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

@@ -76,7 +76,7 @@
                     </div>
 
                     <div id="reset-hint" class="hidden p-3 rounded-xl bg-[#F7F6F2] border border-[#164863]/15 text-[11px] text-[#666666]">
-                        Untuk keamanan akun SPPG, hubungi Koordinator Admin SPPG Ujung Lare untuk pengaturan ulang kata sandi.
+                        Hubungi Koordinator Admin SPPG Ujung Lare untuk reset kata sandi akun Anda.
                     </div>
 
                     <div class="pt-1">

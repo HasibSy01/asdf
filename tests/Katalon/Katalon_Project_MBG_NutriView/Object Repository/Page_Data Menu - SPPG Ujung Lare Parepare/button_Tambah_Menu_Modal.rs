@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for button_Tambah_Menu_Modal</description>
+   <name>button_Tambah_Menu_Modal</name>
+   <tag></tag>
+   <elementGuidId>67410a05-0c16-4f1d-b451-274d0ef1b97e</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//button[@onclick=&apos;openMenuModalCreate()&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>button[onclick=&apos;openMenuModalCreate()&apos;]</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>button</value>
+      <webElementGuid>98fd9c3f-4e3e-40af-8d74-843ea9584633</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//button[@onclick=&apos;openMenuModalCreate()&apos;]</value>
+      <webElementGuid>b1db1069-e428-4bab-bdba-4d4907aa9c30</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

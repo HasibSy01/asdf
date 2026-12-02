@@ -243,12 +243,12 @@
                     @endif
                 @else
                     <p class="text-xs text-slate-300 leading-relaxed mb-3">
-                        Tambahkan komposisi bahan per sajian agar sistem menghitung estimasi gizi otomatis untuk ditinjau Ahli Gizi.
+                        Isi komposisi bahan agar Ahli Gizi bisa meninjau estimasi nilai gizi menu.
                     </p>
                 @endif
 
                 <p class="text-xs text-slate-400 leading-relaxed mb-3">
-                    Hanya Ahli Gizi dapat mengubah master nilai gizi, memvalidasi kelayakan AKG, dan mempublikasikan menu ke portal publik.
+                    Ahli Gizi mengatur nilai gizi, memvalidasi AKG, dan mempublikasikan menu ke portal publik.
                 </p>
             </div>
 
@@ -260,15 +260,15 @@
         <!-- Catatan Integritas & Aturan -->
         <div class="card flex flex-col justify-between">
             <div>
-                <h3 class="card-title">Aturan integritas data</h3>
+                <h3 class="card-title">Aturan perubahan menu</h3>
                 
                 <p class="text-xs text-slate-300 leading-relaxed mb-4">
-                    Menu yang sudah berstatus <strong>Tervalidasi</strong> atau <strong>Terpublikasi</strong> dilindungi dari penghapusan langsung dan tidak bisa berubah komposisinya tanpa validasi ulang Ahli Gizi.
+                    Menu berstatus <strong>Tervalidasi</strong> atau <strong>Terpublikasi</strong> tidak bisa dihapus langsung. Jika Anda mengubah bahannya, Ahli Gizi harus memvalidasi ulang.
                 </p>
             </div>
 
             <div class="pt-3 border-t border-[#213359] text-[11px] text-slate-400">
-                Data historis yang terkait dengan KPI dan penelusuran alur terlindungi dari penghapusan tidak sengaja. Setiap perubahan dicatat ke Audit Log.
+                Riwayat menu yang terhubung ke KPI dan alur dapur tetap tersimpan aman.
             </div>
         </div>
     </div>
@@ -308,27 +308,18 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                     <!-- Kiri: Identitas & Porsi -->
                     <div class="lg:col-span-8 space-y-3.5">
-                        <div>
-                            <label class="gizi-field-label" for="input-menu-nama">Nama menu<span class="req">*</span></label>
-                            <input type="text" id="input-menu-nama" name="nama_menu"
-                                   value="{{ old('nama_menu', $activeFormMenu?->nama_menu ?? '') }}" required
-                                   class="gizi-input" placeholder="Contoh: Paket Nasi Ayam Semur & Tempe">
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                            <div class="sm:col-span-2">
+                                <label class="gizi-field-label" for="input-menu-nama">Nama menu<span class="req">*</span></label>
+                                <input type="text" id="input-menu-nama" name="nama_menu"
+                                       value="{{ old('nama_menu', $activeFormMenu?->nama_menu ?? '') }}" required
+                                       class="gizi-input" placeholder="Contoh: Paket Nasi Ayam Semur & Tempe">
+                            </div>
                             <div>
                                 <label class="gizi-field-label" for="input-menu-tanggal">Tanggal penyajian<span class="req">*</span></label>
                                 <input type="date" id="input-menu-tanggal" name="tanggal_penyajian"
                                        value="{{ old('tanggal_penyajian', optional($activeFormMenu?->tanggal_penyajian)->format('Y-m-d') ?? date('Y-m-d')) }}" required
                                        class="gizi-input">
-                            </div>
-                            <div>
-                                <label class="gizi-field-label" for="input-menu-jenis">Jenis makanan<span class="req">*</span></label>
-                                @php $jenisVal = old('jenis_makanan', $activeFormMenu?->jenis_makanan ?? 'Makanan lengkap'); @endphp
-                                <select id="input-menu-jenis" name="jenis_makanan" class="gizi-input">
-                                    <option value="Makanan lengkap" {{ $jenisVal === 'Makanan lengkap' ? 'selected' : '' }}>Makanan lengkap</option>
-                                    <option value="Kudapan bergizi" {{ $jenisVal === 'Kudapan bergizi' ? 'selected' : '' }}>Kudapan bergizi</option>
-                                </select>
                             </div>
                         </div>
 
@@ -338,23 +329,6 @@
                             $defBesar = old('porsi_besar_rencana', $activeFormMenu?->porsi_besar_rencana ?? ($allBesar > 0 ? $allBesar : 190));
                             $defKecil = old('porsi_kecil_rencana', $activeFormMenu?->porsi_kecil_rencana ?? ($allKecil > 0 ? $allKecil : 110));
                         @endphp
-                        <div>
-                            <label class="gizi-field-label" for="input-menu-kelompok">Kelompok penerima (otomatis sinkron porsi)</label>
-                            @php $kelVal = old('kelompok_penerima_id', $activeFormMenu?->kelompok_penerima_id); @endphp
-                            <select id="input-menu-kelompok" name="kelompok_penerima_id" onchange="syncPorsiDariKelompok()" class="gizi-input">
-                                <option value="" data-besar="{{ $allBesar > 0 ? $allBesar : 190 }}" data-kecil="{{ $allKecil > 0 ? $allKecil : 110 }}">
-                                    Semua kelompok ({{ $allBesar }} Besar · {{ $allKecil }} Kecil)
-                                </option>
-                                @foreach($kelompoks as $kel)
-                                    <option value="{{ $kel->id }}"
-                                            data-besar="{{ (int) $kel->penerima_porsi_besar }}"
-                                            data-kecil="{{ (int) $kel->penerima_porsi_kecil }}"
-                                            {{ (string)$kelVal === (string)$kel->id ? 'selected' : '' }}>
-                                        {{ $kel->kategori }} &middot; {{ $kel->nama_kelompok }} ({{ (int) $kel->penerima_porsi_besar }} Besar · {{ (int) $kel->penerima_porsi_kecil }} Kecil)
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
 
                         <div class="gizi-section-box">
                             <div class="flex items-center justify-between gap-2">
@@ -602,17 +576,8 @@ function updateTotalPorsiLabel() {
     }
 }
 
-function syncPorsiDariKelompok() {
-    var sel = document.getElementById('input-menu-kelompok');
-    if (!sel) return;
-    var opt = sel.options[sel.selectedIndex];
-    if (!opt) return;
-    var besar = opt.getAttribute('data-besar');
-    var kecil = opt.getAttribute('data-kecil');
-    if (besar !== null) document.getElementById('input-menu-target-besar').value = besar;
-    if (kecil !== null) document.getElementById('input-menu-target-kecil').value = kecil;
-    updateTotalPorsiLabel();
-}
+const defaultPorsiBesar = {{ $allBesar > 0 ? $allBesar : 190 }};
+const defaultPorsiKecil = {{ $allKecil > 0 ? $allKecil : 110 }};
 
 function openMenuModalCreate() {
     document.getElementById('menu-modal-title').innerText = 'Tambah Menu Baru';
@@ -622,9 +587,9 @@ function openMenuModalCreate() {
 
     document.getElementById('input-menu-nama').value = '';
     document.getElementById('input-menu-tanggal').value = todayIso;
-    document.getElementById('input-menu-jenis').value = 'Makanan lengkap';
-    document.getElementById('input-menu-kelompok').value = '';
-    syncPorsiDariKelompok();
+    document.getElementById('input-menu-target-besar').value = defaultPorsiBesar;
+    document.getElementById('input-menu-target-kecil').value = defaultPorsiKecil;
+    updateTotalPorsiLabel();
     setMenuPhotoPreview('');
 
     document.getElementById('menu-modal-revisi-box').classList.add('hidden');
@@ -653,10 +618,8 @@ function openMenuModalEdit(item) {
 
     document.getElementById('input-menu-nama').value = item.nama_menu || '';
     document.getElementById('input-menu-tanggal').value = item.tanggal_penyajian || todayIso;
-    document.getElementById('input-menu-jenis').value = item.jenis_makanan || 'Makanan lengkap';
-    document.getElementById('input-menu-kelompok').value = item.kelompok_penerima_id || '';
-    document.getElementById('input-menu-target-besar').value = item.porsi_besar_rencana ?? 190;
-    document.getElementById('input-menu-target-kecil').value = item.porsi_kecil_rencana ?? 110;
+    document.getElementById('input-menu-target-besar').value = item.porsi_besar_rencana ?? defaultPorsiBesar;
+    document.getElementById('input-menu-target-kecil').value = item.porsi_kecil_rencana ?? defaultPorsiKecil;
     updateTotalPorsiLabel();
     setMenuPhotoPreview(item.foto_url || '');
 

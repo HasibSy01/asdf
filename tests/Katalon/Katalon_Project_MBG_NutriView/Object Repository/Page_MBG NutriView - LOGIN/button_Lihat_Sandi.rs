@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for button_Lihat_Sandi</description>
+   <name>button_Lihat_Sandi</name>
+   <tag></tag>
+   <elementGuidId>7a38f46b-5eca-48d7-9e26-15728e58c884</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//button[@onclick=&apos;togglePassword()&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>button[onclick=&apos;togglePassword()&apos;]</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>button</value>
+      <webElementGuid>684dd92d-8888-4f34-986b-87b9ed2f158b</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//button[@onclick=&apos;togglePassword()&apos;]</value>
+      <webElementGuid>7d80fc27-28d3-49ca-a847-6898b76c0d24</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

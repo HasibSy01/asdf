@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for button_Pakai_Jam_Sekarang</description>
+   <name>button_Pakai_Jam_Sekarang</name>
+   <tag></tag>
+   <elementGuidId>0c16a24c-2ddf-4dc7-b916-6eca98ab75fa</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//button[@onclick=&apos;applyRealtimeJadwal()&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>button[onclick=&apos;applyRealtimeJadwal()&apos;]</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>button</value>
+      <webElementGuid>68cdc489-d4d0-4abd-8f2c-e9a2cadd7de2</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//button[@onclick=&apos;applyRealtimeJadwal()&apos;]</value>
+      <webElementGuid>b140cfb9-74bf-4bcb-a6c0-04524eb61368</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

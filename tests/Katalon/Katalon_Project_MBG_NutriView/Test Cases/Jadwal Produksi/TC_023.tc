@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Buka Jadwal Produksi dan filter berdasarkan Batch Tahap 1</description>
+   <name>TC_023</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>2fb34514-3e8d-45f4-9d2d-97915a4c0cfd</testCaseGuid>
+</TestCaseEntity>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Verifikasi tabel Pencatatan Cepat Waktu Tahapan memuat 4 tahap utama</description>
+   <name>TC_030</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>9af901ee-4872-4b53-b2a0-df2388b706fd</testCaseGuid>
+</TestCaseEntity>

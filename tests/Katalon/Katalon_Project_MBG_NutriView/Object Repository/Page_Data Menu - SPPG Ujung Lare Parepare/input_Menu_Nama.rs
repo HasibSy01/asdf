@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Menu_Nama</description>
+   <name>input_Menu_Nama</name>
+   <tag></tag>
+   <elementGuidId>81a7efee-f9f9-4975-85b7-dcc07c72632f</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-menu-nama&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-menu-nama</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>334b062e-5c05-4156-bf55-487e11d81d92</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-menu-nama&apos;]</value>
+      <webElementGuid>05d91e71-8155-45fa-9f0a-8e7a4cf0620e</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

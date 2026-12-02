@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Catat waktu matang komponen masakan menggunakan tombol cepat</description>
+   <name>TC_031</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>401e58c6-ea19-4d94-9218-c83d8c8111c5</testCaseGuid>
+</TestCaseEntity>

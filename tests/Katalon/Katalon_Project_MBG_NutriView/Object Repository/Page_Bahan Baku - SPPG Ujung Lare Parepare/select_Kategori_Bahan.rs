@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for select_Kategori_Bahan</description>
+   <name>select_Kategori_Bahan</name>
+   <tag></tag>
+   <elementGuidId>29725c75-6f09-4759-850e-dab120e85ba1</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-kategori&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-kategori</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>select</value>
+      <webElementGuid>ab9e1b9e-6c5f-456d-af54-b7cef3b133c3</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-kategori&apos;]</value>
+      <webElementGuid>105a048a-dc4c-4684-adef-6cb8ee18b605</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

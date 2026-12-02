@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Buka Portal Publik tanpa login dan verifikasi identitas SPPG</description>
+   <name>TC_044</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>78ae1842-63da-424d-ab6c-e7d8a355b517</testCaseGuid>
+</TestCaseEntity>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Tambah rencana jadwal produksi baru melalui popup modal</description>
+   <name>TC_025</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>d1a30c13-7347-49bb-b528-f735226ce3b2</testCaseGuid>
+</TestCaseEntity>

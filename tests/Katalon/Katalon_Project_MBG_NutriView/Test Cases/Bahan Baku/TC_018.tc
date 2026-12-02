@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Buka popup Ubah bahan baku dari tabel dan tutup dengan Batal</description>
+   <name>TC_018</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>7054a184-6629-44f1-a89e-83f2fbabc0de</testCaseGuid>
+</TestCaseEntity>

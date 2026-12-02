@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Nama_Kelompok</description>
+   <name>input_Nama_Kelompok</name>
+   <tag></tag>
+   <elementGuidId>adaba8f6-0b41-420a-bbcd-bcbf281ee4ab</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//input[@name=&apos;nama_kelompok&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>input[name=&apos;nama_kelompok&apos;]</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>47742b3a-0807-4538-a4c6-0ec0660a14f7</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//input[@name=&apos;nama_kelompok&apos;]</value>
+      <webElementGuid>e4c31fe9-c4c2-4ef3-bd74-4700244ced35</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Buka halaman KPI Mingguan dan verifikasi 7 indikator KPI tampil</description>
+   <name>TC_035</name>
+   <tag></tag>
+   <integratedEntity>
+      <productName>TESTOPS</productName>
+      <properties>
+         <entry>
+            <key>lastModifiedByName</key>
+            <value>Zulkifli</value>
+         </entry>
+         <entry>
+            <key>lastModifiedByUuid</key>
+            <value>39fc5d1c-4bd2-4f1a-b09e-7afd04727fcb</value>
+         </entry>
+      </properties>
+      <type>TESTCASE</type>
+   </integratedEntity>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>11dba64c-3424-4f15-afaa-a6f729c2010c</testCaseGuid>
+</TestCaseEntity>

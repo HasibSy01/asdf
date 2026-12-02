@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Toggle tampilan nilai gizi Porsi Besar dan Porsi Kecil di Portal Publik</description>
+   <name>TC_045</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>f343b9a0-77c5-4962-a379-253ca5b56a08</testCaseGuid>
+</TestCaseEntity>

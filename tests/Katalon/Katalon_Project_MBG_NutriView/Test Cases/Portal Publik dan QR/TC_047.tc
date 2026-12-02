@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Buka halaman Alur Dapur dan verifikasi 4 tahap operasional dan Jadwal Produksi</description>
+   <name>TC_047</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>121f9ed2-2794-4a5f-9175-1af09c875860</testCaseGuid>
+</TestCaseEntity>

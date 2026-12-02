@@ -23,7 +23,7 @@ DriverCleanerCollector.getInstance().addDriverCleaner(new com.kms.katalon.core.l
 DriverCleanerCollector.getInstance().addDriverCleaner(new com.kms.katalon.core.testng.keyword.internal.TestNGDriverCleaner())
 
 
-RunConfiguration.setExecutionSettingFile('C:\\Users\\ACER\\AppData\\Local\\Temp\\Katalon\\Test Cases\\kelola data menu\\TC_011\\20261127_150157_771\\execution.properties')
+RunConfiguration.setExecutionSettingFile('C:\\Users\\ACER\\AppData\\Local\\Temp\\Katalon\\Test Cases\\Prediksi KPI dan RBAC\\TC_035\\20261201_214259_906\\execution.properties')
 
 TestCaseMain.beforeStart()
 
@@ -31,9 +31,9 @@ new ExecutionMain().init();
 
 Map<String, String> tcProperties = new HashMap<String, String>();
 
-def __tcBinding = new TestCaseBinding('Test Cases/kelola data menu/TC_011', [:])
-if (__tcBinding != null) { __tcBinding.setTestCaseExecutionId(UUID.fromString('9ae8110d-6e7f-4b7d-97b7-239478368339')) }
+def __tcBinding = new TestCaseBinding('Test Cases/Prediksi KPI dan RBAC/TC_035', [:])
+if (__tcBinding != null) { __tcBinding.setTestCaseExecutionId(UUID.fromString('b7d5e8a5-f09e-4568-80f9-a1a69c4581cb')) }
 
 
-        TestCaseMain.runTestCase('Test Cases/kelola data menu/TC_011', __tcBinding, FailureHandling.STOP_ON_FAILURE , false, tcProperties)
+        TestCaseMain.runTestCase('Test Cases/Prediksi KPI dan RBAC/TC_035', __tcBinding, FailureHandling.STOP_ON_FAILURE , false, tcProperties)
     

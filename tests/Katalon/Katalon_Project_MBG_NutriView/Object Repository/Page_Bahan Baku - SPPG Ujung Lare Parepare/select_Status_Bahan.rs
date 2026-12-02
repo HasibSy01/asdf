@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for select_Status_Bahan</description>
+   <name>select_Status_Bahan</name>
+   <tag></tag>
+   <elementGuidId>1d80a6b1-cd7c-4813-a2ec-adedcc8d4c5e</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//select[@name=&apos;status&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>select[name=&apos;status&apos;]</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>select</value>
+      <webElementGuid>c85a45d1-4491-4f21-b897-3f70a482d931</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//select[@name=&apos;status&apos;]</value>
+      <webElementGuid>6036d992-f264-4ca4-b174-32daf30db483</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

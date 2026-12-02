@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Stok_Bahan</description>
+   <name>input_Stok_Bahan</name>
+   <tag></tag>
+   <elementGuidId>03e83490-e572-40f7-9bd0-e4806fb7f6bf</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-stok&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-stok</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>1d76fe52-ee0d-416d-afd3-6cb25104aff6</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-stok&apos;]</value>
+      <webElementGuid>782d8be6-7a2e-4048-a82b-c3b401e540c3</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

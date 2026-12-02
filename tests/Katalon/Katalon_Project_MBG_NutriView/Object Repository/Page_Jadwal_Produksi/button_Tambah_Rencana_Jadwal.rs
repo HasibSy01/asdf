@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for button_Tambah_Rencana_Jadwal</description>
+   <name>button_Tambah_Rencana_Jadwal</name>
+   <tag></tag>
+   <elementGuidId>3412f0fb-9470-4682-8cb7-cd2cb0719cf3</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>(//button[@onclick=&apos;openJadwalModalCreate()&apos;])[1]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>button[onclick=&apos;openJadwalModalCreate()&apos;]</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>button</value>
+      <webElementGuid>8de7f150-18f0-4efb-b242-ea3ea862356b</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>(//button[@onclick=&apos;openJadwalModalCreate()&apos;])[1]</value>
+      <webElementGuid>af8d6f95-2759-4961-8d6b-2417be668c99</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

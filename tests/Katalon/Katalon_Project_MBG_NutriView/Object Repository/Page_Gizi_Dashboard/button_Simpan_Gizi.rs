@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for button_Simpan_Gizi</description>
+   <name>button_Simpan_Gizi</name>
+   <tag></tag>
+   <elementGuidId>dcd7efb3-096c-4047-8d34-209688ccb658</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;btn-submit-gizi&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#btn-submit-gizi</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>button</value>
+      <webElementGuid>73a1b908-ac59-4fa6-9e80-04fce549745a</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;btn-submit-gizi&apos;]</value>
+      <webElementGuid>8ddc613c-3368-4776-8104-9d9e8fdaa591</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

@@ -164,19 +164,19 @@
             @endif
         </div>
 
-        <!-- Card 2: Kedaluwarsa bukan sekadar label -->
+        <!-- Card 2: Batas kedaluwarsa -->
         <div class="bg-[#131f38] border border-[#1f3056] p-5 rounded-2xl space-y-2">
-            <h3 class="text-xs font-bold text-white">Kedaluwarsa bukan sekadar label</h3>
+            <h3 class="text-xs font-bold text-white">Batas kedaluwarsa bahan</h3>
             <p class="text-[11px] text-slate-300 leading-relaxed">
-                Bahan kedaluwarsa tidak boleh digunakan. Jika terpakai pada menu, KPI otomatis menurunkan skor Sx (&lt; 100) dan menampilkan peringatan terpisah, meskipun skor total tinggi.
+                Jangan pakai bahan yang sudah kedaluwarsa. Jika tetap masuk ke menu, skor Sx pada KPI turun di bawah 100 dan peringatan muncul di laporan.
             </p>
         </div>
 
         <!-- Card 3: Integritas Data -->
         <div class="bg-[#131f38] border border-[#1f3056] p-5 rounded-2xl space-y-2">
-            <h3 class="text-xs font-bold text-white">Perlindungan riwayat stok</h3>
+            <h3 class="text-xs font-bold text-white">Riwayat perubahan stok</h3>
             <p class="text-[11px] text-slate-300 leading-relaxed">
-                Setiap perubahan stok, penambahan, atau penghapusan bahan baku langsung tercatat otomatis di Audit Log beserta pengguna dan waktunya.
+                Sistem mencatat setiap tambah, ubah, dan hapus bahan baku bersama nama petugas dan waktunya.
             </p>
         </div>
     </div>

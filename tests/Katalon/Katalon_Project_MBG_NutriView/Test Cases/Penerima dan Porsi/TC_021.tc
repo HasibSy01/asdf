@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Verifikasi bagian pemeriksaan kecukupan porsi batch tampil</description>
+   <name>TC_021</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>e65fec75-4b41-4953-a3d0-2ecc585aa41f</testCaseGuid>
+</TestCaseEntity>

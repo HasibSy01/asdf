@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Buka popup Tambah Menu Baru dan verifikasi input Porsi Besar dan Kecil</description>
+   <name>TC_008</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>bf0481c6-9a95-46e4-b868-4d3d4aee302f</testCaseGuid>
+</TestCaseEntity>

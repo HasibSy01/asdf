@@ -67,7 +67,7 @@
                 </div>
                 <h2 class="text-xl sm:text-2xl font-black text-[#000000]">Menu Hari Ini Belum Tersedia</h2>
                 <p class="text-xs sm:text-sm text-[#666666] max-w-md mx-auto leading-relaxed">
-                    Menu makanan bergizi untuk hari ini sedang dalam proses penyusunan atau validasi gizi oleh Satuan Pelayanan Pemenuhan Gizi (SPPG) Ujung Lare. Silakan periksa kembali beberapa saat lagi.
+                    Tim SPPG Ujung Lare sedang menyusun dan memvalidasi menu hari ini. Cek lagi beberapa saat nanti.
                 </p>
             </div>
         @else
@@ -172,7 +172,7 @@
                                 </span>
                                 <div class="text-xs font-extrabold text-[#000000]">Pindai QR Info Menu</div>
                                 <p class="text-[11px] text-[#666666] leading-snug">
-                                    Akses langsung rincian gizi &amp; ketertelusuran bahan baku melalui ponsel.
+                                    Pindai untuk melihat nilai gizi dan asal bahan baku dari ponsel.
                                 </p>
                             </div>
                         </div>
@@ -371,8 +371,8 @@
             <section class="bg-[#FFFFFF] border border-[#164863]/10 p-6 sm:p-7 rounded-[24px] shadow-sm space-y-4">
                 <div class="flex items-center justify-between flex-wrap gap-2">
                     <div>
-                        <h3 class="text-base sm:text-lg font-black text-[#000000]">Transparansi Bahan Baku Penyusun Makanan</h3>
-                        <p class="text-xs text-[#666666]">Ketertelusuran lot bahan baku dan pemasok sesuai standar keamanan pangan</p>
+                        <h3 class="text-base sm:text-lg font-black text-[#000000]">Bahan Baku Makanan</h3>
+                        <p class="text-xs text-[#666666]">Daftar bahan, kode lot, dan pemasok yang dipakai dapur SPPG</p>
                     </div>
                 </div>
 
@@ -394,7 +394,7 @@
                         </div>
                     @empty
                         <div class="p-4 bg-[#F7F6F2] border border-[#164863]/12 rounded-2xl text-xs text-[#666666] col-span-full">
-                            Komposisi bahan baku sedang diperbarui oleh pengelola dapur.
+                            Pengelola dapur sedang memperbarui daftar bahan baku.
                         </div>
                     @endforelse
                 </div>

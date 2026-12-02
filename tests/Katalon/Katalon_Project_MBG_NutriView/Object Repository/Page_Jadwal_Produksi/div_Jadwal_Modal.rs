@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for div_Jadwal_Modal</description>
+   <name>div_Jadwal_Modal</name>
+   <tag></tag>
+   <elementGuidId>8f1968b1-c4e3-4c6d-b16a-fd069c15ed2b</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;jadwal-modal&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#jadwal-modal</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>div</value>
+      <webElementGuid>f8706ba0-caa1-43a2-8827-9ae9feb1913b</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;jadwal-modal&apos;]</value>
+      <webElementGuid>a936827d-b883-4b6c-b139-5dde2784b185</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

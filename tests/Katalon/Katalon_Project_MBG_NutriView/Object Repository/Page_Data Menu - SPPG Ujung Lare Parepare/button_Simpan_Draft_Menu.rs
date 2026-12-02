@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for button_Simpan_Draft_Menu</description>
+   <name>button_Simpan_Draft_Menu</name>
+   <tag></tag>
+   <elementGuidId>17f5da7c-59b5-444f-89bd-a1dd22533649</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;btn-menu-simpan&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#btn-menu-simpan</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>button</value>
+      <webElementGuid>4737a7cc-1c03-4ed9-8577-b426df68648b</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;btn-menu-simpan&apos;]</value>
+      <webElementGuid>154ef69d-d74e-4b6f-8b22-392b348c6da4</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

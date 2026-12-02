@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Mulai_Jadwal</description>
+   <name>input_Mulai_Jadwal</name>
+   <tag></tag>
+   <elementGuidId>7729decb-8982-4efe-bc4c-ade85fcef8ff</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-mulai&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-mulai</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>d28feb62-2dc0-4ffe-9cb0-4b4cbd8029ee</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-mulai&apos;]</value>
+      <webElementGuid>e6e02642-d568-4c95-a629-f1bab06e392c</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

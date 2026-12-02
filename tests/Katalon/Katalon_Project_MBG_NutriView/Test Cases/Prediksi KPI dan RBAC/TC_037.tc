@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Buka modal Tambah Pengguna baru di halaman RBAC</description>
+   <name>TC_037</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>6f565d7d-842c-4118-b841-382bb21914cf</testCaseGuid>
+</TestCaseEntity>

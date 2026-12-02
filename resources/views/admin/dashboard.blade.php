@@ -215,7 +215,7 @@
                 Penerima dan Porsi
             </a>
             <a href="{{ route('admin.jadwal.index') }}" class="btn btn-secondary">
-                Jadwal Produksi
+                Jadwal &amp; Tahap
             </a>
             <a href="{{ route('admin.prediksi.index') }}" class="btn btn-secondary">
                 Prediksi Risiko

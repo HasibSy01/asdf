@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Gizi_Protein</description>
+   <name>input_Gizi_Protein</name>
+   <tag></tag>
+   <elementGuidId>3400337a-1b70-4e60-8f39-a2af46dc924d</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-gizi-protein&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-gizi-protein</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>d38ac504-3f3c-4fd5-8ad0-e7ddf986ab1c</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-gizi-protein&apos;]</value>
+      <webElementGuid>ecb2bf1b-efe6-4704-b558-f1e35cb13b7f</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

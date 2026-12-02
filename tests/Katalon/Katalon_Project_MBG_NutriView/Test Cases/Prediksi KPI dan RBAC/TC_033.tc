@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Buka halaman Prediksi Risiko dan verifikasi kartu prediksi Random Forest</description>
+   <name>TC_033</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>5150e4f7-be27-48a8-843d-3f207e9baefb</testCaseGuid>
+</TestCaseEntity>

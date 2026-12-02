@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for div_Menu_Modal</description>
+   <name>div_Menu_Modal</name>
+   <tag></tag>
+   <elementGuidId>85ae1c71-a4d6-4475-bebb-26e03ba6dec8</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;menu-modal&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#menu-modal</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>div</value>
+      <webElementGuid>2b7d7def-e304-4069-a552-0a582f9ceabd</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;menu-modal&apos;]</value>
+      <webElementGuid>e2fa1e32-ed63-49a0-b758-b35edd9437bc</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

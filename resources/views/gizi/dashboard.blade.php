@@ -185,7 +185,7 @@
             <div class="space-y-2">
                 <h3 class="text-xs font-bold text-white">Prediksi Risiko &amp; KPI Mingguan &middot; hanya lihat</h3>
                 <p class="text-[11px] text-slate-300 leading-relaxed">
-                    Pantau prediksi kelayakan konsumsi Random Forest pra-distribusi per titik antar, serta rekapitulasi 7 indikator KPI Mingguan (1x seminggu) secara terpisah.
+                    Pantau prediksi kelayakan konsumsi per titik antar dan rekap 7 indikator KPI Mingguan (1x seminggu).
                 </p>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -202,7 +202,7 @@
         <div class="bg-[#131f38] border border-[#1f3056] p-5 rounded-2xl space-y-2">
             <h3 class="text-xs font-bold text-white">Cakupan tabel TKPI aktif</h3>
             <p class="text-[11px] text-slate-300 leading-relaxed">
-                Tersedia <strong>{{ $dataGiziList->count() }} bahan rujukan</strong> tersimpan. Pastikan nama bahan di Master Data Gizi cocok dengan nama Bahan Baku pada menu agar perhitungan otomatis berjalan akurat.
+                Tersedia <strong>{{ $dataGiziList->count() }} bahan rujukan</strong>. Samakan nama bahan di Master Data Gizi dengan nama Bahan Baku pada menu agar estimasi gizi cocok.
             </p>
         </div>
     </div>

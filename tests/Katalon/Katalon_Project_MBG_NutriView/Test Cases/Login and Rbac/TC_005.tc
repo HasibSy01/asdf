@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Toggle lihat kata sandi dan petunjuk lupa sandi di halaman Login</description>
+   <name>TC_005</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>91538b36-c7af-4bfe-ac35-15d5bf713082</testCaseGuid>
+</TestCaseEntity>

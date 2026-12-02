@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Gizi_Lemak</description>
+   <name>input_Gizi_Lemak</name>
+   <tag></tag>
+   <elementGuidId>dbcec9d3-a90f-4a79-97e7-ef5b49053690</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-gizi-lemak&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-gizi-lemak</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>060cf027-650d-4e7f-a1ab-5240492457c8</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-gizi-lemak&apos;]</value>
+      <webElementGuid>10a6ec7c-c62e-45e8-a2cf-bfc908f1f6ce</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

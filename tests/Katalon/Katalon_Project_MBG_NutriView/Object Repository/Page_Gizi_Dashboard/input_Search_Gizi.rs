@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Search_Gizi</description>
+   <name>input_Search_Gizi</name>
+   <tag></tag>
+   <elementGuidId>18961414-6de5-4db6-a8c5-534293e46721</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//input[@name=&apos;search&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>input[name=&apos;search&apos;]</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>909dfdd7-5b4e-4487-a0ce-a6a8c564748e</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//input[@name=&apos;search&apos;]</value>
+      <webElementGuid>ea9aaadd-15cf-49c7-a7ee-fb7ea8fdb536</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

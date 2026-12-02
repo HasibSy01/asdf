@@ -36,8 +36,8 @@
         </div>
     </div>
 
-    <!-- Filter Menu & Batch -->
-    <form method="GET" action="{{ route('admin.prediksi.index') }}" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+    <!-- Filter Menu -->
+    <form method="GET" action="{{ route('admin.prediksi.index') }}" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
         <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1.5">Menu &amp; Tanggal Penyajian</label>
             <select name="menu_id" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none">
@@ -45,14 +45,6 @@
                     <option value="{{ $m->id }}" {{ $activeMenu && $activeMenu->id === $m->id ? 'selected' : '' }}>
                         {{ $m->nama_menu }} &middot; {{ optional($m->tanggal_penyajian)->format('d M Y') }}
                     </option>
-                @endforeach
-            </select>
-        </div>
-        <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Batch Produksi</label>
-            <select name="batch_no" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none">
-                @foreach(['Tahap 1', 'Tahap 2', 'Tahap 3'] as $bOption)
-                    <option value="{{ $bOption }}" {{ $batchNo === $bOption ? 'selected' : '' }}>{{ $bOption }}</option>
                 @endforeach
             </select>
         </div>
@@ -67,7 +59,7 @@
         <div class="p-5 bg-amber-950/30 border border-amber-700/60 rounded-2xl space-y-1">
             <h3 class="text-sm font-bold text-amber-300">Data Waktu Belum Lengkap untuk Prediksi</h3>
             <p class="text-xs text-amber-200 leading-relaxed">
-                Tahap pengemasan dan waktu matang makanan untuk <strong>{{ $activeMenu?->nama_menu ?? 'menu terpilih' }} ({{ $batchNo }})</strong> belum tercatat selesai. Silakan catat waktu aktual di halaman <a href="{{ route('admin.tahap.index', ['menu_id' => $activeMenu?->id, 'batch_no' => $batchNo]) }}" class="underline text-white">Pencatatan Tahap</a>.
+                Tahap pengemasan dan waktu matang makanan untuk <strong>{{ $activeMenu?->nama_menu ?? 'menu terpilih' }}</strong> belum tercatat selesai. Catat waktu aktual di halaman <a href="{{ route('admin.jadwal.index', ['menu_id' => $activeMenu?->id]) }}" class="underline text-white">Jadwal &amp; Tahap</a>.
             </p>
         </div>
     @endif
@@ -75,7 +67,7 @@
     <!-- 3 Top Summary Cards -->
     <div class="grid-3">
         <div class="stat-card">
-            <div class="stat-label">Status Prediksi Utama ({{ $batchNo }})</div>
+            <div class="stat-label">Status Prediksi Utama</div>
             <div class="stat-value">{{ $prediksi?->kelas_prediksi ?? 'Menunggu' }}</div>
             <div class="stat-sub">
                 {{ $activeMenu?->nama_menu ?? 'Belum ada menu terpilih' }}
@@ -105,7 +97,7 @@
             <div>
                 <h2 class="text-sm font-bold text-white">Evaluasi Risiko Pra-Distribusi per Titik Pengantaran</h2>
                 <p class="text-xs text-slate-400 mt-0.5">
-                    Dijalankan otomatis setiap kali tahap pengemasan selesai dicatat, sebelum armada berangkat ke sekolah.
+                    Prediksi berjalan setiap tahap pengemasan selesai dicatat, sebelum armada berangkat ke sekolah.
                 </p>
             </div>
             @if($prediksi && $prediksi->kelas_prediksi)

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for select_Filter_Batch</description>
+   <name>select_Filter_Batch</name>
+   <tag></tag>
+   <elementGuidId>a809b981-e94e-422a-87b2-bc5297316784</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//select[@name=&apos;batch_no&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>select[name=&apos;batch_no&apos;]</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>select</value>
+      <webElementGuid>9c55c179-29aa-44ed-bc48-f810e5384200</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//select[@name=&apos;batch_no&apos;]</value>
+      <webElementGuid>0d160a4d-46aa-46b5-96bc-6f704c452892</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

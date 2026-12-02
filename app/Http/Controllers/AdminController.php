@@ -114,7 +114,7 @@ class AdminController extends Controller
         $validated = $request->validate([
             'nama_menu' => 'required|string|max:255',
             'tanggal_penyajian' => 'required|date',
-            'jenis_makanan' => 'required|string',
+            'jenis_makanan' => 'nullable|string',
             'ukuran_porsi_gram' => 'nullable|numeric|min:50',
             'ukuran_porsi_besar_gram' => 'nullable|numeric|min:50',
             'ukuran_porsi_kecil_gram' => 'nullable|numeric|min:50',
@@ -151,7 +151,7 @@ class AdminController extends Controller
         $menuData = [
             'nama_menu' => $validated['nama_menu'],
             'tanggal_penyajian' => $validated['tanggal_penyajian'],
-            'jenis_makanan' => $validated['jenis_makanan'],
+            'jenis_makanan' => $validated['jenis_makanan'] ?? 'Makanan lengkap',
             'ukuran_porsi_gram' => $gramBesar,
             'ukuran_porsi_besar_gram' => $gramBesar,
             'ukuran_porsi_kecil_gram' => $gramKecil,
@@ -183,7 +183,7 @@ class AdminController extends Controller
         $validated = $request->validate([
             'nama_menu' => 'required|string|max:255',
             'tanggal_penyajian' => 'required|date',
-            'jenis_makanan' => 'required|string',
+            'jenis_makanan' => 'nullable|string',
             'ukuran_porsi_gram' => 'nullable|numeric|min:50',
             'ukuran_porsi_besar_gram' => 'nullable|numeric|min:50',
             'ukuran_porsi_kecil_gram' => 'nullable|numeric|min:50',
@@ -220,7 +220,7 @@ class AdminController extends Controller
         $menuData = [
             'nama_menu' => $validated['nama_menu'],
             'tanggal_penyajian' => $validated['tanggal_penyajian'],
-            'jenis_makanan' => $validated['jenis_makanan'],
+            'jenis_makanan' => $validated['jenis_makanan'] ?? 'Makanan lengkap',
             'ukuran_porsi_gram' => $gramBesar,
             'ukuran_porsi_besar_gram' => $gramBesar,
             'ukuran_porsi_kecil_gram' => $gramKecil,
@@ -511,9 +511,20 @@ class AdminController extends Controller
         return redirect()->route('admin.penerima.index')->with('success', 'Kelompok penerima berhasil dihapus.');
     }
 
-    // --- JADWAL PRODUKSI ---
-    public function jadwalProduksi(Request $request)
+    // --- JADWAL PRODUKSI & PENCATATAN TAHAP (TERPADU) ---
+    private function buildJadwalTahapData(Request $request): array
     {
+        $today = Carbon::today();
+        $menus = Menu::with('kelompokPenerima')->orderByDesc('tanggal_penyajian')->get();
+        $kelompoks = KelompokPenerima::all();
+
+        $activeMenu = $request->filled('menu_id')
+            ? Menu::with(['menuBahans.bahanBaku', 'kelompokPenerima'])->find($request->menu_id)
+            : (Menu::with(['menuBahans.bahanBaku', 'kelompokPenerima'])->whereDate('tanggal_penyajian', $today)->first()
+                ?? Menu::with(['menuBahans.bahanBaku', 'kelompokPenerima'])->latest()->first());
+
+        $batchNo = $request->input('batch_no', 'Tahap 1');
+
         $query = JadwalProduksi::with(['menu', 'kelompokPenerima']);
         if ($request->filled('tanggal')) {
             $query->whereDate('tanggal', $request->tanggal);
@@ -521,11 +532,10 @@ class AdminController extends Controller
         if ($request->filled('batch_no')) {
             $query->where('batch_no', $request->batch_no);
         }
-
+        if ($request->filled('menu_id')) {
+            $query->where('menu_id', $request->menu_id);
+        }
         $jadwalList = $query->orderBy('tanggal', 'desc')->orderBy('waktu_mulai_rencana')->get();
-        $menus = Menu::orderByDesc('tanggal_penyajian')->get();
-        $kelompoks = KelompokPenerima::all();
-        $editingJadwal = $request->filled('edit') ? JadwalProduksi::find($request->edit) : null;
 
         // Deteksi ID jadwal yang beririsan untuk petugas sama
         $bentrokIds = [];
@@ -545,7 +555,39 @@ class AdminController extends Controller
         }
         $bentrokIds = array_unique($bentrokIds);
 
-        return view('admin.jadwal.index', compact('jadwalList', 'menus', 'kelompoks', 'editingJadwal', 'bentrokIds'));
+        $alurs = collect();
+        $titiks = collect();
+        if ($activeMenu) {
+            $alurs = AlurOperasional::where('menu_id', $activeMenu->id)
+                ->where('batch_no', $batchNo)
+                ->get()
+                ->keyBy('tahap');
+            $alurDist = $alurs->get('pengantaran');
+            if ($alurDist) {
+                $titiks = PengantaranTitik::where('alur_operasional_id', $alurDist->id)
+                    ->with('kelompokPenerima')
+                    ->get();
+            }
+        }
+
+        $editingJadwal = $request->filled('edit') ? JadwalProduksi::find($request->edit) : null;
+
+        return compact(
+            'jadwalList',
+            'menus',
+            'kelompoks',
+            'editingJadwal',
+            'bentrokIds',
+            'activeMenu',
+            'batchNo',
+            'alurs',
+            'titiks'
+        );
+    }
+
+    public function jadwalProduksi(Request $request)
+    {
+        return view('admin.jadwal.index', $this->buildJadwalTahapData($request));
     }
 
     public function storeJadwal(Request $request)
@@ -553,7 +595,7 @@ class AdminController extends Controller
         $validated = $request->validate([
             'menu_id' => 'required|exists:menus,id',
             'kelompok_penerima_id' => 'required|exists:kelompok_penerimas,id',
-            'batch_no' => 'required|string',
+            'batch_no' => 'nullable|string',
             'tanggal' => 'required|date',
             'tahap' => 'required|string',
             'waktu_mulai_rencana' => 'required',
@@ -571,6 +613,7 @@ class AdminController extends Controller
             return back()->withInput()->with('error', "Jadwal bentrok: Petugas '{$validated['petugas_rencana']}' sudah dialokasikan pada tahap '{$bentrok->tahap}' ({$bentrok->waktu_mulai_rencana} - {$bentrok->waktu_selesai_rencana}).");
         }
 
+        $validated['batch_no'] = $validated['batch_no'] ?? 'Tahap 1';
         $validated['waktu_mulai_rencana'] = $newMulai;
         $validated['waktu_selesai_rencana'] = $newSelesai;
         if (!empty($validated['target_tiba']) && strlen($validated['target_tiba']) === 5) {
@@ -591,7 +634,7 @@ class AdminController extends Controller
         $validated = $request->validate([
             'menu_id' => 'required|exists:menus,id',
             'kelompok_penerima_id' => 'required|exists:kelompok_penerimas,id',
-            'batch_no' => 'required|string',
+            'batch_no' => 'nullable|string',
             'tanggal' => 'required|date',
             'tahap' => 'required|string',
             'waktu_mulai_rencana' => 'required',
@@ -609,6 +652,7 @@ class AdminController extends Controller
             return back()->withInput()->with('error', "Jadwal bentrok: Petugas '{$validated['petugas_rencana']}' sudah dialokasikan pada tahap '{$bentrok->tahap}' ({$bentrok->waktu_mulai_rencana} - {$bentrok->waktu_selesai_rencana}).");
         }
 
+        $validated['batch_no'] = $validated['batch_no'] ?? 'Tahap 1';
         $validated['waktu_mulai_rencana'] = $newMulai;
         $validated['waktu_selesai_rencana'] = $newSelesai;
         if (!empty($validated['target_tiba']) && strlen($validated['target_tiba']) === 5) {
@@ -632,50 +676,10 @@ class AdminController extends Controller
         return redirect()->route('admin.jadwal.index')->with('success', 'Jadwal produksi berhasil dihapus.');
     }
 
-    // --- PENCATATAN TAHAP ---
+    // --- PENCATATAN TAHAP (MENGGUNAKAN HALAMAN TERPADU JADWAL & TAHAP) ---
     public function pencatatanTahap(Request $request)
     {
-        $today = Carbon::today();
-        $menus = Menu::with('kelompokPenerima')->orderByDesc('tanggal_penyajian')->get();
-        $kelompoks = KelompokPenerima::all();
-
-        $activeMenu = $request->filled('menu_id')
-            ? Menu::with(['menuBahans.bahanBaku', 'kelompokPenerima'])->find($request->menu_id)
-            : (Menu::with(['menuBahans.bahanBaku', 'kelompokPenerima'])->whereDate('tanggal_penyajian', $today)->first()
-                ?? Menu::with(['menuBahans.bahanBaku', 'kelompokPenerima'])->latest()->first());
-
-        $batchNo = $request->input('batch_no', 'Tahap 1');
-        $alurs = collect();
-        $titiks = collect();
-        $jadwalList = collect();
-
-        if ($activeMenu) {
-            $alurs = AlurOperasional::where('menu_id', $activeMenu->id)
-                ->where('batch_no', $batchNo)
-                ->get()
-                ->keyBy('tahap');
-            $alurDist = $alurs->get('pengantaran');
-            if ($alurDist) {
-                $titiks = PengantaranTitik::where('alur_operasional_id', $alurDist->id)->with('kelompokPenerima')->get();
-            }
-            $jadwalList = JadwalProduksi::where('menu_id', $activeMenu->id)
-                ->where('batch_no', $batchNo)
-                ->orderBy('waktu_mulai_rencana')
-                ->get();
-        }
-
-        $bahanList = BahanBaku::orderBy('tanggal_kedaluwarsa')->get();
-
-        return view('admin.tahap.index', compact(
-            'menus',
-            'kelompoks',
-            'activeMenu',
-            'batchNo',
-            'alurs',
-            'titiks',
-            'jadwalList',
-            'bahanList'
-        ));
+        return view('admin.jadwal.index', $this->buildJadwalTahapData($request));
     }
 
     public function storeTahap(Request $request)

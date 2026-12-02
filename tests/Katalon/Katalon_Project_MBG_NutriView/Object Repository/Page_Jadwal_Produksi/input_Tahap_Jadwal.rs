@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Tahap_Jadwal</description>
+   <name>input_Tahap_Jadwal</name>
+   <tag></tag>
+   <elementGuidId>7f67e1fe-492f-4ed9-ac69-5a210a00b5e6</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-tahap&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-tahap</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>873d2cf7-2f17-4f95-b4f4-5017af032682</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-tahap&apos;]</value>
+      <webElementGuid>babb3a65-ee17-424c-8e28-a3085ac19742</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for button_Porsi_Kecil</description>
+   <name>button_Porsi_Kecil</name>
+   <tag></tag>
+   <elementGuidId>4be4b9ba-8ae8-4e6b-a673-ce78687ae179</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;btn-porsi-kecil&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#btn-porsi-kecil</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>button</value>
+      <webElementGuid>2713037c-6bc4-4f7c-8e9d-a1e60c738758</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;btn-porsi-kecil&apos;]</value>
+      <webElementGuid>cbd8a15b-29ec-40e8-b89b-d2041df98403</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

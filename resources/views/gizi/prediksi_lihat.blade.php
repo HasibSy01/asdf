@@ -27,20 +27,13 @@
     </div>
 
     <!-- Filter Selector -->
-    <form method="GET" action="{{ route('gizi.prediksi.lihat') }}" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <form method="GET" action="{{ route('gizi.prediksi.lihat') }}" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
             <select name="menu_id" onchange="this.form.submit()" class="w-full px-4 py-3 bg-[#131f38] border border-[#1f3056] rounded-xl text-xs text-white focus:outline-none">
                 @foreach($menus as $m)
                     <option value="{{ $m->id }}" {{ $activeMenu && $activeMenu->id === $m->id ? 'selected' : '' }}>
                         {{ $m->nama_menu }} &middot; {{ optional($m->tanggal_penyajian)->format('d M Y') }}
                     </option>
-                @endforeach
-            </select>
-        </div>
-        <div>
-            <select name="batch_no" onchange="this.form.submit()" class="w-full px-4 py-3 bg-[#131f38] border border-[#1f3056] rounded-xl text-xs text-white focus:outline-none">
-                @foreach(['Tahap 1', 'Tahap 2', 'Tahap 3'] as $bOpt)
-                    <option value="{{ $bOpt }}" {{ $batchNo === $bOpt ? 'selected' : '' }}>{{ $bOpt }}</option>
                 @endforeach
             </select>
         </div>
@@ -53,7 +46,7 @@
     <!-- 3 Stat Cards -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div class="bg-[#131f38] border border-[#1f3056] p-6 rounded-2xl">
-            <div class="text-xs font-semibold text-slate-400">Kelas Prediksi ({{ $batchNo }})</div>
+            <div class="text-xs font-semibold text-slate-400">Kelas Prediksi</div>
             <div class="text-4xl font-extrabold text-white mt-2">{{ $prediksi?->kelas_prediksi ?? 'Menunggu' }}</div>
             <div class="text-[11px] text-slate-400 mt-2">{{ $activeMenu?->nama_menu ?? '-' }}</div>
         </div>

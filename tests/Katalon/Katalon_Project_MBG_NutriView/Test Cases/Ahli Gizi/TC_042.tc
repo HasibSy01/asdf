@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Buka halaman Hitung dan Validasi dan simpan gizi keseluruhan Porsi Kecil dan Besar</description>
+   <name>TC_042</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>aced2a58-3deb-4f13-9d18-c6dea80e614f</testCaseGuid>
+</TestCaseEntity>

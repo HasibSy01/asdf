@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Nama_Bahan</description>
+   <name>input_Nama_Bahan</name>
+   <tag></tag>
+   <elementGuidId>1bc27788-48da-404e-8f82-08f9a688d7dd</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-nama&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-nama</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>b83adef5-9409-4abd-a12c-4b07b4111740</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-nama&apos;]</value>
+      <webElementGuid>cd343db5-03db-41a7-a571-3bb9c281d084</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

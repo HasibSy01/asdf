@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Buka popup Tambah Rencana Jadwal dan klik Pakai Jam Sekarang WITA</description>
+   <name>TC_024</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>80c02812-fdad-4dbb-a1bc-7d57de3baff8</testCaseGuid>
+</TestCaseEntity>

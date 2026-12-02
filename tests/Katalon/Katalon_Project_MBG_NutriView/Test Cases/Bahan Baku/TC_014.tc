@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Pencarian bahan baku berdasarkan nama bahan</description>
+   <name>TC_014</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>457bb523-8071-40db-a1cd-eb9dc5366dd2</testCaseGuid>
+</TestCaseEntity>

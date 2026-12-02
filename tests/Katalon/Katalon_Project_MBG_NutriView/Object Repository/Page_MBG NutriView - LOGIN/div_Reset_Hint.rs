@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for div_Reset_Hint</description>
+   <name>div_Reset_Hint</name>
+   <tag></tag>
+   <elementGuidId>1584d76b-4eb9-436d-87d2-e7d938e71e3e</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;reset-hint&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#reset-hint</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>div</value>
+      <webElementGuid>eeedebf2-4d03-4808-bd94-f1ff0f397c43</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;reset-hint&apos;]</value>
+      <webElementGuid>abe7b383-2c58-4eef-a0b3-302cac44e94c</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

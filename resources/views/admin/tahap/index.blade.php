@@ -26,7 +26,7 @@
         <div>
             <h1 class="text-2xl font-bold text-white tracking-tight">Pencatatan Tahap</h1>
             <p class="text-xs text-slate-400 mt-1">
-                Klik tombol <strong>Mulai</strong> atau <strong>Selesai Sekarang</strong> pada tabel untuk mencatat jam aktual &amp; menghitung durasi otomatis tanpa ketik manual.
+                Klik <strong>Mulai</strong> atau <strong>Selesai Sekarang</strong> untuk merekam jam WITA dan menghitung durasi kerja tiap tahap.
             </p>
         </div>
 
@@ -50,7 +50,7 @@
         <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1.5">Batch</label>
             <select name="batch_no" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none">
-                @foreach(['Tahap 1', 'Tahap 2', 'Tahap 3'] as $bOpt)
+                @foreach(['Tahap 1', 'Tahap 2'] as $bOpt)
                     <option value="{{ $bOpt }}" {{ $batchNo === $bOpt ? 'selected' : '' }}>{{ $bOpt }}</option>
                 @endforeach
             </select>
@@ -86,7 +86,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
                 <h2 class="text-sm font-bold text-white">Pencatatan Cepat Waktu Tahapan ({{ $batchNo }})</h2>
-                <p class="text-xs text-slate-400 mt-0.5">Tekan tombol aksi pada setiap tahapan agar sistem langsung merekam jam real-time &amp; menghitung durasi otomatis</p>
+                <p class="text-xs text-slate-400 mt-0.5">Tekan tombol aksi di tiap baris untuk merekam jam WITA dan durasi kerja</p>
             </div>
             <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0f182c] border border-[#2a3d69] text-xs font-mono font-bold text-white whitespace-nowrap">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -209,7 +209,7 @@
         </div>
 
         <p class="text-[11px] text-slate-400">
-            Cukup klik <strong>Mulai</strong> saat tahapan dimulai lalu klik <strong>Selesai Sekarang</strong> saat rampung (atau langsung klik <strong>Selesai Sekarang</strong> untuk otomatis melanjutkan dari waktu selesai tahap sebelumnya).
+            Klik <strong>Mulai</strong> saat tahap dimulai, lalu <strong>Selesai Sekarang</strong> saat rampung. Jika langsung klik <strong>Selesai Sekarang</strong>, jam mulai melanjutkan waktu selesai tahap sebelumnya.
         </p>
     </div>
 

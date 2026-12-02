@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Tambah bahan baku baru melalui popup modal tanpa input kode lot</description>
+   <name>TC_016</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>4ea6533b-dcf7-42ff-b1e3-0f1f231879c9</testCaseGuid>
+</TestCaseEntity>

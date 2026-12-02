@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Verifikasi input alokasi Porsi Besar dan Porsi Kecil pada Penerima</description>
+   <name>TC_020</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>6878bc52-d10d-42f5-8356-800fc1fc21cb</testCaseGuid>
+</TestCaseEntity>

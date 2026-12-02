@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Supplier_Bahan</description>
+   <name>input_Supplier_Bahan</name>
+   <tag></tag>
+   <elementGuidId>68be2206-52d8-4ae7-afd8-491380278bb9</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-supplier&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-supplier</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>5f0bc075-8033-4765-a585-ac04e9b5dda8</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-supplier&apos;]</value>
+      <webElementGuid>840f3a81-524a-4996-a605-ec3f6c7f8bcd</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

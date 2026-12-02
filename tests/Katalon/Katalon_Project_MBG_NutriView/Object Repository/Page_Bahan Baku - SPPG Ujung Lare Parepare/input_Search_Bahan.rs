@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Search_Bahan</description>
+   <name>input_Search_Bahan</name>
+   <tag></tag>
+   <elementGuidId>7eed65ad-7f41-4911-a8e0-ca90be39f7fe</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//input[@name=&apos;search&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>input[name=&apos;search&apos;]</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>63396521-a126-4249-a306-663f53694746</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//input[@name=&apos;search&apos;]</value>
+      <webElementGuid>e542a94f-44e2-4f90-82c2-4d6e71eac7ad</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

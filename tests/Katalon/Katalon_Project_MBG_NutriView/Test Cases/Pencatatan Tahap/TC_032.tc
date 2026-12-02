@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Navigasi ke halaman Prediksi Risiko dari Pencatatan Tahap</description>
+   <name>TC_032</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>de7271c2-ce47-4980-bd1d-508d289eb1a1</testCaseGuid>
+</TestCaseEntity>

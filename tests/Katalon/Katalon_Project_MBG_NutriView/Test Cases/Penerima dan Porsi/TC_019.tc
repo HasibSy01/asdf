@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Buka halaman Penerima dan Porsi dan verifikasi ringkasan porsi</description>
+   <name>TC_019</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>a63903da-d0f8-47a7-9bbc-8e157ccb955d</testCaseGuid>
+</TestCaseEntity>

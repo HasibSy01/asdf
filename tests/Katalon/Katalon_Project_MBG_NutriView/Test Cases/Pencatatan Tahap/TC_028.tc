@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Buka Pencatatan Tahap dan verifikasi jam real-time WITA tampil</description>
+   <name>TC_028</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>d07188b4-c58c-4cc2-b2b0-446ad8d743cf</testCaseGuid>
+</TestCaseEntity>

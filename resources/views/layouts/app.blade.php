@@ -139,11 +139,8 @@
                         <a href="{{ route('admin.penerima.index') }}" class="nav-item {{ request()->routeIs('admin.penerima.*') ? 'active' : '' }}">
                             Penerima dan Porsi
                         </a>
-                        <a href="{{ route('admin.jadwal.index') }}" class="nav-item {{ request()->routeIs('admin.jadwal.*') ? 'active' : '' }}">
-                            Jadwal Produksi
-                        </a>
-                        <a href="{{ route('admin.tahap.index') }}" class="nav-item {{ request()->routeIs('admin.tahap.*') ? 'active' : '' }}">
-                            Pencatatan Tahap
+                        <a href="{{ route('admin.jadwal.index') }}" class="nav-item {{ request()->routeIs('admin.jadwal.*') || request()->routeIs('admin.tahap.*') ? 'active' : '' }}">
+                            Jadwal &amp; Tahap
                         </a>
                         <a href="{{ route('admin.prediksi.index') }}" class="nav-item {{ request()->routeIs('admin.prediksi.*') ? 'active' : '' }}">
                             Prediksi Risiko
@@ -162,7 +159,7 @@
                             Hitung &amp; Validasi
                         </a>
                         <a href="{{ route('gizi.menu.lihat') }}" class="nav-item {{ request()->routeIs('gizi.menu.lihat') ? 'active' : '' }}">
-                            Menu dan Bahan (lihat)
+                            Menu dan Bahan
                         </a>
                         <a href="{{ route('gizi.prediksi.lihat') }}" class="nav-item {{ request()->routeIs('gizi.prediksi.lihat') ? 'active' : '' }}">
                             Prediksi Risiko

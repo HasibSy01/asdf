@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Buka popup Notifikasi Revisi dari sidebar Admin</description>
+   <name>TC_038</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>3c5d4369-c62b-4953-9cae-03d62f15381e</testCaseGuid>
+</TestCaseEntity>

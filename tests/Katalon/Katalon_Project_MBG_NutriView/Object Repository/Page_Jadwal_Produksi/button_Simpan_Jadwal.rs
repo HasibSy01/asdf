@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for button_Simpan_Jadwal</description>
+   <name>button_Simpan_Jadwal</name>
+   <tag></tag>
+   <elementGuidId>b12e59c9-0505-4024-9db7-f97c31f5ae55</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;btn-submit-jadwal&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#btn-submit-jadwal</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>button</value>
+      <webElementGuid>f17a18d8-4680-483b-9a93-a3fa0e044105</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;btn-submit-jadwal&apos;]</value>
+      <webElementGuid>49881afc-4253-41d3-a2fb-acdf8627aa49</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

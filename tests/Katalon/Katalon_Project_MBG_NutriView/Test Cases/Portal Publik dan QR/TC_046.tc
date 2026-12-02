@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Verifikasi daftar Bahan Baku dan Kode QR tampil di Portal Publik</description>
+   <name>TC_046</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>adf7e802-ea26-463e-ae8d-d2f648655a1d</testCaseGuid>
+</TestCaseEntity>

@@ -34,7 +34,7 @@
                     {{ $message ?? 'Kode QR tidak dikenali atau tautan portal tidak valid.' }}
                 </p>
                 <p class="text-xs text-[#666666] mt-2 leading-relaxed">
-                    Pastikan Anda memindai kode QR resmi yang tertera pada kotak makanan atau lembar distribusi SPPG Ujung Lare.
+                    Pindai ulang kode QR resmi pada kotak makanan atau lembar distribusi SPPG Ujung Lare.
                 </p>
             </div>
 

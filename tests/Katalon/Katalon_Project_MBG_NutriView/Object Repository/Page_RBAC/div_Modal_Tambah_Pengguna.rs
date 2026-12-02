@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for div_Modal_Tambah_Pengguna</description>
+   <name>div_Modal_Tambah_Pengguna</name>
+   <tag></tag>
+   <elementGuidId>fb1c3ae6-78be-46ec-a722-e882959eade3</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;modal-tambah&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#modal-tambah</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>div</value>
+      <webElementGuid>64d2cf77-33fd-4d53-a3eb-9c135eb777f2</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;modal-tambah&apos;]</value>
+      <webElementGuid>b4cae091-ef83-4581-88b9-6e5b9aa0d7e3</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Deteksi bentrok jadwal ketika petugas sama dijadwalkan di jam beririsan</description>
+   <name>TC_026</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>6b306d14-521b-43c1-ad15-b857e824a904</testCaseGuid>
+</TestCaseEntity>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Buka popup Tambah Data Gizi Bahan dan simpan bahan rujukan baru</description>
+   <name>TC_041</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>efd02334-b510-4c06-86bf-bb95989826b1</testCaseGuid>
+</TestCaseEntity>

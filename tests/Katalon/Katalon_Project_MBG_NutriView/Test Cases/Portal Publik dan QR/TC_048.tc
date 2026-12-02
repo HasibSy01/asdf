@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Scan QR token tidak valid menampilkan peringatan Kode QR Tidak Dikenali</description>
+   <name>TC_048</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>4b9d5f81-adc9-493f-ab1a-43cdd956df1b</testCaseGuid>
+</TestCaseEntity>

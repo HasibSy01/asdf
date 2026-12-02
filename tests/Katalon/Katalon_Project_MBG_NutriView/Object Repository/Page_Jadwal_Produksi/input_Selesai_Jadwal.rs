@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Selesai_Jadwal</description>
+   <name>input_Selesai_Jadwal</name>
+   <tag></tag>
+   <elementGuidId>3f7bba7e-3ff5-42fc-9a23-77ff0cc12100</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-selesai&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-selesai</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>0bb9a9ab-c4ab-4c6e-8e43-4c905d39446a</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-selesai&apos;]</value>
+      <webElementGuid>530e27c3-d63e-48bb-93c1-df6b8ced02b7</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

@@ -40,9 +40,9 @@
                 <span class="inline-block px-3 py-1 rounded-full bg-[#5027EF]/10 text-[#5027EF] text-[11px] font-extrabold mb-2">
                     Transparansi Operasional SPPG
                 </span>
-                <h2 class="text-2xl sm:text-3xl font-black text-[#000000] tracking-tight">Ketertelusuran Alur Produksi &amp; Distribusi</h2>
+                <h2 class="text-2xl sm:text-3xl font-black text-[#000000] tracking-tight">Alur Produksi &amp; Distribusi</h2>
                 <p class="text-xs sm:text-sm text-[#666666] mt-1 leading-relaxed">
-                    Informasi terbuka mengenai rekam jejak waktu masak, pengemasan, hingga armada pengantaran tiba di sekolah.
+                    Catatan waktu masak, pengemasan, dan pengantaran makanan ke sekolah.
                 </p>
             </div>
         </div>
@@ -54,10 +54,10 @@
         @else
             @php
                 $tahapList = [
-                    'terima_bahan' => ['1', 'Penerimaan Bahan Baku', 'Memeriksa kualitas bahan, lot supplier, dan masa simpan.', '01:30 - 02:00 WITA'],
-                    'pengolahan' => ['2', 'Pengolahan Makanan (Memasak)', 'Proses memasak nasi, lauk pauk, dan sayur hingga matang sempurna.', '02:15 - 05:30 WITA'],
-                    'pengemasan' => ['3', 'Pemorsian & Pengemasan', 'Makanan dimasukkan ke wadah higienis tertutup sesuai gramasi AKG.', '05:45 - 06:30 WITA'],
-                    'pengantaran' => ['4', 'Pengantaran ke Sekolah Sasaran', 'Armada mengantar ke sekolah dengan batas konsumsi maksimal 4 jam.', '07:30 - 08:00 WITA'],
+                    'terima_bahan' => ['1', 'Penerimaan Bahan Baku', 'Petugas memeriksa mutu bahan, lot pemasok, dan tanggal kedaluwarsa.', '01:30 - 02:00 WITA'],
+                    'pengolahan' => ['2', 'Pengolahan Makanan (Memasak)', 'Tim dapur memasak nasi, lauk, dan sayur hingga matang.', '02:15 - 05:30 WITA'],
+                    'pengemasan' => ['3', 'Pemorsian & Pengemasan', 'Tim menata makanan ke wadah tertutup sesuai porsi Besar dan Kecil.', '05:45 - 06:30 WITA'],
+                    'pengantaran' => ['4', 'Pengantaran ke Sekolah Sasaran', 'Kurir mengantar makanan ke sekolah sebelum batas aman 4 jam.', '07:30 - 08:00 WITA'],
                 ];
                 $completedCount = collect($tahapList)->keys()->filter(function ($k) use ($alurs) {
                     $st = $alurs->get($k)?->status_tahap;
@@ -157,8 +157,8 @@
             <!-- Jadwal Produksi & Rencana Pengantaran Terkait -->
             <div class="bg-[#FFFFFF] border border-[#164863]/10 rounded-[26px] p-5 sm:p-7 shadow-sm space-y-4">
                 <div>
-                    <h2 class="text-base sm:text-lg font-black text-[#000000]">Jadwal Produksi &amp; Pengantaran Terencana</h2>
-                    <p class="text-xs text-[#666666] mt-0.5 leading-relaxed">Informasi read-only alokasi waktu produksi, target pengantaran sekolah sasaran, dan petugas penanggung jawab.</p>
+                    <h2 class="text-base sm:text-lg font-black text-[#000000]">Jadwal Produksi &amp; Pengantaran</h2>
+                    <p class="text-xs text-[#666666] mt-0.5 leading-relaxed">Rencana jam kerja dapur, target tiba di sekolah, dan petugas yang bertugas.</p>
                 </div>
 
                 @if(collect($jadwals)->isEmpty())

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for button_Notifikasi_Revisi</description>
+   <name>button_Notifikasi_Revisi</name>
+   <tag></tag>
+   <elementGuidId>556f1c7a-25d5-4c2d-be8f-12ebe928c1ed</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//button[@onclick=&apos;openRevisiNotifModal()&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>button[onclick=&apos;openRevisiNotifModal()&apos;]</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>button</value>
+      <webElementGuid>3de85573-66d7-4e03-9562-6507a27b7255</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//button[@onclick=&apos;openRevisiNotifModal()&apos;]</value>
+      <webElementGuid>47b17130-084a-4c08-9388-6b322203b518</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

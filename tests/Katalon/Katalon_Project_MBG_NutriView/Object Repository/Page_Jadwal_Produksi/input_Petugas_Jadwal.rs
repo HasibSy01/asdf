@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Petugas_Jadwal</description>
+   <name>input_Petugas_Jadwal</name>
+   <tag></tag>
+   <elementGuidId>8ba02c3c-27ce-4178-8f59-eb10c683b1ee</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-petugas&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-petugas</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>eb9fb60a-023a-47a2-8d46-c782859627c8</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-petugas&apos;]</value>
+      <webElementGuid>65d8d608-7691-4fa3-a507-9f91560a73bf</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

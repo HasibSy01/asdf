@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for div_Gizi_Modal</description>
+   <name>div_Gizi_Modal</name>
+   <tag></tag>
+   <elementGuidId>aefff160-6f46-48d1-9500-fa1b08b077b2</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;gizi-modal&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#gizi-modal</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>div</value>
+      <webElementGuid>681104d7-8060-4436-8816-17a3002e625f</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;gizi-modal&apos;]</value>
+      <webElementGuid>8898ee28-6804-4e0c-b3d2-eb340907cc8e</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Navigasi dari halaman Penerima dan Porsi ke Jadwal Produksi</description>
+   <name>TC_022</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>5a8f7722-4d30-4255-89a2-b398eb9f8a6e</testCaseGuid>
+</TestCaseEntity>

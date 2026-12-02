@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for input_Gizi_Energi</description>
+   <name>input_Gizi_Energi</name>
+   <tag></tag>
+   <elementGuidId>371adf80-acd7-4fe1-9e21-14d86be9b5f3</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-gizi-energi&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-gizi-energi</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>ecd7201d-64ce-4b96-a7fd-487f9e1754ef</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-gizi-energi&apos;]</value>
+      <webElementGuid>75e8dd39-c8cf-4264-a085-c94ee8ec1f76</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Buka halaman Manajemen Pengguna RBAC dan verifikasi daftar akun</description>
+   <name>TC_036</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>a55a7302-d1a9-4330-8aa0-0e57a399d45a</testCaseGuid>
+</TestCaseEntity>

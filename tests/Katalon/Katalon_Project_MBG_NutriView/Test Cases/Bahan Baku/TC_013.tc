@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Buka halaman Bahan Baku dan verifikasi daftar stok gudang</description>
+   <name>TC_013</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>e7605cfc-1c25-47c7-8469-96e4fc03beb5</testCaseGuid>
+</TestCaseEntity>

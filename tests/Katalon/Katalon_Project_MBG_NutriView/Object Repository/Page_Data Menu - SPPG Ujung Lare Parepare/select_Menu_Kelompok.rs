@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description>Spy-compatible object for select_Menu_Kelompok</description>
+   <name>select_Menu_Kelompok</name>
+   <tag></tag>
+   <elementGuidId>af468ffe-3bc0-405f-9bcb-543f4df37f1e</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id=&apos;input-menu-kelompok&apos;]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#input-menu-kelompok</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>false</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>select</value>
+      <webElementGuid>2be7bf69-a607-4183-9935-78a91720ad5a</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id=&apos;input-menu-kelompok&apos;]</value>
+      <webElementGuid>1a145f41-2136-45d6-aace-83e960d1bb72</webElementGuid>
+   </webElementProperties>
+</WebElementEntity>
