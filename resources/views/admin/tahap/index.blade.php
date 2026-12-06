@@ -4,6 +4,7 @@
 
 @section('content')
 @php
+    $canWriteJadwal = auth()->user()->canWriteModule('jadwal_tahap');
     $alurTerima = $alurs->get('terima_bahan');
     $alurOlah = $alurs->get('pengolahan');
     $alurKemas = $alurs->get('pengemasan');
@@ -152,6 +153,7 @@
                                 <div class="flex flex-wrap items-center gap-2">
                                     @if($activeMenu)
                                         @if($rowStatus === 'belum_mulai')
+                                            @if($canWriteJadwal)
                                             <form method="POST" action="{{ route('admin.tahap.quick') }}" class="inline">
                                                 @csrf
                                                 <input type="hidden" name="menu_id" value="{{ $activeMenu->id }}">
@@ -172,8 +174,12 @@
                                                     Selesai Sekarang
                                                 </button>
                                             </form>
+                                            @else
+                                            <span class="badge badge-warning">Belum mulai</span>
+                                            @endif
                                         @elseif($rowStatus === 'berlangsung')
                                             <span class="badge badge-info">Berlangsung</span>
+                                            @if($canWriteJadwal)
                                             <form method="POST" action="{{ route('admin.tahap.quick') }}" class="inline">
                                                 @csrf
                                                 <input type="hidden" name="menu_id" value="{{ $activeMenu->id }}">
@@ -184,10 +190,12 @@
                                                     ✓ Selesai Sekarang
                                                 </button>
                                             </form>
+                                            @endif
                                         @else
                                             <span class="badge {{ $rowStatus === 'terlambat' ? 'badge-danger' : 'badge-success' }}">
                                                 {{ $rowStatus === 'terlambat' ? 'Terlambat' : '✓ Selesai' }}
                                             </span>
+                                            @if($canWriteJadwal)
                                             <form method="POST" action="{{ route('admin.tahap.quick') }}" class="inline">
                                                 @csrf
                                                 <input type="hidden" name="menu_id" value="{{ $activeMenu->id }}">
@@ -198,6 +206,7 @@
                                                     Mulai Ulang
                                                 </button>
                                             </form>
+                                            @endif
                                         @endif
                                     @endif
                                 </div>
@@ -248,6 +257,7 @@
                                 <td class="py-3 px-4 font-mono">{{ $kr['dt'] ? $kr['dt']->format('H.i') . ' WITA' : 'Belum dicatat' }}</td>
                                 <td class="py-3 px-4 text-emerald-400 font-semibold font-mono">{{ $kr['dt'] ? $kr['dt']->copy()->addHours(4)->format('H.i') . ' WITA' : '--' }}</td>
                                 <td class="py-3 px-4">
+                                    @if($canWriteJadwal)
                                     <form method="POST" action="{{ route('admin.tahap.quick') }}" class="inline">
                                         @csrf
                                         <input type="hidden" name="menu_id" value="{{ $activeMenu->id }}">
@@ -259,6 +269,9 @@
                                             {{ $kr['dt'] ? 'Perbarui Sekarang' : 'Matang Sekarang' }}
                                         </button>
                                     </form>
+                                    @else
+                                    <span class="badge badge-info">Baca</span>
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach
@@ -391,9 +404,13 @@
                                         </select>
                                     </td>
                                     <td class="py-3 px-4">
+                                        @if($canWriteJadwal)
                                         <button type="submit" class="px-3 py-1.5 bg-[#192748] hover:bg-[#20335e] border border-[#2a3d69] text-white text-[11px] font-semibold rounded-lg cursor-pointer">
                                             Simpan
                                         </button>
+                                        @else
+                                        <span class="badge badge-info">Baca</span>
+                                        @endif
                                     </td>
                                 </tr>
                             </form>

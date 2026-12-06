@@ -4,6 +4,7 @@
 
 @section('content')
 @php
+    $canWritePenerima = auth()->user()->canWriteModule('penerima_porsi');
     $selisihBatch = $totalPenerima - $totalTerkemas;
     $catCounts = [];
     foreach ($kelompokList as $kp) {
@@ -118,6 +119,7 @@
                                 </td>
                                 <td class="py-3.5 px-4">{{ $kp->estimasi_waktu_tempuh_menit }} menit</td>
                                 <td class="py-3.5 px-4 text-xs space-x-1.5">
+                                    @if($canWritePenerima)
                                     <a href="#form-kelompok" onclick="fillKelompokEdit({{ json_encode($kp) }})" class="text-slate-300 hover:text-white transition underline">Ubah</a>
                                     <span class="text-slate-600">/</span>
                                     <form method="POST" action="{{ route('admin.penerima.destroy', $kp->id) }}" class="inline" onsubmit="return mbgConfirmForm(event, 'Hapus kelompok {{ addslashes($kp->nama_kelompok) }}?', 'Hapus Kelompok Penerima?')">
@@ -125,6 +127,9 @@
                                         @method('DELETE')
                                         <button type="submit" class="text-rose-400 hover:text-rose-300 transition bg-transparent border-0 p-0 cursor-pointer">Hapus</button>
                                     </form>
+                                    @else
+                                    <span class="badge badge-info">Hanya Baca</span>
+                                    @endif
                                 </td>
                             </tr>
                         @empty
@@ -144,14 +149,17 @@
                 </table>
             </div>
 
+            @if($canWritePenerima)
             <div>
                 <a href="#form-kelompok" onclick="resetKelompokForm()" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#192748] hover:bg-[#20335e] border border-[#2a3d69] text-xs font-semibold rounded-xl text-white transition">
                     <span>+ Tambah Kelompok</span>
                 </a>
             </div>
+            @endif
         </div>
     </div>
 
+    @if($canWritePenerima)
     <!-- Card: Kelola kelompok -->
     <div class="bg-[#131f38] border border-[#1f3056] p-6 rounded-2xl space-y-4" id="form-kelompok">
         <h2 class="text-sm font-bold text-white" id="kelompok-form-title">Tambah / Ubah kelompok penerima</h2>
@@ -225,6 +233,7 @@
             </div>
         </form>
     </div>
+    @endif
 
     <!-- Card: Pemeriksaan porsi otomatis -->
     @php

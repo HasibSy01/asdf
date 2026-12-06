@@ -4,6 +4,10 @@
 
 @section('content')
 @php
+    $canAccessHitung   = auth()->user()->canAccessModule('hitung_gizi');
+    $canWriteHitung    = auth()->user()->canWriteModule('hitung_gizi');
+    $canAccessValidasi = auth()->user()->canAccessModule('validasi_menu');
+    $canWriteValidasi  = auth()->user()->canWriteModule('validasi_menu');
     $st = $selectedMenu?->status ?? 'draft';
     $shareUrl = $selectedMenu ? route('public.scan.qr', ['token' => 'mbg-menu-' . $selectedMenu->id]) : route('public.index');
     $qrSvg = $selectedMenu ? \App\Services\QrSvgService::renderDataUri($shareUrl) : null;
@@ -47,6 +51,7 @@
     </div>
 
     @if($selectedMenu)
+    @if($canAccessHitung)
     <!-- Card 1: Informasi Nilai Gizi per Keseluruhan Porsi (Porsi Kecil & Porsi Besar, bukan per bahan) -->
     <div class="bg-[#131f38] border border-[#1f3056] p-6 rounded-2xl space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -190,22 +195,29 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
+                @if($canWriteHitung)
                 <button type="submit" class="px-5 py-2.5 bg-[#192748] hover:bg-[#20335e] border border-[#2a3d69] text-xs font-semibold rounded-xl text-white transition cursor-pointer">
                     Simpan Nilai Gizi Porsi
                 </button>
+                @endif
+                @if(auth()->user()->canAccessModule('data_gizi'))
                 <a href="{{ route('gizi.dashboard') }}#form-gizi" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-[#0b1329] text-xs font-bold rounded-xl transition">
                     Kelola Master Data Gizi
                 </a>
+                @endif
             </div>
         </form>
     </div>
+    @endif
 
     <!-- Middle 2 Columns: Acuan AKG & Ringkasan Validasi -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        @if($canAccessValidasi)
         <!-- Left: Validasi dan catatan revisi (approx 60%) -->
         <div class="lg:col-span-7 bg-[#131f38] border border-[#1f3056] p-6 rounded-2xl space-y-4">
             <h2 class="text-sm font-bold text-white">Validasi dan catatan revisi</h2>
 
+            @if($canWriteValidasi)
             <form method="POST" action="{{ route('gizi.validasi.process', $selectedMenu->id) }}" id="form-validasi" class="space-y-4">
                 @csrf
                 <input type="hidden" name="status" id="validasi-status" value="tervalidasi">
@@ -226,6 +238,11 @@
                     </button>
                 </div>
             </form>
+            @else
+            <div class="p-3 rounded-xl bg-[#192748] border border-[#2a3d69] text-xs text-slate-300">
+                Mode Hanya Baca: catatan terakhir: <strong>{{ $selectedMenu->catatan_revisi ?: 'Belum ada catatan.' }}</strong>
+            </div>
+            @endif
 
             <div class="p-4 bg-[#192748] border border-[#2a3d69] rounded-xl space-y-1">
                 <h4 class="text-xs font-bold text-white">Alur kendali mutu</h4>
@@ -234,9 +251,10 @@
                 </p>
             </div>
         </div>
+        @endif
 
         <!-- Right: Acuan AKG kelompok penerima (approx 40%) -->
-        <div class="lg:col-span-5 bg-[#131f38] border border-[#1f3056] p-6 rounded-2xl space-y-4">
+        <div class="{{ $canAccessValidasi ? 'lg:col-span-5' : 'lg:col-span-12' }} bg-[#131f38] border border-[#1f3056] p-6 rounded-2xl space-y-4">
             <h2 class="text-sm font-bold text-white">Acuan AKG kelompok penerima</h2>
 
             <div class="px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white font-semibold">
@@ -314,21 +332,23 @@
                 <div class="text-xs font-bold text-white">Kendali Publikasi Portal Publik</div>
 
                 <div class="flex flex-wrap items-center gap-2">
-                    @if($selectedMenu->status === 'terpublikasi' && $selectedMenu->is_published)
-                        <form method="POST" action="{{ route('gizi.tarik.publikasi', $selectedMenu->id) }}" class="inline">
-                            @csrf
-                            <button type="submit" class="px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold rounded-xl cursor-pointer border-0">
-                                Tarik Publikasi
-                            </button>
-                        </form>
-                    @else
-                        <form method="POST" action="{{ route('gizi.publikasi.process', $selectedMenu->id) }}" class="inline">
-                            @csrf
-                            <button type="submit" {{ $selectedMenu->status === 'tervalidasi' ? '' : 'disabled' }}
-                                    class="px-5 py-2.5 {{ $selectedMenu->status === 'tervalidasi' ? 'bg-blue-600 hover:bg-blue-500 text-white cursor-pointer' : 'bg-[#15223e] border border-[#2a3d69] text-slate-400 cursor-not-allowed' }} text-xs font-semibold rounded-xl border-0">
-                                Publikasikan Sekarang
-                            </button>
-                        </form>
+                    @if($canWriteValidasi)
+                        @if($selectedMenu->status === 'terpublikasi' && $selectedMenu->is_published)
+                            <form method="POST" action="{{ route('gizi.tarik.publikasi', $selectedMenu->id) }}" class="inline">
+                                @csrf
+                                <button type="submit" class="px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold rounded-xl cursor-pointer border-0">
+                                    Tarik Publikasi
+                                </button>
+                            </form>
+                        @else
+                            <form method="POST" action="{{ route('gizi.publikasi.process', $selectedMenu->id) }}" class="inline">
+                                @csrf
+                                <button type="submit" {{ $selectedMenu->status === 'tervalidasi' ? '' : 'disabled' }}
+                                        class="px-5 py-2.5 {{ $selectedMenu->status === 'tervalidasi' ? 'bg-blue-600 hover:bg-blue-500 text-white cursor-pointer' : 'bg-[#15223e] border border-[#2a3d69] text-slate-400 cursor-not-allowed' }} text-xs font-semibold rounded-xl border-0">
+                                    Publikasikan Sekarang
+                                </button>
+                            </form>
+                        @endif
                     @endif
 
                     <a href="{{ route('public.index', ['menu_id' => $selectedMenu->id]) }}" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-[#0b1329] text-xs font-bold rounded-xl transition">

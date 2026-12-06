@@ -4,6 +4,7 @@
 
 @section('content')
 @php
+    $canWriteJadwal = auth()->user()->canWriteModule('jadwal_tahap');
     $alurTerima = $alurs->get('terima_bahan');
     $alurOlah   = $alurs->get('pengolahan');
     $alurKemas  = $alurs->get('pengemasan');
@@ -41,12 +42,16 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 <span id="realtime-clock-wita">{{ now()->format('H.i.s') }} WITA</span>
             </div>
+            @if($canWriteJadwal)
             <button type="button" onclick="openJadwalModalCreate()" class="gizi-btn-primary whitespace-nowrap">
                 + Tambah Rencana Jadwal
             </button>
-            <a href="{{ route('admin.prediksi.index', ['menu_id' => $activeMenu?->id, 'batch_no' => $batchNo]) }}" class="gizi-btn-secondary inline-flex items-center whitespace-nowrap">
+            @endif
+            @if(auth()->user()->canAccessModule('prediksi_risiko'))
+            <a href="{{ (auth()->user()->isAdmin() || auth()->user()->canWriteModule('prediksi_risiko')) ? route('admin.prediksi.index', ['menu_id' => $activeMenu?->id, 'batch_no' => $batchNo]) : route('gizi.prediksi.lihat', ['menu_id' => $activeMenu?->id, 'batch_no' => $batchNo]) }}" class="gizi-btn-secondary inline-flex items-center whitespace-nowrap">
                 Prediksi Risiko &rarr;
             </a>
+            @endif
         </div>
     </div>
 
@@ -162,6 +167,7 @@
                                 <div class="flex flex-wrap items-center gap-1.5">
                                     @if($activeMenu)
                                         @if($rowStatus === 'belum_mulai')
+                                            @if($canWriteJadwal)
                                             <form method="POST" action="{{ route('admin.tahap.quick') }}" class="inline">
                                                 @csrf
                                                 <input type="hidden" name="menu_id" value="{{ $activeMenu->id }}">
@@ -178,8 +184,12 @@
                                                 <input type="hidden" name="aksi" value="selesai">
                                                 <button type="submit" class="gizi-btn-primary" style="height:28px;padding:0 11px;font-size:11.5px;">Selesai Sekarang</button>
                                             </form>
+                                            @else
+                                            <span class="badge badge-warning">Belum mulai</span>
+                                            @endif
                                         @elseif($rowStatus === 'berlangsung')
                                             <span class="badge badge-info">Berlangsung</span>
+                                            @if($canWriteJadwal)
                                             <form method="POST" action="{{ route('admin.tahap.quick') }}" class="inline">
                                                 @csrf
                                                 <input type="hidden" name="menu_id" value="{{ $activeMenu->id }}">
@@ -188,6 +198,7 @@
                                                 <input type="hidden" name="aksi" value="selesai">
                                                 <button type="submit" class="gizi-btn-primary" style="height:28px;padding:0 11px;font-size:11.5px;">✓ Selesai Sekarang</button>
                                             </form>
+                                            @endif
                                         @else
                                             <span class="badge {{ $rowStatus === 'terlambat' ? 'badge-danger' : 'badge-success' }}">
                                                 @if($rowStatus === 'terlambat')
@@ -196,6 +207,7 @@
                                                     ✓ Tepat waktu
                                                 @endif
                                             </span>
+                                            @if($canWriteJadwal)
                                             <form method="POST" action="{{ route('admin.tahap.quick') }}" class="inline">
                                                 @csrf
                                                 <input type="hidden" name="menu_id" value="{{ $activeMenu->id }}">
@@ -204,6 +216,7 @@
                                                 <input type="hidden" name="aksi" value="mulai">
                                                 <button type="submit" class="gizi-tbl-btn">Mulai Ulang</button>
                                             </form>
+                                            @endif
                                         @endif
                                     @endif
                                 </div>
@@ -230,6 +243,7 @@
                                     Aman &le; {{ $kr['dt'] ? $kr['dt']->copy()->addHours(4)->format('H.i') . ' WITA' : '--' }}
                                 </div>
                             </div>
+                            @if($canWriteJadwal)
                             <form method="POST" action="{{ route('admin.tahap.quick') }}" class="inline shrink-0">
                                 @csrf
                                 <input type="hidden" name="menu_id" value="{{ $activeMenu->id }}">
@@ -241,6 +255,7 @@
                                     {{ $kr['dt'] ? 'Perbarui' : 'Matang' }}
                                 </button>
                             </form>
+                            @endif
                         </div>
                     @endforeach
                 </div>
@@ -255,9 +270,11 @@
                 <h2 class="text-sm font-bold text-white">Rencana Jadwal Produksi</h2>
                 <p class="text-xs text-slate-400 mt-0.5">Jadwal petugas olah, kemas, dan distribusi. Petugas yang sama tidak bisa bentrok di jam beririsan.</p>
             </div>
+            @if($canWriteJadwal)
             <button type="button" onclick="openJadwalModalCreate()" class="gizi-btn-primary whitespace-nowrap">
                 + Tambah Rencana Jadwal
             </button>
+            @endif
         </div>
 
         @if(!empty($bentrokIds))
@@ -302,6 +319,7 @@
                                 <div class="mb-1.5">
                                     <span class="badge {{ $j->status === 'Terlambat' ? 'badge-danger' : ($j->status === 'Selesai' ? 'badge-success' : 'badge-info') }}">{{ $j->status }}</span>
                                 </div>
+                                @if($canWriteJadwal)
                                 <div class="flex items-center gap-1.5">
                                     <button type="button" onclick='fillJadwalEdit(@json($j))' class="gizi-tbl-btn">Ubah</button>
                                     <form method="POST" action="{{ route('admin.jadwal.destroy', $j->id) }}" class="inline" onsubmit="return mbgConfirmForm(event, 'Hapus baris jadwal {{ addslashes($j->tahap) }}?', 'Hapus Jadwal Produksi?')">
@@ -310,6 +328,7 @@
                                         <button type="submit" class="gizi-tbl-btn-danger">Hapus</button>
                                     </form>
                                 </div>
+                                @endif
                             </td>
                         </tr>
                     @empty
@@ -384,9 +403,13 @@
                                         </select>
                                     </td>
                                     <td class="py-3 px-4">
+                                        @if($canWriteJadwal)
                                         <button type="submit" class="gizi-btn-primary" style="height:30px;padding:0 12px;font-size:11.5px;">
                                             Simpan
                                         </button>
+                                        @else
+                                        <span class="badge badge-info">Baca</span>
+                                        @endif
                                     </td>
                                 </tr>
                             </form>

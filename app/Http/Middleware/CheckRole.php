@@ -41,16 +41,34 @@ class CheckRole
                 ->with('error', 'Akses ditolak: Anda tidak memiliki izin untuk membuka halaman tersebut.');
         }
 
-        // Per-module & per-user access control enforcement (penuh / baca / none)
-        $moduleKey = RbacService::resolveModuleFromRoute($request->route()?->getName());
-        if ($moduleKey !== null) {
-            $access = $user->moduleAccess($moduleKey);
+        // Per-module access control enforcement (penuh / baca / none) untuk Admin SPPG & Ahli Gizi
+        $routeName = $request->route()?->getName();
+        $modules = RbacService::resolveModulesFromRoute($routeName);
 
-            if ($access === 'none') {
+        // Dashboard Ahli Gizi tetap bisa dibuka oleh Ahli Gizi sendiri (agar tidak redirect loop saat data_gizi = none),
+        // sedangkan Admin SPPG hanya bisa membukanya bila diberi akses modul data_gizi.
+        if ($routeName === 'gizi.dashboard' && $user->isAhliGizi()) {
+            return $next($request);
+        }
+
+        if (!empty($modules)) {
+            $hasAnyAccess = false;
+            $hasWriteAccess = false;
+
+            foreach ($modules as $modKey) {
+                if ($user->canAccessModule($modKey)) {
+                    $hasAnyAccess = true;
+                }
+                if ($user->canWriteModule($modKey)) {
+                    $hasWriteAccess = true;
+                }
+            }
+
+            if (!$hasAnyAccess) {
                 AuditLog::log(
                     action: 'akses_ditolak',
                     modelType: 'module',
-                    modelId: $moduleKey,
+                    modelId: implode(',', $modules),
                     newValues: ['attempted_url' => $request->fullUrl(), 'user_id' => $user->id, 'access' => 'none']
                 );
 
@@ -62,11 +80,11 @@ class CheckRole
                     ->with('error', 'Akses ditolak: Hak akses Anda pada modul tersebut diatur ke Tidak Ada.');
             }
 
-            if ($access === 'baca' && !$request->isMethod('GET') && !$request->isMethod('HEAD')) {
+            if (!$hasWriteAccess && !$request->isMethod('GET') && !$request->isMethod('HEAD')) {
                 AuditLog::log(
                     action: 'akses_ditolak',
                     modelType: 'module',
-                    modelId: $moduleKey,
+                    modelId: implode(',', $modules),
                     newValues: ['attempted_url' => $request->fullUrl(), 'method' => $request->method(), 'user_id' => $user->id, 'access' => 'baca']
                 );
 

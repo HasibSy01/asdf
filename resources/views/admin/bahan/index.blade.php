@@ -3,6 +3,9 @@
 @section('title', 'Bahan Baku')
 
 @section('content')
+@php
+    $canWriteBahan = auth()->user()->canWriteModule('bahan_baku');
+@endphp
 <div class="space-y-6">
     <!-- Header -->
     <div>
@@ -16,9 +19,11 @@
     <div class="bg-[#131f38] border border-[#1f3056] p-6 rounded-2xl space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h2 class="text-sm font-bold text-white">Daftar bahan baku gudang</h2>
+            @if($canWriteBahan)
             <button type="button" onclick="openBahanModalCreate()" class="gizi-btn-primary whitespace-nowrap">
                 + Tambah Bahan
             </button>
+            @endif
         </div>
 
         <!-- Filters Row -->
@@ -106,6 +111,7 @@
                                         <span class="badge badge-success">Valid</span>
                                     @endif
                                 </div>
+                                @if($canWriteBahan)
                                 <div class="flex items-center gap-1.5">
                                     <button type="button" onclick='fillBahanEdit(@json($b))' class="gizi-tbl-btn">Ubah</button>
                                     <form method="POST" action="{{ route('admin.bahan.destroy', $b->id) }}" class="inline" onsubmit="return mbgConfirmForm(event, 'Hapus bahan {{ addslashes($b->nama_bahan) }}? Bahan terkait menu tetap akan diperiksa.', 'Hapus Bahan Baku?')">
@@ -114,6 +120,7 @@
                                         <button type="submit" class="gizi-tbl-btn-danger">Hapus</button>
                                     </form>
                                 </div>
+                                @endif
                             </td>
                         </tr>
                     @empty

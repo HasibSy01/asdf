@@ -85,7 +85,8 @@
 
                 <!-- Role Pill (#FFBD17 Golden Pill with #000000 Text) -->
                 @php
-                    $adminRevisiNotif = auth()->user()->isAdmin()
+                    $canSeeRevisiNotif = auth()->user()->canAccessModule('data_menu') && (auth()->user()->isAdmin() || auth()->user()->canWriteModule('data_menu'));
+                    $adminRevisiNotif = $canSeeRevisiNotif
                         ? \App\Models\Menu::whereNotNull('catatan_revisi')->where('catatan_revisi', '!=', '')->orderByDesc('updated_at')->get()
                         : collect();
                 @endphp
@@ -96,99 +97,136 @@
                                 <span class="w-2 h-2 rounded-full bg-[#5027EF]"></span>
                                 Akun Admin
                             </span>
-                            <button type="button" onclick="openRevisiNotifModal()"
-                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold transition cursor-pointer border {{ $adminRevisiNotif->count() > 0 ? 'bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5] hover:bg-[#FECACA]' : 'bg-white/15 text-white border-white/25 hover:bg-white/25' }}"
-                                    title="Notifikasi Revisi dari Ahli Gizi">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-                                </svg>
-                                <span>Revisi</span>
-                                @if($adminRevisiNotif->count() > 0)
-                                    <span class="px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-extrabold leading-none">
-                                        {{ $adminRevisiNotif->count() }}
-                                    </span>
-                                @endif
-                            </button>
+                            @if($canSeeRevisiNotif)
+                                <button type="button" onclick="openRevisiNotifModal()"
+                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold transition cursor-pointer border {{ $adminRevisiNotif->count() > 0 ? 'bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5] hover:bg-[#FECACA]' : 'bg-white/15 text-white border-white/25 hover:bg-white/25' }}"
+                                        title="Notifikasi Revisi dari Ahli Gizi">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                                    </svg>
+                                    <span>Revisi</span>
+                                    @if($adminRevisiNotif->count() > 0)
+                                        <span class="px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-extrabold leading-none">
+                                            {{ $adminRevisiNotif->count() }}
+                                        </span>
+                                    @endif
+                                </button>
+                            @endif
                         </div>
                     @else
-                        <span class="role-pill">
-                            <span class="w-2 h-2 rounded-full bg-[#164863]"></span>
-                            Akun Ahli Gizi
-                        </span>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="role-pill">
+                                <span class="w-2 h-2 rounded-full bg-[#164863]"></span>
+                                Akun Ahli Gizi
+                            </span>
+                            @if($canSeeRevisiNotif)
+                                <button type="button" onclick="openRevisiNotifModal()"
+                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold transition cursor-pointer border {{ $adminRevisiNotif->count() > 0 ? 'bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5] hover:bg-[#FECACA]' : 'bg-white/15 text-white border-white/25 hover:bg-white/25' }}"
+                                        title="Notifikasi Revisi Menu">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                                    </svg>
+                                    <span>Revisi</span>
+                                    @if($adminRevisiNotif->count() > 0)
+                                        <span class="px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-extrabold leading-none">
+                                            {{ $adminRevisiNotif->count() }}
+                                        </span>
+                                    @endif
+                                </button>
+                            @endif
+                        </div>
                     @endif
                 </div>
 
-                <!-- Nav Links -->
+                <!-- Nav Links (Dinamis mengikuti Matriks RBAC untuk Admin SPPG & Ahli Gizi) -->
                 <nav class="sidebar-nav">
                     @if(auth()->user()->isAdmin())
                         <a href="{{ route('admin.dashboard') }}" class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                             Dashboard
                         </a>
-                        @if(auth()->user()->canAccessModule('data_menu'))
-                        <a href="{{ route('admin.menu.index') }}" class="nav-item {{ request()->routeIs('admin.menu.*') ? 'active' : '' }} flex items-center justify-between">
-                            <span>Data Menu</span>
-                            @if($adminRevisiNotif->count() > 0)
-                                <span class="px-2 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-extrabold leading-none">
-                                    {{ $adminRevisiNotif->count() }}
-                                </span>
-                            @endif
-                        </a>
-                        @endif
-                        @if(auth()->user()->canAccessModule('bahan_baku'))
-                        <a href="{{ route('admin.bahan.index') }}" class="nav-item {{ request()->routeIs('admin.bahan.*') ? 'active' : '' }}">
-                            Bahan Baku
-                        </a>
-                        @endif
-                        @if(auth()->user()->canAccessModule('penerima_porsi'))
-                        <a href="{{ route('admin.penerima.index') }}" class="nav-item {{ request()->routeIs('admin.penerima.*') ? 'active' : '' }}">
-                            Penerima dan Porsi
-                        </a>
-                        @endif
-                        @if(auth()->user()->canAccessModule('jadwal_tahap'))
-                        <a href="{{ route('admin.jadwal.index') }}" class="nav-item {{ request()->routeIs('admin.jadwal.*') || request()->routeIs('admin.tahap.*') ? 'active' : '' }}">
-                            Jadwal &amp; Tahap
-                        </a>
-                        @endif
-                        @if(auth()->user()->canAccessModule('prediksi_risiko'))
-                        <a href="{{ route('admin.prediksi.index') }}" class="nav-item {{ request()->routeIs('admin.prediksi.*') ? 'active' : '' }}">
-                            Prediksi Risiko
-                        </a>
-                        @endif
-                        @if(auth()->user()->canAccessModule('kpi_mingguan'))
-                        <a href="{{ route('admin.kpi.index') }}" class="nav-item {{ request()->routeIs('admin.kpi.*') ? 'active' : '' }}">
-                            KPI Mingguan
-                        </a>
-                        @endif
-                        @if(auth()->user()->canAccessModule('rbac'))
-                        <a href="{{ route('admin.rbac.index') }}" class="nav-item {{ request()->routeIs('admin.rbac.*') ? 'active' : '' }}">
-                            Manajemen Pengguna
-                        </a>
-                        @endif
                     @else
                         <a href="{{ route('gizi.dashboard') }}" class="nav-item {{ request()->routeIs('gizi.dashboard') ? 'active' : '' }}">
                             Dashboard / Data Gizi
                         </a>
-                        @if(auth()->user()->canAccessModule('hitung_gizi') || auth()->user()->canAccessModule('validasi_menu'))
+                    @endif
+
+                    @if(auth()->user()->canAccessModule('data_menu'))
+                        @if(auth()->user()->isAdmin() || auth()->user()->canWriteModule('data_menu'))
+                            <a href="{{ route('admin.menu.index') }}" class="nav-item {{ request()->routeIs('admin.menu.*') ? 'active' : '' }} flex items-center justify-between">
+                                <span>Data Menu</span>
+                                @if($adminRevisiNotif->count() > 0)
+                                    <span class="px-2 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-extrabold leading-none">
+                                        {{ $adminRevisiNotif->count() }}
+                                    </span>
+                                @endif
+                            </a>
+                        @else
+                            <a href="{{ route('gizi.menu.lihat') }}" class="nav-item {{ request()->routeIs('gizi.menu.lihat') ? 'active' : '' }}">
+                                Menu dan Bahan
+                            </a>
+                        @endif
+                    @endif
+
+                    @if(auth()->user()->canAccessModule('bahan_baku'))
+                        <a href="{{ route('admin.bahan.index') }}" class="nav-item {{ request()->routeIs('admin.bahan.*') ? 'active' : '' }}">
+                            Bahan Baku
+                        </a>
+                    @endif
+
+                    @if(auth()->user()->canAccessModule('penerima_porsi'))
+                        <a href="{{ route('admin.penerima.index') }}" class="nav-item {{ request()->routeIs('admin.penerima.*') ? 'active' : '' }}">
+                            Penerima dan Porsi
+                        </a>
+                    @endif
+
+                    @if(auth()->user()->canAccessModule('jadwal_tahap'))
+                        <a href="{{ route('admin.jadwal.index') }}" class="nav-item {{ request()->routeIs('admin.jadwal.*') || request()->routeIs('admin.tahap.*') ? 'active' : '' }}">
+                            Jadwal &amp; Tahap
+                        </a>
+                    @endif
+
+                    @if(auth()->user()->isAdmin() && auth()->user()->canAccessModule('data_gizi'))
+                        <a href="{{ route('gizi.dashboard') }}" class="nav-item {{ request()->routeIs('gizi.dashboard') ? 'active' : '' }}">
+                            Data Gizi TKPI
+                        </a>
+                    @endif
+
+                    @if(auth()->user()->canAccessModule('hitung_gizi') || auth()->user()->canAccessModule('validasi_menu'))
                         <a href="{{ route('gizi.hitung.validasi') }}" class="nav-item {{ request()->routeIs('gizi.hitung.validasi') ? 'active' : '' }}">
                             Hitung &amp; Validasi
                         </a>
+                    @endif
+
+                    @if(auth()->user()->canAccessModule('prediksi_risiko'))
+                        @if(auth()->user()->isAdmin() || auth()->user()->canWriteModule('prediksi_risiko'))
+                            <a href="{{ route('admin.prediksi.index') }}" class="nav-item {{ request()->routeIs('admin.prediksi.*') ? 'active' : '' }}">
+                                Prediksi Risiko
+                            </a>
+                        @else
+                            <a href="{{ route('gizi.prediksi.lihat') }}" class="nav-item {{ request()->routeIs('gizi.prediksi.lihat') ? 'active' : '' }}">
+                                Prediksi Risiko
+                            </a>
                         @endif
-                        @if(auth()->user()->canAccessModule('data_menu'))
-                        <a href="{{ route('gizi.menu.lihat') }}" class="nav-item {{ request()->routeIs('gizi.menu.lihat') ? 'active' : '' }}">
-                            Menu dan Bahan
+                    @endif
+
+                    @if(auth()->user()->canAccessModule('kpi_mingguan'))
+                        @if(auth()->user()->isAdmin() || auth()->user()->canWriteModule('kpi_mingguan'))
+                            <a href="{{ route('admin.kpi.index') }}" class="nav-item {{ request()->routeIs('admin.kpi.*') ? 'active' : '' }}">
+                                KPI Mingguan
+                            </a>
+                        @else
+                            <a href="{{ route('gizi.kpi.lihat') }}" class="nav-item {{ request()->routeIs('gizi.kpi.lihat') ? 'active' : '' }}">
+                                KPI Mingguan
+                            </a>
+                        @endif
+                    @endif
+
+                    @if(auth()->user()->canAccessModule('rbac'))
+                        <a href="{{ route('admin.rbac.index') }}" class="nav-item {{ request()->routeIs('admin.rbac.*') ? 'active' : '' }}">
+                            Manajemen Pengguna
                         </a>
-                        @endif
-                        @if(auth()->user()->canAccessModule('prediksi_risiko'))
-                        <a href="{{ route('gizi.prediksi.lihat') }}" class="nav-item {{ request()->routeIs('gizi.prediksi.lihat') ? 'active' : '' }}">
-                            Prediksi Risiko
-                        </a>
-                        @endif
-                        @if(auth()->user()->canAccessModule('kpi_mingguan'))
-                        <a href="{{ route('gizi.kpi.lihat') }}" class="nav-item {{ request()->routeIs('gizi.kpi.lihat') ? 'active' : '' }}">
-                            KPI Mingguan
-                        </a>
-                        @endif
                     @endif
                 </nav>
             </div>
@@ -205,12 +243,10 @@
                 </div>
 
                 <div class="pt-1 space-y-2.5">
-                    @if(auth()->user()->canAccessModule('portal_publik'))
                     <a href="{{ route('public.index') }}" class="footer-link">
                         <span>Portal publik</span>
                         <span>↗</span>
                     </a>
-                    @endif
 
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
@@ -300,8 +336,8 @@
         </div>
     </div>
 
-    <!-- Popup Pusat Notifikasi Revisi (Khusus Admin) -->
-    @if(auth()->check() && auth()->user()->isAdmin())
+    <!-- Popup Pusat Notifikasi Revisi -->
+    @if(auth()->check() && $canSeeRevisiNotif)
         <div id="revisi-notif-modal" class="gizi-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="revisi-notif-title" onclick="if(event.target === this) closeRevisiNotifModal()">
             <div class="gizi-modal-dialog" onclick="event.stopPropagation()">
                 <div class="gizi-modal-header">

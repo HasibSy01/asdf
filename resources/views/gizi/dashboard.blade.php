@@ -3,6 +3,10 @@
 @section('title', 'Dashboard Ahli Gizi / Data Gizi')
 
 @section('content')
+@php
+    $canAccessDataGizi = auth()->user()->canAccessModule('data_gizi');
+    $canWriteDataGizi  = auth()->user()->canWriteModule('data_gizi');
+@endphp
 <div class="space-y-6">
     <!-- Header -->
     <div>
@@ -86,16 +90,19 @@
             </table>
         </div>
 
+        @if(auth()->user()->canAccessModule('hitung_gizi') || auth()->user()->canAccessModule('validasi_menu'))
         <div>
             <a href="{{ route('gizi.hitung.validasi') }}" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#192748] hover:bg-[#20335e] border border-[#2a3d69] text-xs font-semibold rounded-xl text-white transition">
                 <span>Buka Hitung &amp; Validasi</span>
             </a>
         </div>
+        @endif
     </div>
 
+    @if($canAccessDataGizi)
     <!-- Card 2: Master data gizi bahan -->
     <div class="bg-[#131f38] border border-[#1f3056] p-6 rounded-2xl space-y-4">
-        <h2 class="text-sm font-bold text-white">Master data gizi bahan &middot; CRUD khusus Ahli Gizi</h2>
+        <h2 class="text-sm font-bold text-white">Master data gizi bahan &middot; Rujukan TKPI</h2>
 
         <form method="GET" action="{{ route('gizi.dashboard') }}" class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div class="w-full sm:w-2/3 flex items-end gap-2">
@@ -111,11 +118,13 @@
                     <a href="{{ route('gizi.dashboard') }}" class="px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] text-xs rounded-xl text-slate-300 hover:text-white">Reset</a>
                 @endif
             </div>
+            @if($canWriteDataGizi)
             <div>
                 <button type="button" onclick="openGiziModalCreate()" class="gizi-btn-primary whitespace-nowrap">
                     + Tambah Data Gizi
                 </button>
             </div>
+            @endif
         </form>
 
         <div class="overflow-x-auto rounded-xl border border-[#1f3056]">
@@ -143,6 +152,7 @@
                             <td class="py-3.5 px-4">{{ number_format($dg->karbohidrat_g, 1) }} g / {{ number_format($dg->serat_g, 1) }} g</td>
                             <td class="py-3.5 px-4 text-xs">
                                 <span class="text-slate-400">{{ $dg->sumber_catatan ?: 'TKPI' }}</span>
+                                @if($canWriteDataGizi)
                                 <div class="mt-1.5 flex items-center gap-1.5">
                                     <button type="button" onclick='fillGiziEdit(@json($dg))' class="gizi-tbl-btn">Ubah</button>
                                     <form method="POST" action="{{ route('gizi.data.destroy', $dg->id) }}" class="inline" onsubmit="return mbgConfirmForm(event, 'Hapus data gizi {{ addslashes($dg->nama_bahan) }}?', 'Hapus Master Data Gizi?')">
@@ -151,6 +161,7 @@
                                         <button type="submit" class="gizi-tbl-btn-danger">Hapus</button>
                                     </form>
                                 </div>
+                                @endif
                             </td>
                         </tr>
                     @empty
@@ -162,39 +173,46 @@
             </table>
         </div>
     </div>
+    @endif
 
     <!-- Bottom Section: 3 Info Cards in Clean Horizontal Grid -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <!-- Card 1: Menu dan bahan · hanya lihat -->
         <div class="bg-[#131f38] border border-[#1f3056] p-5 rounded-2xl flex flex-col justify-between space-y-3">
             <div class="space-y-2">
-                <h3 class="text-xs font-bold text-white">Menu dan bahan &middot; hanya lihat</h3>
+                <h3 class="text-xs font-bold text-white">Menu dan bahan</h3>
                 <p class="text-[11px] text-slate-300 leading-relaxed">
                     Bahan dan porsi diisi Admin SPPG. Jika komposisi belum lengkap atau perlu disesuaikan AKG, gunakan tombol "Minta Revisi" pada halaman Hitung &amp; Validasi.
                 </p>
             </div>
+            @if(auth()->user()->canAccessModule('data_menu'))
             <div>
-                <a href="{{ route('gizi.menu.lihat') }}" class="inline-block px-4 py-2 bg-[#192748] hover:bg-[#20335e] border border-[#2a3d69] text-xs font-semibold rounded-xl text-white transition">
+                <a href="{{ (auth()->user()->isAdmin() || auth()->user()->canWriteModule('data_menu')) ? route('admin.menu.index') : route('gizi.menu.lihat') }}" class="inline-block px-4 py-2 bg-[#192748] hover:bg-[#20335e] border border-[#2a3d69] text-xs font-semibold rounded-xl text-white transition">
                     Lihat Menu dan Bahan
                 </a>
             </div>
+            @endif
         </div>
 
         <!-- Card 2: Prediksi Risiko & KPI Mingguan · hanya lihat -->
         <div class="bg-[#131f38] border border-[#1f3056] p-5 rounded-2xl flex flex-col justify-between space-y-3">
             <div class="space-y-2">
-                <h3 class="text-xs font-bold text-white">Prediksi Risiko &amp; KPI Mingguan &middot; hanya lihat</h3>
+                <h3 class="text-xs font-bold text-white">Prediksi Risiko &amp; KPI Mingguan</h3>
                 <p class="text-[11px] text-slate-300 leading-relaxed">
                     Pantau prediksi kelayakan konsumsi per titik antar dan rekap 7 indikator KPI Mingguan (1x seminggu).
                 </p>
             </div>
             <div class="flex flex-wrap gap-2">
-                <a href="{{ route('gizi.prediksi.lihat') }}" class="inline-block px-4 py-2 bg-[#192748] hover:bg-[#20335e] border border-[#2a3d69] text-xs font-semibold rounded-xl text-white transition">
+                @if(auth()->user()->canAccessModule('prediksi_risiko'))
+                <a href="{{ (auth()->user()->isAdmin() || auth()->user()->canWriteModule('prediksi_risiko')) ? route('admin.prediksi.index') : route('gizi.prediksi.lihat') }}" class="inline-block px-4 py-2 bg-[#192748] hover:bg-[#20335e] border border-[#2a3d69] text-xs font-semibold rounded-xl text-white transition">
                     Prediksi Risiko
                 </a>
-                <a href="{{ route('gizi.kpi.lihat') }}" class="inline-block px-4 py-2 bg-[#192748] hover:bg-[#20335e] border border-[#2a3d69] text-xs font-semibold rounded-xl text-white transition">
+                @endif
+                @if(auth()->user()->canAccessModule('kpi_mingguan'))
+                <a href="{{ (auth()->user()->isAdmin() || auth()->user()->canWriteModule('kpi_mingguan')) ? route('admin.kpi.index') : route('gizi.kpi.lihat') }}" class="inline-block px-4 py-2 bg-[#192748] hover:bg-[#20335e] border border-[#2a3d69] text-xs font-semibold rounded-xl text-white transition">
                     KPI Mingguan
                 </a>
+                @endif
             </div>
         </div>
 

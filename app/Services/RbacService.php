@@ -11,17 +11,16 @@ class RbacService
     public static function defaultMatrix(): array
     {
         return [
-            ['key' => 'rbac',            'label' => 'Manajemen Pengguna (RBAC)', 'admin' => 'penuh', 'ahli_gizi' => 'none',  'publik' => 'none', 'locked_admin' => true],
-            ['key' => 'data_menu',       'label' => 'Data Menu (CRUD)',          'admin' => 'penuh', 'ahli_gizi' => 'baca',  'publik' => 'none', 'locked_admin' => false],
-            ['key' => 'bahan_baku',      'label' => 'Bahan Baku (CRUD)',         'admin' => 'penuh', 'ahli_gizi' => 'none',  'publik' => 'none', 'locked_admin' => false],
-            ['key' => 'penerima_porsi',  'label' => 'Penerima & Porsi (CRUD)',   'admin' => 'penuh', 'ahli_gizi' => 'none',  'publik' => 'none', 'locked_admin' => false],
-            ['key' => 'jadwal_tahap',    'label' => 'Jadwal & Pencatatan Tahap', 'admin' => 'penuh', 'ahli_gizi' => 'none',  'publik' => 'none', 'locked_admin' => false],
-            ['key' => 'prediksi_risiko', 'label' => 'Prediksi Risiko',           'admin' => 'penuh', 'ahli_gizi' => 'baca',  'publik' => 'none', 'locked_admin' => false],
-            ['key' => 'kpi_mingguan',    'label' => 'KPI Mingguan',              'admin' => 'penuh', 'ahli_gizi' => 'baca',  'publik' => 'none', 'locked_admin' => false],
-            ['key' => 'data_gizi',       'label' => 'Data Gizi TKPI (CRUD)',     'admin' => 'none',  'ahli_gizi' => 'penuh', 'publik' => 'none', 'locked_admin' => false],
-            ['key' => 'validasi_menu',   'label' => 'Validasi & Publikasi Menu', 'admin' => 'none',  'ahli_gizi' => 'penuh', 'publik' => 'none', 'locked_admin' => false],
-            ['key' => 'hitung_gizi',     'label' => 'Hitung & Validasi Gizi',    'admin' => 'none',  'ahli_gizi' => 'penuh', 'publik' => 'none', 'locked_admin' => false],
-            ['key' => 'portal_publik',   'label' => 'Portal Publik (QR, Alur)',  'admin' => 'baca',  'ahli_gizi' => 'baca',  'publik' => 'baca', 'locked_admin' => false],
+            ['key' => 'rbac',            'label' => 'Manajemen Pengguna (RBAC)', 'admin' => 'penuh', 'ahli_gizi' => 'none',  'locked_admin' => true],
+            ['key' => 'data_menu',       'label' => 'Data Menu (CRUD)',          'admin' => 'penuh', 'ahli_gizi' => 'baca',  'locked_admin' => false],
+            ['key' => 'bahan_baku',      'label' => 'Bahan Baku (CRUD)',         'admin' => 'penuh', 'ahli_gizi' => 'none',  'locked_admin' => false],
+            ['key' => 'penerima_porsi',  'label' => 'Penerima & Porsi (CRUD)',   'admin' => 'penuh', 'ahli_gizi' => 'none',  'locked_admin' => false],
+            ['key' => 'jadwal_tahap',    'label' => 'Jadwal & Pencatatan Tahap', 'admin' => 'penuh', 'ahli_gizi' => 'none',  'locked_admin' => false],
+            ['key' => 'prediksi_risiko', 'label' => 'Prediksi Risiko',           'admin' => 'penuh', 'ahli_gizi' => 'baca',  'locked_admin' => false],
+            ['key' => 'kpi_mingguan',    'label' => 'KPI Mingguan',              'admin' => 'penuh', 'ahli_gizi' => 'baca',  'locked_admin' => false],
+            ['key' => 'data_gizi',       'label' => 'Data Gizi TKPI (CRUD)',     'admin' => 'none',  'ahli_gizi' => 'penuh', 'locked_admin' => false],
+            ['key' => 'validasi_menu',   'label' => 'Validasi & Publikasi Menu', 'admin' => 'none',  'ahli_gizi' => 'penuh', 'locked_admin' => false],
+            ['key' => 'hitung_gizi',     'label' => 'Hitung & Validasi Gizi',    'admin' => 'none',  'ahli_gizi' => 'penuh', 'locked_admin' => false],
         ];
     }
 
@@ -47,9 +46,6 @@ class RbacService
                 if (isset($saved[$k]['ahli_gizi']) && in_array($saved[$k]['ahli_gizi'], self::ALLOWED_LEVELS, true)) {
                     $row['ahli_gizi'] = $saved[$k]['ahli_gizi'];
                 }
-                if (isset($saved[$k]['publik']) && in_array($saved[$k]['publik'], self::ALLOWED_LEVELS, true)) {
-                    $row['publik'] = $saved[$k]['publik'];
-                }
             }
         }
         unset($row);
@@ -60,95 +56,38 @@ class RbacService
     public static function getRoleDefaults(string $role): array
     {
         $matrix = self::getRoleMatrix();
-        $roleKey = in_array($role, ['admin', 'ahli_gizi', 'publik'], true) ? $role : 'publik';
+        $roleKey = in_array($role, ['admin', 'ahli_gizi'], true) ? $role : null;
         $result = [];
 
         foreach ($matrix as $row) {
-            $result[$row['key']] = $row[$roleKey] ?? 'none';
+            $result[$row['key']] = $roleKey ? ($row[$roleKey] ?? 'none') : 'none';
         }
 
         return $result;
     }
 
-    public static function getAllUserOverrides(): array
+    public static function getUserPermissions(User $user): array
     {
-        $path = storage_path('app/rbac_user_permissions.json');
-        if (!file_exists($path)) {
+        return self::getRoleDefaults($user->role);
+    }
+
+    /**
+     * Kembalikan daftar module key yang berhak membuka route ini (OR untuk route gabungan seperti gizi.hitung.validasi).
+     *
+     * @return list<string>
+     */
+    public static function resolveModulesFromRoute(?string $routeName): array
+    {
+        if (!$routeName) {
             return [];
         }
 
-        $saved = json_decode((string) file_get_contents($path), true);
-        return is_array($saved) ? $saved : [];
-    }
-
-    public static function hasCustomPermissions(int $userId): bool
-    {
-        $all = self::getAllUserOverrides();
-        return isset($all[(string) $userId]) && is_array($all[(string) $userId]) && count($all[(string) $userId]) > 0;
-    }
-
-    public static function getUserPermissions(User $user): array
-    {
-        $defaults = self::getRoleDefaults($user->role);
-        $all = self::getAllUserOverrides();
-        $userKey = (string) $user->id;
-
-        if (!isset($all[$userKey]) || !is_array($all[$userKey])) {
-            return $defaults;
+        if ($routeName === 'gizi.hitung.validasi') {
+            return ['hitung_gizi', 'validasi_menu'];
         }
 
-        foreach ($defaults as $moduleKey => $defaultLevel) {
-            $override = $all[$userKey][$moduleKey] ?? null;
-            if (is_string($override) && in_array($override, self::ALLOWED_LEVELS, true)) {
-                $defaults[$moduleKey] = $override;
-            }
-        }
-
-        return $defaults;
-    }
-
-    public static function saveUserPermissions(User $user, array $inputPermissions, bool $lockSelfRbac = false): array
-    {
-        $roleDefaults = self::getRoleDefaults($user->role);
-        $resolved = [];
-        $hasDifference = false;
-
-        foreach ($roleDefaults as $moduleKey => $defaultLevel) {
-            if ($lockSelfRbac && $moduleKey === 'rbac' && $user->role === 'admin') {
-                $val = 'penuh';
-            } else {
-                $candidate = $inputPermissions[$moduleKey] ?? $defaultLevel;
-                $val = in_array($candidate, self::ALLOWED_LEVELS, true) ? $candidate : $defaultLevel;
-            }
-
-            $resolved[$moduleKey] = $val;
-            if ($val !== $defaultLevel) {
-                $hasDifference = true;
-            }
-        }
-
-        $all = self::getAllUserOverrides();
-        $userKey = (string) $user->id;
-
-        if ($hasDifference) {
-            $all[$userKey] = $resolved;
-        } else {
-            unset($all[$userKey]);
-        }
-
-        self::writeUserOverrides($all);
-
-        return $resolved;
-    }
-
-    public static function deleteUserPermissions(int $userId): void
-    {
-        $all = self::getAllUserOverrides();
-        $userKey = (string) $userId;
-        if (isset($all[$userKey])) {
-            unset($all[$userKey]);
-            self::writeUserOverrides($all);
-        }
+        $single = self::resolveModuleFromRoute($routeName);
+        return $single !== null ? [$single] : [];
     }
 
     public static function resolveModuleFromRoute(?string $routeName): ?string
@@ -178,7 +117,7 @@ class RbacService
         if (str_starts_with($routeName, 'admin.kpi.') || $routeName === 'gizi.kpi.lihat') {
             return 'kpi_mingguan';
         }
-        if (str_starts_with($routeName, 'gizi.data.')) {
+        if ($routeName === 'gizi.dashboard' || str_starts_with($routeName, 'gizi.data.')) {
             return 'data_gizi';
         }
         if (in_array($routeName, ['gizi.hitung.validasi', 'gizi.porsi.simpan'], true)) {
@@ -189,24 +128,6 @@ class RbacService
         }
 
         return null;
-    }
-
-    private static function writeUserOverrides(array $data): void
-    {
-        $dir = storage_path('app');
-        if (!is_dir($dir)) {
-            mkdir($dir, 0775, true);
-        }
-
-        $path = $dir . DIRECTORY_SEPARATOR . 'rbac_user_permissions.json';
-        if (empty($data)) {
-            if (file_exists($path)) {
-                unlink($path);
-            }
-            return;
-        }
-
-        file_put_contents($path, json_encode($data, JSON_PRETTY_PRINT));
     }
 }
 

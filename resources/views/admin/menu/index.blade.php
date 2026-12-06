@@ -4,6 +4,7 @@
 
 @section('content')
 @php
+    $canWriteMenu = auth()->user()->canWriteModule('data_menu');
     $isCreateMode = request()->boolean('create') || !$editingMenu;
     $activeFormMenu = $isCreateMode ? null : $editingMenu;
 @endphp
@@ -66,9 +67,11 @@
                                 <span class="font-semibold text-[#9F1239]">Catatan Ahli Gizi:</span> {{ $rm->catatan_revisi }}
                             </div>
                         </div>
+                        @if($canWriteMenu)
                         <button type="button" onclick='openMenuModalEdit(@json($rmPayload))' class="gizi-btn-primary shrink-0 text-xs" style="height:34px;padding:0 14px;">
                             Perbaiki Sekarang
                         </button>
+                        @endif
                     </div>
                 @endforeach
             </div>
@@ -97,9 +100,11 @@
                 @if(request('search') || request('status'))
                     <a href="{{ route('admin.menu.index') }}" class="gizi-btn-secondary inline-flex items-center">Reset</a>
                 @endif
+                @if($canWriteMenu)
                 <button type="button" onclick="openMenuModalCreate()" class="gizi-btn-primary">
                     + Tambah Menu
                 </button>
+                @endif
             </div>
         </form>
 
@@ -168,6 +173,7 @@
                                 </div>
                             </td>
                             <td>
+                                @if($canWriteMenu)
                                 <div class="flex flex-wrap items-center gap-1.5 text-xs">
                                     <button type="button" onclick='openMenuModalEdit(@json($menuPayload))' class="gizi-tbl-btn">
                                         Lihat / Ubah
@@ -190,6 +196,9 @@
                                         </form>
                                     @endif
                                 </div>
+                                @else
+                                    <span class="badge badge-info">Hanya Baca</span>
+                                @endif
                             </td>
                         </tr>
                     @empty

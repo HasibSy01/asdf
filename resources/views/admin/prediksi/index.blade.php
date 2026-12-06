@@ -20,10 +20,12 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-            <a href="{{ route('admin.kpi.index') }}" class="btn btn-secondary text-xs">
-                Lihat KPI Mingguan
-            </a>
-            @if($activeMenu)
+            @if(auth()->user()->canAccessModule('kpi_mingguan'))
+                <a href="{{ (auth()->user()->isAdmin() || auth()->user()->canWriteModule('kpi_mingguan')) ? route('admin.kpi.index') : route('gizi.kpi.lihat') }}" class="btn btn-secondary text-xs">
+                    Lihat KPI Mingguan
+                </a>
+            @endif
+            @if($activeMenu && auth()->user()->canWriteModule('prediksi_risiko'))
                 <form method="POST" action="{{ route('admin.prediksi.hitung') }}">
                     @csrf
                     <input type="hidden" name="menu_id" value="{{ $activeMenu->id }}">

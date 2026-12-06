@@ -920,18 +920,32 @@ class MbgNutriViewTest extends TestCase
     }
 
     /**
-     * FR-RBAC: Edit pengguna bisa mengatur kontrol akses per modul (Penuh, Baca, Tidak Ada) dan ditegakkan di middleware
+     * FR-RBAC: Matriks RBAC hanya menampilkan Admin SPPG & Ahli Gizi (tanpa Publik, Portal Publik, dan Kontrol Akses per-pengguna)
+     * dan tetap menegakkan tingkat akses Penuh, Baca, dan Tidak Ada pada middleware.
      */
-    public function test_edit_pengguna_kontrol_akses_per_modul_penuh_baca_tidak_ada(): void
+    public function test_rbac_hanya_admin_dan_ahli_gizi_tanpa_publik_dan_kontrol_akses_pengguna(): void
     {
-        $overridePath = storage_path('app/rbac_user_permissions.json');
-        $hadFile = file_exists($overridePath);
-        $backupContent = $hadFile ? file_get_contents($overridePath) : null;
+        $matrixPath = storage_path('app/rbac_permissions.json');
+        $hadFile = file_exists($matrixPath);
+        $backupContent = $hadFile ? file_get_contents($matrixPath) : null;
 
         try {
             $admin = User::where('role', 'admin')->firstOrFail();
 
-            // Buat akun admin kedua untuk diuji kontrol akses per-modulnya
+            // 1. Halaman Manajemen Pengguna & RBAC tidak memuat kolom Publik, Portal Publik (QR, Alur), maupun Kontrol Akses Modul / Fitur
+            $pageRes = $this->actingAs($admin)->get(route('admin.rbac.index'));
+            $pageRes->assertStatus(200)
+                ->assertSee('Kontrol Hak Akses Role (RBAC)')
+                ->assertSee('Admin SPPG')
+                ->assertSee('Ahli Gizi')
+                ->assertSee('Portal publik')
+                ->assertDontSee('Portal Publik (QR, Alur)')
+                ->assertDontSee('Kontrol Akses Modul / Fitur')
+                ->assertDontSee('Atur hak akses pengguna ini per modul')
+                ->assertDontSee('permissions[data_menu][publik]')
+                ->assertDontSee('user_permissions[');
+
+            // 2. Edit pengguna memperbarui data akun tanpa kontrol akses per-modul
             $staffAdmin = User::create([
                 'name' => 'Admin Operasional Uji',
                 'username' => 'admin.uji.rbac',
@@ -940,38 +954,46 @@ class MbgNutriViewTest extends TestCase
                 'password' => \Illuminate\Support\Facades\Hash::make('password123'),
             ]);
 
-            // Admin utama mengedit akun kedua: data_menu = baca, bahan_baku = none, penerima_porsi = penuh
             $this->actingAs($admin)->post(route('admin.rbac.update', $staffAdmin), [
-                'name' => 'Admin Operasional Uji',
+                'name' => 'Admin Operasional Diperbarui',
                 'username' => 'admin.uji.rbac',
                 'email' => 'admin.uji.rbac@mbg.local',
                 'role' => 'admin',
-                'user_permissions' => [
-                    'rbac' => 'none',
-                    'data_menu' => 'baca',
-                    'bahan_baku' => 'none',
-                    'penerima_porsi' => 'penuh',
-                    'jadwal_tahap' => 'penuh',
-                    'prediksi_risiko' => 'baca',
-                    'kpi_mingguan' => 'baca',
-                    'data_gizi' => 'none',
-                    'validasi_menu' => 'none',
-                    'hitung_gizi' => 'none',
-                    'portal_publik' => 'baca',
+            ])->assertStatus(302)->assertSessionHas('success');
+
+            $this->assertSame('Admin Operasional Diperbarui', $staffAdmin->fresh()->name);
+
+            // 3. Simpan matriks hak akses role: data_menu = baca, bahan_baku = none, penerima_porsi = penuh
+            $this->actingAs($admin)->post(route('admin.rbac.permissions.update'), [
+                'permissions' => [
+                    'rbac' => ['admin' => 'penuh', 'ahli_gizi' => 'none'],
+                    'data_menu' => ['admin' => 'baca', 'ahli_gizi' => 'baca'],
+                    'bahan_baku' => ['admin' => 'none', 'ahli_gizi' => 'none'],
+                    'penerima_porsi' => ['admin' => 'penuh', 'ahli_gizi' => 'none'],
+                    'jadwal_tahap' => ['admin' => 'penuh', 'ahli_gizi' => 'none'],
+                    'prediksi_risiko' => ['admin' => 'penuh', 'ahli_gizi' => 'baca'],
+                    'kpi_mingguan' => ['admin' => 'penuh', 'ahli_gizi' => 'baca'],
+                    'data_gizi' => ['admin' => 'none', 'ahli_gizi' => 'penuh'],
+                    'validasi_menu' => ['admin' => 'none', 'ahli_gizi' => 'penuh'],
+                    'hitung_gizi' => ['admin' => 'none', 'ahli_gizi' => 'penuh'],
                 ],
             ])->assertStatus(302)->assertSessionHas('success');
+
+            $savedMatrix = json_decode((string) file_get_contents($matrixPath), true);
+            $this->assertArrayNotHasKey('portal_publik', $savedMatrix);
+            $this->assertArrayNotHasKey('publik', $savedMatrix['data_menu']);
 
             $this->assertSame('baca', $staffAdmin->moduleAccess('data_menu'));
             $this->assertSame('none', $staffAdmin->moduleAccess('bahan_baku'));
             $this->assertSame('penuh', $staffAdmin->moduleAccess('penerima_porsi'));
 
-            // 1. Modul diatur 'none' (Tidak Ada) -> tidak bisa dibuka (redirect ke dashboard dengan error)
+            // Modul 'none' (Tidak Ada) -> redirect ke dashboard dengan error
             $this->actingAs($staffAdmin)->get(route('admin.bahan.index'))
                 ->assertStatus(302)
                 ->assertRedirect(route('admin.dashboard'))
                 ->assertSessionHas('error');
 
-            // 2. Modul diatur 'baca' -> boleh GET (lihat), tetapi diblokir saat POST (tambah/ubah)
+            // Modul 'baca' -> boleh GET (lihat), tetapi diblokir saat POST (tambah/ubah)
             $this->actingAs($staffAdmin)->get(route('admin.menu.index'))
                 ->assertStatus(200);
 
@@ -983,14 +1005,137 @@ class MbgNutriViewTest extends TestCase
 
             $this->assertDatabaseMissing('menus', ['nama_menu' => 'Menu Ditolak Baca']);
 
-            // 3. Modul diatur 'penuh' -> tetap bisa dibuka normal
+            // Modul 'penuh' -> tetap bisa dibuka normal
             $this->actingAs($staffAdmin)->get(route('admin.penerima.index'))
                 ->assertStatus(200);
         } finally {
             if ($hadFile) {
-                file_put_contents($overridePath, (string) $backupContent);
-            } elseif (file_exists($overridePath)) {
-                unlink($overridePath);
+                file_put_contents($matrixPath, (string) $backupContent);
+            } elseif (file_exists($matrixPath)) {
+                unlink($matrixPath);
+            }
+        }
+    }
+
+    /**
+     * FR-RBAC: Kontrol hak akses bekerja penuh lintas-role untuk Admin SPPG dan Ahli Gizi (Penuh, Baca, Tidak Ada)
+     */
+    public function test_rbac_lintas_role_admin_dan_ahli_gizi_berfungsi_penuh(): void
+    {
+        $matrixPath = storage_path('app/rbac_permissions.json');
+        $hadFile = file_exists($matrixPath);
+        $backupContent = $hadFile ? file_get_contents($matrixPath) : null;
+
+        try {
+            $admin = User::where('role', 'admin')->firstOrFail();
+            $gizi  = User::where('role', 'ahli_gizi')->firstOrFail();
+
+            // Beri Admin akses penuh ke data_gizi & baca ke validasi_menu;
+            // Beri Ahli Gizi akses penuh ke bahan_baku, baca ke penerima_porsi, dan none ke data_gizi
+            $this->actingAs($admin)->post(route('admin.rbac.permissions.update'), [
+                'permissions' => [
+                    'rbac'            => ['admin' => 'penuh', 'ahli_gizi' => 'none'],
+                    'data_menu'       => ['admin' => 'penuh', 'ahli_gizi' => 'baca'],
+                    'bahan_baku'      => ['admin' => 'penuh', 'ahli_gizi' => 'penuh'],
+                    'penerima_porsi'  => ['admin' => 'penuh', 'ahli_gizi' => 'baca'],
+                    'jadwal_tahap'    => ['admin' => 'penuh', 'ahli_gizi' => 'none'],
+                    'prediksi_risiko' => ['admin' => 'penuh', 'ahli_gizi' => 'baca'],
+                    'kpi_mingguan'    => ['admin' => 'penuh', 'ahli_gizi' => 'baca'],
+                    'data_gizi'       => ['admin' => 'penuh', 'ahli_gizi' => 'none'],
+                    'validasi_menu'   => ['admin' => 'baca',  'ahli_gizi' => 'penuh'],
+                    'hitung_gizi'     => ['admin' => 'none',  'ahli_gizi' => 'penuh'],
+                ],
+            ])->assertStatus(302)->assertSessionHas('success');
+
+            // 1. Ahli Gizi dapat membuka & menambah Bahan Baku (penuh)
+            $this->actingAs($gizi)->get(route('admin.bahan.index'))
+                ->assertStatus(200)
+                ->assertSee('+ Tambah Bahan')
+                ->assertSee('Bahan Baku')
+                ->assertSee('Penerima dan Porsi');
+
+            $this->actingAs($gizi)->post(route('admin.bahan.store'), [
+                'nama_bahan' => 'Tempe Uji RBAC',
+                'kategori' => 'nabati',
+                'stok_kg' => 25,
+                'satuan' => 'kg',
+                'supplier' => 'Supplier Uji',
+                'tanggal_masuk' => '2026-12-01',
+                'tanggal_kedaluwarsa' => '2026-12-10',
+                'is_utama' => 1,
+            ])->assertStatus(302)->assertSessionHas('success');
+            $this->assertDatabaseHas('bahan_bakus', ['nama_bahan' => 'Tempe Uji RBAC']);
+
+            // 2. Ahli Gizi hanya dapat melihat Penerima & Porsi (baca): tombol tambah tidak tampil dan POST diblokir
+            $this->actingAs($gizi)->get(route('admin.penerima.index'))
+                ->assertStatus(200)
+                ->assertDontSee('+ Tambah Kelompok')
+                ->assertSee('Hanya Baca');
+
+            $this->actingAs($gizi)->post(route('admin.penerima.store'), [
+                'nama_kelompok' => 'Kelompok Ditolak Baca',
+                'kategori' => 'Siswa',
+                'titik_antar' => 'Jl. Uji',
+                'penerima_porsi_besar' => 10,
+                'penerima_porsi_kecil' => 10,
+                'terkemas_porsi_besar' => 10,
+                'terkemas_porsi_kecil' => 10,
+                'estimasi_waktu_tempuh_menit' => 15,
+            ])->assertStatus(302)->assertSessionHas('error');
+            $this->assertDatabaseMissing('kelompok_penerimas', ['nama_kelompok' => 'Kelompok Ditolak Baca']);
+
+            // 3. Ahli Gizi dengan data_gizi = none tetap bisa membuka dashboard sendiri tanpa loop, tapi master data gizi disembunyikan & POST ditolak
+            $this->actingAs($gizi)->get(route('gizi.dashboard'))
+                ->assertStatus(200)
+                ->assertDontSee('Master data gizi bahan');
+
+            $this->actingAs($gizi)->post(route('gizi.data.store'), [
+                'nama_bahan' => 'Bahan Gizi Ditolak',
+                'basis_berat_gram' => 100,
+                'energi_kkal' => 100,
+                'protein_g' => 5,
+                'lemak_g' => 2,
+                'karbohidrat_g' => 15,
+                'serat_g' => 1,
+            ])->assertStatus(302)->assertSessionHas('error');
+
+            // 4. Admin diberi data_gizi = penuh: bisa lihat Data Gizi TKPI di sidebar, membuka gizi.dashboard, dan menambah data gizi
+            $this->actingAs($admin)->get(route('admin.dashboard'))
+                ->assertStatus(200)
+                ->assertSee('Data Gizi TKPI')
+                ->assertSee('Hitung &amp; Validasi', false);
+
+            $this->actingAs($admin)->get(route('gizi.dashboard'))
+                ->assertStatus(200)
+                ->assertSee('+ Tambah Data Gizi');
+
+            $this->actingAs($admin)->post(route('gizi.data.store'), [
+                'nama_bahan' => 'Ikan Bandeng Uji RBAC',
+                'basis_berat_gram' => 100,
+                'energi_kkal' => 129,
+                'protein_g' => 20,
+                'lemak_g' => 4.8,
+                'karbohidrat_g' => 0,
+                'serat_g' => 0,
+            ])->assertStatus(302)->assertSessionHas('success');
+            $this->assertDatabaseHas('data_gizis', ['nama_bahan' => 'Ikan Bandeng Uji RBAC']);
+
+            // 5. Admin diberi validasi_menu = baca & hitung_gizi = none: bisa buka halaman Hitung & Validasi (lihat AKG), tapi form tulis tidak tampil & POST diblokir
+            $menu = Menu::firstOrFail();
+            $this->actingAs($admin)->get(route('gizi.hitung.validasi', ['menu_id' => $menu->id]))
+                ->assertStatus(200)
+                ->assertSee('Acuan AKG kelompok penerima')
+                ->assertDontSee('Simpan Nilai Gizi Porsi')
+                ->assertDontSee('Validasi Menu (Sesuai AKG)');
+
+            $this->actingAs($admin)->post(route('gizi.validasi.process', $menu->id), [
+                'status' => 'tervalidasi',
+            ])->assertStatus(302)->assertSessionHas('error');
+        } finally {
+            if ($hadFile) {
+                file_put_contents($matrixPath, (string) $backupContent);
+            } elseif (file_exists($matrixPath)) {
+                unlink($matrixPath);
             }
         }
     }

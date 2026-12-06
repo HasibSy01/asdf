@@ -76,6 +76,7 @@
                     @endforeach
                 </select>
             </form>
+            @if(auth()->user()->canWriteModule('kpi_mingguan'))
             <form method="POST" action="{{ route('admin.kpi.hitung') }}" class="inline">
                 @csrf
                 <input type="hidden" name="week_start" value="{{ $rekapMinggu['week_start'] }}">
@@ -83,9 +84,12 @@
                     Hitung Ulang KPI
                 </button>
             </form>
-            <a href="{{ route('admin.prediksi.index') }}" class="gizi-btn-secondary inline-flex items-center whitespace-nowrap">
+            @endif
+            @if(auth()->user()->canAccessModule('prediksi_risiko'))
+            <a href="{{ (auth()->user()->isAdmin() || auth()->user()->canWriteModule('prediksi_risiko')) ? route('admin.prediksi.index') : route('gizi.prediksi.lihat') }}" class="gizi-btn-secondary inline-flex items-center whitespace-nowrap">
                 Prediksi Risiko &rarr;
             </a>
+            @endif
         </div>
     </div>
 

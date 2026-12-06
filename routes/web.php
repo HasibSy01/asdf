@@ -16,9 +16,12 @@ Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// 3. Modul Khusus Admin SPPG (Role: admin)
+// 3. Modul Khusus Admin SPPG & Modul Operasional (Hak akses per-modul diatur di RBAC)
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
+});
+
+Route::middleware(['auth', 'role:admin,ahli_gizi'])->prefix('admin')->name('admin.')->group(function () {
     
     // Data Menu
     Route::get('/menu', [AdminController::class, 'dataMenu'])->name('menu.index');
@@ -70,8 +73,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/manajemen-pengguna/{user}/reset-password', [AdminController::class, 'rbacResetPassword'])->name('rbac.reset_password');
 });
 
-// 4. Modul Khusus Ahli Gizi (Role: ahli_gizi)
-Route::middleware(['auth', 'role:ahli_gizi'])->prefix('gizi')->name('gizi.')->group(function () {
+// 4. Modul Ahli Gizi & Gizi (Hak akses per-modul diatur di RBAC)
+Route::middleware(['auth', 'role:admin,ahli_gizi'])->prefix('gizi')->name('gizi.')->group(function () {
     Route::get('/dashboard', [GiziController::class, 'dashboard'])->name('dashboard');
     
     // Master Data Gizi
